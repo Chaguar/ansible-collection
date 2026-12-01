@@ -159,17 +159,17 @@ argument_specs:
           - Run the container runtime.
       evm_registry_endpoint: &evm_registry_endpoint
         type: str
-        default: "{{ lookup('env', 'EVM_REGISTRY_ENDPOINT') or 'ghcr.io/hyperledger' }}"
+        default: "{{ lookup('env', 'EVM_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
         description:
           - Image registry endpoint.
       evm_image_name: &evm_image_name
         type: str
-        default: fabric-x-evm
+        default: evm
         description:
           - Image name used by the EVM container.
       evm_image_tag: &evm_image_tag
         type: str
-        default: "0.2.2"
+        default: "0.2.5"
         description:
           - Image tag used by the EVM container.
       evm_image: &evm_image
@@ -306,6 +306,12 @@ argument_specs:
         description:
           - Specifies the OpenShift Route host for the JSON-RPC port.
           - "Example: C(chaguar-evm.apps.example.com)."
+      evm_additional_vhosts: &evm_additional_vhosts
+        type: list
+        elements: str
+        default: ["localhost"]
+        description:
+          - Extra host names the gateway accepts in the JSON-RPC Host header, on top of C(ansible_host), C(actual_host) and the OpenShift Route.
 
   start:
     short_description: Start the Chaguar EVM gateway
@@ -461,6 +467,7 @@ argument_specs:
       evm_ns_version: *evm_ns_version
       actual_host: *actual_host
       evm_openshift_route: *evm_openshift_route
+      evm_additional_vhosts: *evm_additional_vhosts
       evm_protocol: *evm_protocol
       evm_log_level: *evm_log_level
       evm_log_format: *evm_log_format
