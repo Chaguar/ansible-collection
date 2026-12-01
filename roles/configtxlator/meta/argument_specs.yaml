@@ -25,18 +25,18 @@ argument_specs:
           - "Example: C(/opt/chaguar/build)."
       configtxlator_registry_endpoint: &configtxlator_registry_endpoint
         type: str
-        default: "{{ lookup('env', 'CONFIGTXLATOR_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+        default: "{{ lookup('env', 'CONFIGTXLATOR_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
         description:
           - Image registry endpoint for C(configtxlator_image).
       configtxlator_image_name: &configtxlator_image_name
         type: str
-        default: "fabric-x-tools"
+        default: "chaguar-tools"
         description:
           - Image repository name for C(configtxlator_image).
       configtxlator_image_tag: &configtxlator_image_tag
         type: str
         required: false
-        default: "1.0.3"
+        default: "1.0.4"
         description:
           - Image tag for C(configtxlator_image).
       configtxlator_image: &configtxlator_image
@@ -62,7 +62,7 @@ argument_specs:
       configtxlator_git_commit: &configtxlator_git_commit
         type: str
         required: false
-        default: v1.0.3
+        default: v1.0.4
         description:
           - Git reference used by the binary build and install entry points.
       configtxlator_source_code_package: &configtxlator_source_code_package

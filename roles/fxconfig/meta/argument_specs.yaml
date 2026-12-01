@@ -96,7 +96,7 @@ argument_specs:
           - "Example: C(/tmp/chaguar/config-build/fxconfig-artifacts/mychannel/endorsed)."
       fxconfig_git_commit: &fxconfig_git_commit
         type: str
-        default: "v1.0.3"
+        default: "v1.0.4"
         description:
           - "Selects the Git ref used by build and install workflows."
       fxconfig_git_hub_url: &fxconfig_git_hub_url
@@ -123,12 +123,12 @@ argument_specs:
           - "Defines the fxconfig container image."
       fxconfig_image_name: &fxconfig_image_name
         type: str
-        default: "fabric-x-tools"
+        default: "chaguar-tools"
         description:
           - "Defines the image name used by the fxconfig container image."
       fxconfig_image_tag: &fxconfig_image_tag
         type: str
-        default: "1.0.3"
+        default: "1.0.4"
         description:
           - "Defines the image tag used by the fxconfig container image."
       fxconfig_log_format: &fxconfig_log_format
@@ -205,7 +205,7 @@ argument_specs:
           - "Defines the transaction artifact path on the managed host."
       fxconfig_registry_endpoint: &fxconfig_registry_endpoint
         type: str
-        default: "{{ lookup('env', 'FXCONFIG_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+        default: "{{ lookup('env', 'FXCONFIG_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
         description:
           - "Defines the registry endpoint used by the fxconfig container image."
       fxconfig_remote_config_dir: &fxconfig_remote_config_dir

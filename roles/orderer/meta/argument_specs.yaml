@@ -73,18 +73,18 @@ argument_specs:
           - "Example: C(['orderer-consenter-1', 'orderer-batcher-1', 'orderer-assembler-1', 'orderer-router-1'])."
       orderer_registry_endpoint: &orderer_registry_endpoint
         type: str
-        default: "{{ lookup('env', 'ORDERER_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+        default: "{{ lookup('env', 'ORDERER_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
         description:
           - "Registry prefix used to build the orderer image reference."
       orderer_image_name: &orderer_image_name
         type: str
-        default: fabric-x-orderer
+        default: orderer
         description:
           - "Image name used for the orderer container."
       orderer_image_tag: &orderer_image_tag
         type: str
         required: false
-        default: "1.0.10"
+        default: "1.0.12"
         description:
           - "Image tag used for the orderer container."
       orderer_image: &orderer_image
@@ -104,13 +104,13 @@ argument_specs:
           - "Git host used to resolve the orderer source repository."
       orderer_git_repo: &orderer_git_repo
         type: str
-        default: hyperledger/fabric-x-orderer
+        default: Chaguar/orderer
         description:
           - "Repository path for the orderer source code."
       orderer_git_commit: &orderer_git_commit
         type: str
         required: false
-        default: v1.0.10
+        default: v1.0.12
         description:
           - "Git ref or release tag used by the bin build and install branches."
       orderer_source_code_package: &orderer_source_code_package

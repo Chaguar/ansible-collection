@@ -66,7 +66,7 @@ Builds the fxadmin Go binary from the configured Chaguar source package by deleg
     # Defines the fxadmin binary name.
     fxadmin_bin_name: fxadmin
     # Selects the Git ref used by build and install workflows.
-    fxadmin_git_commit: v1.0.3
+    fxadmin_git_commit: v1.0.4
     # Defines the Git host used to resolve the Chaguar source repository.
     fxadmin_git_hub_url: github.com
     # Defines the Chaguar source repository path.
@@ -172,7 +172,7 @@ Installs the fxadmin Go package from the configured Chaguar source package by de
     # Defines the Go package path used to install fxadmin.
     fxadmin_bin_package: "{{ fxadmin_git_hub_url }}/{{ fxadmin_git_repo }}/{{ fxadmin_source_code_package }}"
     # Selects the Git ref used by build and install workflows.
-    fxadmin_git_commit: v1.0.3
+    fxadmin_git_commit: v1.0.4
     # Defines the Git host used to resolve the Chaguar source repository.
     fxadmin_git_hub_url: github.com
     # Defines the Chaguar source repository path.
@@ -438,15 +438,15 @@ Mounts the current and modified configuration JSON files and the reference block
     # Defines the fxadmin container image.
     fxadmin_image: "{{ fxadmin_registry_endpoint }}/{{ fxadmin_image_name }}:{{ fxadmin_image_tag }}"
     # Defines the image name used by the fxadmin container image.
-    fxadmin_image_name: fabric-x-tools
+    fxadmin_image_name: chaguar-tools
     # Defines the image tag used by the fxadmin container image, which must be at least 1.0.2 because earlier tags do not bundle the fxadmin binary.
-    fxadmin_image_tag: 1.0.3
+    fxadmin_image_tag: 1.0.4
     # Defines the local modified channel configuration JSON file produced by `patch_config_value` and consumed by `compute_update`.
     fxadmin_modified_config_json: "/tmp/chaguar/config-build/fxadmin-artifacts/modified_config.json"
     # Defines the output artifact path written by the current fxadmin command, local to the host the task runs on.
     fxadmin_output: "/tmp/chaguar/config-build/fxadmin-artifacts/config_update.pb"
     # Defines the registry endpoint used by the fxadmin container image.
-    fxadmin_registry_endpoint: "{{ lookup('env', 'FXADMIN_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    fxadmin_registry_endpoint: "{{ lookup('env', 'FXADMIN_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
   ansible.builtin.include_role:
     name: lfdt.chaguar.fxadmin
     tasks_from: container/compute_update
@@ -470,13 +470,13 @@ Stages the configuration block into the output directory, then runs `fxadmin dec
     # Defines the fxadmin container image.
     fxadmin_image: "{{ fxadmin_registry_endpoint }}/{{ fxadmin_image_name }}:{{ fxadmin_image_tag }}"
     # Defines the image name used by the fxadmin container image.
-    fxadmin_image_name: fabric-x-tools
+    fxadmin_image_name: chaguar-tools
     # Defines the image tag used by the fxadmin container image, which must be at least 1.0.2 because earlier tags do not bundle the fxadmin binary.
-    fxadmin_image_tag: 1.0.3
+    fxadmin_image_tag: 1.0.4
     # Defines the output artifact path written by the current fxadmin command, local to the host the task runs on.
     fxadmin_output: "/tmp/chaguar/config-build/fxadmin-artifacts/config_update.pb"
     # Defines the registry endpoint used by the fxadmin container image.
-    fxadmin_registry_endpoint: "{{ lookup('env', 'FXADMIN_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    fxadmin_registry_endpoint: "{{ lookup('env', 'FXADMIN_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
   ansible.builtin.include_role:
     name: lfdt.chaguar.fxadmin
     tasks_from: container/decode
@@ -504,15 +504,15 @@ Mounts the rendered admin configuration and the latest block into a transient fx
     # Defines the fxadmin container image.
     fxadmin_image: "{{ fxadmin_registry_endpoint }}/{{ fxadmin_image_name }}:{{ fxadmin_image_tag }}"
     # Defines the image name used by the fxadmin container image.
-    fxadmin_image_name: fabric-x-tools
+    fxadmin_image_name: chaguar-tools
     # Defines the image tag used by the fxadmin container image, which must be at least 1.0.2 because earlier tags do not bundle the fxadmin binary.
-    fxadmin_image_tag: 1.0.3
+    fxadmin_image_tag: 1.0.4
     # Defines the latest channel configuration block on the host, as written by `ledger/config_latest`, that fxadmin uses for endpoint discovery.
     fxadmin_latest_block: "/tmp/chaguar/orderer-consenter-1/config/fxadmin/config.pb"
     # Defines the output artifact path written by the current fxadmin command, local to the host the task runs on.
     fxadmin_output: "/tmp/chaguar/config-build/fxadmin-artifacts/config_update.pb"
     # Defines the registry endpoint used by the fxadmin container image.
-    fxadmin_registry_endpoint: "{{ lookup('env', 'FXADMIN_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    fxadmin_registry_endpoint: "{{ lookup('env', 'FXADMIN_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Defines the fxadmin remote configuration directory.
     fxadmin_remote_config_dir: "{{ remote_config_dir }}/fxadmin"
     # Provides the base remote configuration directory used by the role.
@@ -542,13 +542,13 @@ Mounts the rendered admin configuration and the staged reference block into a tr
     # Defines the fxadmin container image.
     fxadmin_image: "{{ fxadmin_registry_endpoint }}/{{ fxadmin_image_name }}:{{ fxadmin_image_tag }}"
     # Defines the image name used by the fxadmin container image.
-    fxadmin_image_name: fabric-x-tools
+    fxadmin_image_name: chaguar-tools
     # Defines the image tag used by the fxadmin container image, which must be at least 1.0.2 because earlier tags do not bundle the fxadmin binary.
-    fxadmin_image_tag: 1.0.3
+    fxadmin_image_tag: 1.0.4
     # Defines the output artifact path written by the current fxadmin command, local to the host the task runs on.
     fxadmin_output: "/tmp/chaguar/config-build/fxadmin-artifacts/config_update.pb"
     # Defines the registry endpoint used by the fxadmin container image.
-    fxadmin_registry_endpoint: "{{ lookup('env', 'FXADMIN_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    fxadmin_registry_endpoint: "{{ lookup('env', 'FXADMIN_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Defines the fxadmin remote configuration directory.
     fxadmin_remote_config_dir: "{{ remote_config_dir }}/fxadmin"
     # Provides the base remote configuration directory used by the role.
@@ -578,13 +578,13 @@ Mounts the staged ConfigUpdate and the rendered admin configuration into a trans
     # Defines the fxadmin container image.
     fxadmin_image: "{{ fxadmin_registry_endpoint }}/{{ fxadmin_image_name }}:{{ fxadmin_image_tag }}"
     # Defines the image name used by the fxadmin container image.
-    fxadmin_image_name: fabric-x-tools
+    fxadmin_image_name: chaguar-tools
     # Defines the image tag used by the fxadmin container image, which must be at least 1.0.2 because earlier tags do not bundle the fxadmin binary.
-    fxadmin_image_tag: 1.0.3
+    fxadmin_image_tag: 1.0.4
     # Defines the output artifact path written by the current fxadmin command, local to the host the task runs on.
     fxadmin_output: "/tmp/chaguar/config-build/fxadmin-artifacts/config_update.pb"
     # Defines the registry endpoint used by the fxadmin container image.
-    fxadmin_registry_endpoint: "{{ lookup('env', 'FXADMIN_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    fxadmin_registry_endpoint: "{{ lookup('env', 'FXADMIN_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Defines the fxadmin remote configuration directory.
     fxadmin_remote_config_dir: "{{ remote_config_dir }}/fxadmin"
     # Provides the base remote configuration directory used by the role.
@@ -612,13 +612,13 @@ Mounts the staged endorsements directory into a transient fxadmin container and 
     # Defines the fxadmin container image.
     fxadmin_image: "{{ fxadmin_registry_endpoint }}/{{ fxadmin_image_name }}:{{ fxadmin_image_tag }}"
     # Defines the image name used by the fxadmin container image.
-    fxadmin_image_name: fabric-x-tools
+    fxadmin_image_name: chaguar-tools
     # Defines the image tag used by the fxadmin container image, which must be at least 1.0.2 because earlier tags do not bundle the fxadmin binary.
-    fxadmin_image_tag: 1.0.3
+    fxadmin_image_tag: 1.0.4
     # Defines the output artifact path written by the current fxadmin command, local to the host the task runs on.
     fxadmin_output: "/tmp/chaguar/config-build/fxadmin-artifacts/config_update.pb"
     # Defines the registry endpoint used by the fxadmin container image.
-    fxadmin_registry_endpoint: "{{ lookup('env', 'FXADMIN_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    fxadmin_registry_endpoint: "{{ lookup('env', 'FXADMIN_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
   ansible.builtin.include_role:
     name: lfdt.chaguar.fxadmin
     tasks_from: container/tx/merge
@@ -644,13 +644,13 @@ Mounts the staged endorsed ConfigUpdate and the rendered admin configuration int
     # Defines the fxadmin container image.
     fxadmin_image: "{{ fxadmin_registry_endpoint }}/{{ fxadmin_image_name }}:{{ fxadmin_image_tag }}"
     # Defines the image name used by the fxadmin container image.
-    fxadmin_image_name: fabric-x-tools
+    fxadmin_image_name: chaguar-tools
     # Defines the image tag used by the fxadmin container image, which must be at least 1.0.2 because earlier tags do not bundle the fxadmin binary.
-    fxadmin_image_tag: 1.0.3
+    fxadmin_image_tag: 1.0.4
     # Defines the output artifact path written by the current fxadmin command, local to the host the task runs on.
     fxadmin_output: "/tmp/chaguar/config-build/fxadmin-artifacts/config_update.pb"
     # Defines the registry endpoint used by the fxadmin container image.
-    fxadmin_registry_endpoint: "{{ lookup('env', 'FXADMIN_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    fxadmin_registry_endpoint: "{{ lookup('env', 'FXADMIN_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Defines the fxadmin remote configuration directory.
     fxadmin_remote_config_dir: "{{ remote_config_dir }}/fxadmin"
     # Provides the base remote configuration directory used by the role.
@@ -682,13 +682,13 @@ Mounts the transaction, the latest block and the rendered admin configuration in
     # Defines the fxadmin container image.
     fxadmin_image: "{{ fxadmin_registry_endpoint }}/{{ fxadmin_image_name }}:{{ fxadmin_image_tag }}"
     # Defines the image name used by the fxadmin container image.
-    fxadmin_image_name: fabric-x-tools
+    fxadmin_image_name: chaguar-tools
     # Defines the image tag used by the fxadmin container image, which must be at least 1.0.2 because earlier tags do not bundle the fxadmin binary.
-    fxadmin_image_tag: 1.0.3
+    fxadmin_image_tag: 1.0.4
     # Defines the latest channel configuration block on the host, as written by `ledger/config_latest`, that fxadmin uses for endpoint discovery.
     fxadmin_latest_block: "/tmp/chaguar/orderer-consenter-1/config/fxadmin/config.pb"
     # Defines the registry endpoint used by the fxadmin container image.
-    fxadmin_registry_endpoint: "{{ lookup('env', 'FXADMIN_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    fxadmin_registry_endpoint: "{{ lookup('env', 'FXADMIN_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Defines the fxadmin remote configuration directory.
     fxadmin_remote_config_dir: "{{ remote_config_dir }}/fxadmin"
     # Provides the base remote configuration directory used by the role.

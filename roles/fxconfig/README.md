@@ -65,7 +65,7 @@ Builds the fxconfig Go binary from the configured Chaguar source package by dele
     # Defines the fxconfig binary name.
     fxconfig_bin_name: fxconfig
     # Selects the Git ref used by build and install workflows.
-    fxconfig_git_commit: v1.0.3
+    fxconfig_git_commit: v1.0.4
     # Defines the Git host used to resolve the Chaguar source repository.
     fxconfig_git_hub_url: github.com
     # Defines the Chaguar source repository path.
@@ -117,7 +117,7 @@ Installs the fxconfig Go package from the configured Chaguar source package by d
     # Defines the Go package path used to install fxconfig.
     fxconfig_bin_package: "{{ fxconfig_git_hub_url }}/{{ fxconfig_git_repo }}/{{ fxconfig_source_code_package }}"
     # Selects the Git ref used by build and install workflows.
-    fxconfig_git_commit: v1.0.3
+    fxconfig_git_commit: v1.0.4
     # Defines the Git host used to resolve the Chaguar source repository.
     fxconfig_git_hub_url: github.com
     # Defines the Chaguar source repository path.
@@ -430,13 +430,13 @@ Copies a namespace transaction JSON file to the managed host, mounts the rendere
     # Defines the fxconfig container image.
     fxconfig_image: "{{ fxconfig_registry_endpoint }}/{{ fxconfig_image_name }}:{{ fxconfig_image_tag }}"
     # Defines the image name used by the fxconfig container image.
-    fxconfig_image_name: fabric-x-tools
+    fxconfig_image_name: chaguar-tools
     # Defines the image tag used by the fxconfig container image.
-    fxconfig_image_tag: 1.0.3
+    fxconfig_image_tag: 1.0.4
     # Defines the transaction artifact path on the managed host.
     fxconfig_output: "{{ fxconfig_remote_config_dir }}/tx.json"
     # Defines the registry endpoint used by the fxconfig container image.
-    fxconfig_registry_endpoint: "{{ lookup('env', 'FXCONFIG_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    fxconfig_registry_endpoint: "{{ lookup('env', 'FXCONFIG_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Defines the fxconfig remote configuration directory.
     fxconfig_remote_config_dir: "{{ remote_config_dir }}/fxconfig"
     # Supplies the local namespace transaction JSON file to endorse.
@@ -468,9 +468,9 @@ Collects endorsed namespace transaction JSON files from the artifact directory, 
     # Defines the fxconfig container image.
     fxconfig_image: "{{ fxconfig_registry_endpoint }}/{{ fxconfig_image_name }}:{{ fxconfig_image_tag }}"
     # Defines the image name used by the fxconfig container image.
-    fxconfig_image_name: fabric-x-tools
+    fxconfig_image_name: chaguar-tools
     # Defines the image tag used by the fxconfig container image.
-    fxconfig_image_tag: 1.0.3
+    fxconfig_image_tag: 1.0.4
     # Defines the fxconfig log format.
     fxconfig_log_format: "%{color}%{time:2006-01-02 15:04:05.000 MST} [%{module}] %{shortfunc} -> %{level:.4s} %{id:03x}%{color:reset} %{message}"
     # Defines the fxconfig log level.
@@ -478,7 +478,7 @@ Collects endorsed namespace transaction JSON files from the artifact directory, 
     # Defines the transaction artifact path on the managed host.
     fxconfig_output: "{{ fxconfig_remote_config_dir }}/tx.json"
     # Defines the registry endpoint used by the fxconfig container image.
-    fxconfig_registry_endpoint: "{{ lookup('env', 'FXCONFIG_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    fxconfig_registry_endpoint: "{{ lookup('env', 'FXCONFIG_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Defines the fxconfig remote configuration directory.
     fxconfig_remote_config_dir: "{{ remote_config_dir }}/fxconfig"
     # Provides the base remote configuration directory used by the role.
@@ -508,9 +508,9 @@ Creates a namespace transaction JSON artifact for the configured namespace and e
     # Defines the fxconfig container image.
     fxconfig_image: "{{ fxconfig_registry_endpoint }}/{{ fxconfig_image_name }}:{{ fxconfig_image_tag }}"
     # Defines the image name used by the fxconfig container image.
-    fxconfig_image_name: fabric-x-tools
+    fxconfig_image_name: chaguar-tools
     # Defines the image tag used by the fxconfig container image.
-    fxconfig_image_tag: 1.0.3
+    fxconfig_image_tag: 1.0.4
     # Defines the fxconfig log format.
     fxconfig_log_format: "%{color}%{time:2006-01-02 15:04:05.000 MST} [%{module}] %{shortfunc} -> %{level:.4s} %{id:03x}%{color:reset} %{message}"
     # Defines the fxconfig log level.
@@ -522,7 +522,7 @@ Creates a namespace transaction JSON artifact for the configured namespace and e
     # Defines the transaction artifact path on the managed host.
     fxconfig_output: "{{ fxconfig_remote_config_dir }}/tx.json"
     # Defines the registry endpoint used by the fxconfig container image.
-    fxconfig_registry_endpoint: "{{ lookup('env', 'FXCONFIG_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    fxconfig_registry_endpoint: "{{ lookup('env', 'FXCONFIG_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Defines the fxconfig remote configuration directory.
     fxconfig_remote_config_dir: "{{ remote_config_dir }}/fxconfig"
     # Provides the base remote configuration directory used by the role.
@@ -552,15 +552,15 @@ Lists namespaces from the configured Chaguar network by mounting the rendered co
     # Defines the fxconfig container image.
     fxconfig_image: "{{ fxconfig_registry_endpoint }}/{{ fxconfig_image_name }}:{{ fxconfig_image_tag }}"
     # Defines the image name used by the fxconfig container image.
-    fxconfig_image_name: fabric-x-tools
+    fxconfig_image_name: chaguar-tools
     # Defines the image tag used by the fxconfig container image.
-    fxconfig_image_tag: 1.0.3
+    fxconfig_image_tag: 1.0.4
     # Defines the fxconfig log format.
     fxconfig_log_format: "%{color}%{time:2006-01-02 15:04:05.000 MST} [%{module}] %{shortfunc} -> %{level:.4s} %{id:03x}%{color:reset} %{message}"
     # Defines the fxconfig log level.
     fxconfig_log_level: info
     # Defines the registry endpoint used by the fxconfig container image.
-    fxconfig_registry_endpoint: "{{ lookup('env', 'FXCONFIG_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    fxconfig_registry_endpoint: "{{ lookup('env', 'FXCONFIG_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Defines the fxconfig remote configuration directory.
     fxconfig_remote_config_dir: "{{ remote_config_dir }}/fxconfig"
     # Provides the base remote configuration directory used by the role.
@@ -590,9 +590,9 @@ Creates a namespace update transaction JSON artifact for the configured namespac
     # Defines the fxconfig container image.
     fxconfig_image: "{{ fxconfig_registry_endpoint }}/{{ fxconfig_image_name }}:{{ fxconfig_image_tag }}"
     # Defines the image name used by the fxconfig container image.
-    fxconfig_image_name: fabric-x-tools
+    fxconfig_image_name: chaguar-tools
     # Defines the image tag used by the fxconfig container image.
-    fxconfig_image_tag: 1.0.3
+    fxconfig_image_tag: 1.0.4
     # Defines the fxconfig log format.
     fxconfig_log_format: "%{color}%{time:2006-01-02 15:04:05.000 MST} [%{module}] %{shortfunc} -> %{level:.4s} %{id:03x}%{color:reset} %{message}"
     # Defines the fxconfig log level.
@@ -606,7 +606,7 @@ Creates a namespace update transaction JSON artifact for the configured namespac
     # Defines the transaction artifact path on the managed host.
     fxconfig_output: "{{ fxconfig_remote_config_dir }}/tx.json"
     # Defines the registry endpoint used by the fxconfig container image.
-    fxconfig_registry_endpoint: "{{ lookup('env', 'FXCONFIG_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    fxconfig_registry_endpoint: "{{ lookup('env', 'FXCONFIG_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Defines the fxconfig remote configuration directory.
     fxconfig_remote_config_dir: "{{ remote_config_dir }}/fxconfig"
     # Provides the base remote configuration directory used by the role.
@@ -636,11 +636,11 @@ Transfers a merged namespace transaction JSON artifact to the managed host, moun
     # Defines the fxconfig container image.
     fxconfig_image: "{{ fxconfig_registry_endpoint }}/{{ fxconfig_image_name }}:{{ fxconfig_image_tag }}"
     # Defines the image name used by the fxconfig container image.
-    fxconfig_image_name: fabric-x-tools
+    fxconfig_image_name: chaguar-tools
     # Defines the image tag used by the fxconfig container image.
-    fxconfig_image_tag: 1.0.3
+    fxconfig_image_tag: 1.0.4
     # Defines the registry endpoint used by the fxconfig container image.
-    fxconfig_registry_endpoint: "{{ lookup('env', 'FXCONFIG_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    fxconfig_registry_endpoint: "{{ lookup('env', 'FXCONFIG_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Defines the fxconfig remote configuration directory.
     fxconfig_remote_config_dir: "{{ remote_config_dir }}/fxconfig"
     # Supplies the local merged namespace transaction JSON file to submit.
