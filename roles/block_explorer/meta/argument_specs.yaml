@@ -126,17 +126,17 @@ argument_specs:
           - Run the container runtime.
       block_explorer_registry_endpoint: &block_explorer_registry_endpoint
         type: str
-        default: "{{ lookup('env', 'BLOCK_EXPLORER_REGISTRY_ENDPOINT') or 'ghcr.io/lf-decentralized-trust-labs' }}"
+        default: "{{ lookup('env', 'BLOCK_EXPLORER_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
         description:
           - Image registry endpoint.
       block_explorer_image_name: &block_explorer_image_name
         type: str
-        default: fabric-x-block-explorer
+        default: block-explorer
         description:
           - Image name used by the Block Explorer container.
       block_explorer_image_tag: &block_explorer_image_tag
         type: str
-        default: 0.1.2
+        default: 0.1.3
         description:
           - Image tag used by the Block Explorer container.
       block_explorer_image: &block_explorer_image

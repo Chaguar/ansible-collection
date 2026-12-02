@@ -180,11 +180,11 @@ Start the combined Block Explorer server and UI as a local container with the re
     # Block Explorer container image.
     block_explorer_image: "{{ block_explorer_registry_endpoint }}/{{ block_explorer_image_name }}:{{ block_explorer_image_tag }}"
     # Image registry endpoint.
-    block_explorer_registry_endpoint: "{{ lookup('env', 'BLOCK_EXPLORER_REGISTRY_ENDPOINT') or 'ghcr.io/lf-decentralized-trust-labs' }}"
+    block_explorer_registry_endpoint: "{{ lookup('env', 'BLOCK_EXPLORER_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Image name used by the Block Explorer container.
-    block_explorer_image_name: fabric-x-block-explorer
+    block_explorer_image_name: block-explorer
     # Image tag used by the Block Explorer container.
-    block_explorer_image_tag: 0.1.2
+    block_explorer_image_tag: 0.1.3
     # Base remote config directory that feeds `block_explorer_remote_config_dir`.
     remote_config_dir: "/var/lfdt/chaguar/block-explorer/config"
     # Remote config directory used by Block Explorer.
@@ -506,11 +506,11 @@ Create or update Kubernetes resources for the combined Block Explorer server and
     # Block Explorer container image.
     block_explorer_image: "{{ block_explorer_registry_endpoint }}/{{ block_explorer_image_name }}:{{ block_explorer_image_tag }}"
     # Image registry endpoint.
-    block_explorer_registry_endpoint: "{{ lookup('env', 'BLOCK_EXPLORER_REGISTRY_ENDPOINT') or 'ghcr.io/lf-decentralized-trust-labs' }}"
+    block_explorer_registry_endpoint: "{{ lookup('env', 'BLOCK_EXPLORER_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Image name used by the Block Explorer container.
-    block_explorer_image_name: fabric-x-block-explorer
+    block_explorer_image_name: block-explorer
     # Image tag used by the Block Explorer container.
-    block_explorer_image_tag: 0.1.2
+    block_explorer_image_tag: 0.1.3
     # Config mount path inside a container or pod.
     block_explorer_container_config_dir: /app/config
     # Rendered Block Explorer config filename.
