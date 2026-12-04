@@ -92,9 +92,9 @@ spec:
                       path: msp/keystore/priv_sk
                     - key: msp-signcert.pem
                       path: msp/signcerts/cert.pem
-{# Must match the cacerts path that secret.yaml.j2 writes into msp/config.yaml. #}
+{# Must match the Certificate references inside msp/config.yaml. #}
                     - key: msp-cacert.pem
-                      path: msp/cacerts/ca.pem
+                      path: msp/cacerts/ca.{{ organization.domain }}-cert.pem
                     - key: msp-config.yaml
                       path: msp/config.yaml
                     - key: tls-server.key
@@ -110,11 +110,38 @@ spec:
                       path: node_config.yaml
                     - key: genesis.block
                       path: genesis.block
-{% for orderer_k8s_mtls_ca_name in orderer_k8s_mtls_ca_names %}
-                    # mTLS CA trusted for client or organization {{ orderer_k8s_mtls_ca_name }}.
-                    - key: mtls-{{ orderer_k8s_mtls_ca_name }}-ca.crt
-                      path: mtls/{{ orderer_k8s_mtls_ca_name }}/ca.crt
+{% if orderer_use_mtls and orderer_mtls_clients is defined %}
+{% for client in orderer_mtls_clients %}
+                    # mTLS CA cert for client {{ client }}.
+                    - key: mtls-client-{{ client }}-ca.crt
+                      path: mtls/{{ client }}/ca.crt
 {% endfor %}
+{% endif %}
+{% if orderer_use_mtls and orderer_mtls_orgs is defined %}
+{% for org in orderer_mtls_orgs %}
+                    # mTLS CA cert for org {{ org.domain }}.
+                    - key: mtls-org-{{ org.domain }}-ca.crt
+                      path: mtls/{{ org.domain }}/ca.crt
+{% endfor %}
+{% endif %}
+{% if orderer_operations_use_mtls and orderer_operations_mtls_clients is defined %}
+{% for client in orderer_operations_mtls_clients %}
+{% if client not in (orderer_mtls_clients | default([])) %}
+                    # Operations mTLS CA cert for client {{ client }}.
+                    - key: mtls-client-{{ client }}-ca.crt
+                      path: mtls/{{ client }}/ca.crt
+{% endif %}
+{% endfor %}
+{% endif %}
+{% if orderer_operations_use_mtls and orderer_operations_mtls_orgs is defined %}
+{% for org in orderer_operations_mtls_orgs %}
+{% if org.domain not in ((orderer_mtls_orgs | default([])) | map(attribute='domain') | list) %}
+                    # Operations mTLS CA cert for org {{ org.domain }}.
+                    - key: mtls-org-{{ org.domain }}-ca.crt
+                      path: mtls/{{ org.domain }}/ca.crt
+{% endif %}
+{% endfor %}
+{% endif %}
 {% if k8s_image_pull_secret is defined and k8s_image_pull_secret %}
       imagePullSecrets:
         # Secret used to pull the orderer image from a private registry.
