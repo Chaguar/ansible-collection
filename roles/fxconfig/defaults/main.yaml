@@ -21,7 +21,7 @@ fxconfig_container_config_dir: /config
 # Includes C(inventory_hostname) by default so container names never collide when this role runs across multiple hosts in parallel against the same local container storage.
 fxconfig_container_name: fxconfig-{{ inventory_hostname }}
 # Selects the Git ref used by build and install workflows.
-fxconfig_git_commit: v1.0.3
+fxconfig_git_commit: v1.0.4
 # Defines the Git host used to resolve the Chaguar source repository.
 fxconfig_git_hub_url: github.com
 # Defines the Chaguar source repository path.
@@ -29,9 +29,9 @@ fxconfig_git_repo: hyperledger/fabric-x
 # Defines the fxconfig container image.
 fxconfig_image: "{{ fxconfig_registry_endpoint }}/{{ fxconfig_image_name }}:{{ fxconfig_image_tag }}"
 # Defines the image name used by the fxconfig container image.
-fxconfig_image_name: fabric-x-tools
+fxconfig_image_name: chaguar-tools
 # Defines the image tag used by the fxconfig container image.
-fxconfig_image_tag: 1.0.3
+fxconfig_image_tag: 1.0.4
 # Defines the fxconfig log format.
 fxconfig_log_format: "%{color}%{time:2006-01-02 15:04:05.000 MST} [%{module}] %{shortfunc} -> %{level:.4s} %{id:03x}%{color:reset} %{message}"
 # Defines the fxconfig log level.
@@ -45,7 +45,7 @@ fxconfig_mtls_client_key_path: '{{ remote_config_dir }}/tls/server.key'
 # Defines the transaction artifact path on the managed host.
 fxconfig_output: '{{ fxconfig_remote_config_dir }}/tx.json'
 # Defines the registry endpoint used by the fxconfig container image.
-fxconfig_registry_endpoint: "{{ lookup('env', 'FXCONFIG_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+fxconfig_registry_endpoint: "{{ lookup('env', 'FXCONFIG_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
 # Defines the fxconfig remote configuration directory.
 fxconfig_remote_config_dir: '{{ remote_config_dir }}/fxconfig'
 # Defines the Go package path containing the fxconfig source code.

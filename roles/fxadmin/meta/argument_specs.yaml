@@ -96,7 +96,7 @@ argument_specs:
           - "Defines how long C(follow) waits for the submitted configuration update to commit."
       fxadmin_git_commit: &fxadmin_git_commit
         type: str
-        default: "v1.0.3"
+        default: "v1.0.4"
         description:
           - "Selects the Git ref used by build and install workflows."
       fxadmin_git_hub_url: &fxadmin_git_hub_url
@@ -116,12 +116,12 @@ argument_specs:
           - "Defines the fxadmin container image."
       fxadmin_image_name: &fxadmin_image_name
         type: str
-        default: "fabric-x-tools"
+        default: "chaguar-tools"
         description:
           - "Defines the image name used by the fxadmin container image."
       fxadmin_image_tag: &fxadmin_image_tag
         type: str
-        default: "1.0.3"
+        default: "1.0.4"
         description:
           - "Defines the image tag used by the fxadmin container image, which must be at least 1.0.2 because earlier tags do not bundle the fxadmin binary."
       fxadmin_jq_args: &fxadmin_jq_args
@@ -182,7 +182,7 @@ argument_specs:
           - "Example: C(/tmp/chaguar/config-build/fxadmin-artifacts/config_tx.pb)."
       fxadmin_registry_endpoint: &fxadmin_registry_endpoint
         type: str
-        default: "{{ lookup('env', 'FXADMIN_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+        default: "{{ lookup('env', 'FXADMIN_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
         description:
           - "Defines the registry endpoint used by the fxadmin container image."
       fxadmin_remote_config_dir: &fxadmin_remote_config_dir

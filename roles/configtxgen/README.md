@@ -213,7 +213,7 @@ Build the `configtxgen` binary from the Chaguar source tree on the control node.
     # Repository path for `configtxgen_bin_package`.
     configtxgen_git_repo: hyperledger/fabric-x
     # Git reference used by the binary build and install entry points.
-    configtxgen_git_commit: v1.0.3
+    configtxgen_git_commit: v1.0.4
     # Go package path for the `configtxgen` source tree.
     configtxgen_source_code_package: tools/configtxgen
     # Executable name used by the binary and container entry points.
@@ -243,7 +243,7 @@ Install the `configtxgen` Go package through the shared `bin` role. The installe
     # Go package reference used by `bin/install`.
     configtxgen_bin_package: "{{ configtxgen_git_hub_url }}/{{ configtxgen_git_repo }}/{{ configtxgen_source_code_package }}"
     # Git reference used by the binary build and install entry points.
-    configtxgen_git_commit: v1.0.3
+    configtxgen_git_commit: v1.0.4
     # Executable name used by the binary and container entry points.
     configtxgen_bin_name: configtxgen
     # Directory used as the `configtxgen` binary destination or lookup path.
@@ -301,11 +301,11 @@ Run `configtxgen` in a container to generate the channel genesis block. The cont
     # Container name used by the container entry point.
     configtxgen_container_name: configtxgen
     # Image registry endpoint for `configtxgen_image`.
-    configtxgen_registry_endpoint: "{{ lookup('env', 'CONFIGTXGEN_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    configtxgen_registry_endpoint: "{{ lookup('env', 'CONFIGTXGEN_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Image repository name for `configtxgen_image`.
-    configtxgen_image_name: fabric-x-tools
+    configtxgen_image_name: chaguar-tools
     # Image tag for `configtxgen_image`.
-    configtxgen_image_tag: 1.0.3
+    configtxgen_image_tag: 1.0.4
     # Full container image reference for `configtxgen`.
     configtxgen_image: "{{ configtxgen_registry_endpoint }}/{{ configtxgen_image_name }}:{{ configtxgen_image_tag }}"
     # Executable name used by the binary and container entry points.

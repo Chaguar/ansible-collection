@@ -28,13 +28,13 @@ idemixgen_git_repo: IBM/idemix
 # Defines the container image used to run idemixgen.
 idemixgen_image: "{{ idemixgen_registry_endpoint }}/{{ idemixgen_image_name }}:{{ idemixgen_image_tag }}"
 # Defines the image name used for the idemixgen container.
-idemixgen_image_name: fabric-x-tools
+idemixgen_image_name: chaguar-tools
 # Defines the image tag used for the idemixgen container.
-idemixgen_image_tag: 1.0.3
+idemixgen_image_tag: 1.0.4
 # Sets the host directory where the generated artifacts are written.
 idemixgen_output_dir: '{{ config_build_dir }}/idemixgen-artifacts'
 # Defines the container registry used for the idemixgen image.
-idemixgen_registry_endpoint: "{{ lookup('env', 'IDEMIXGEN_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+idemixgen_registry_endpoint: "{{ lookup('env', 'IDEMIXGEN_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
 # Defines the revocation handle embedded in the signer configuration.
 # Defaults to C(idemixgen_enrollment_id) so repeated runs fingerprint identically; the tool accepts any string.
 idemixgen_rev_handle: '{{ idemixgen_enrollment_id }}'

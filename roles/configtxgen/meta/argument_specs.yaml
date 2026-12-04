@@ -13,18 +13,18 @@ argument_specs:
     options:
       configtxgen_registry_endpoint: &configtxgen_registry_endpoint
         type: str
-        default: "{{ lookup('env', 'CONFIGTXGEN_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+        default: "{{ lookup('env', 'CONFIGTXGEN_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
         description:
           - Image registry endpoint for C(configtxgen_image).
       configtxgen_image_name: &configtxgen_image_name
         type: str
-        default: "fabric-x-tools"
+        default: "chaguar-tools"
         description:
           - Image repository name for C(configtxgen_image).
       configtxgen_image_tag: &configtxgen_image_tag
         type: str
         required: false
-        default: "1.0.3"
+        default: "1.0.4"
         description:
           - Image tag for C(configtxgen_image).
       configtxgen_image: &configtxgen_image
@@ -50,7 +50,7 @@ argument_specs:
       configtxgen_git_commit: &configtxgen_git_commit
         type: str
         required: false
-        default: v1.0.3
+        default: v1.0.4
         description:
           - Git reference used by the binary build and install entry points.
       configtxgen_source_code_package: &configtxgen_source_code_package

@@ -22,7 +22,7 @@ fxadmin_current_block: '{{ configtxgen_artifacts_dir }}/{{ channel_id }}_block.p
 # Defines how long C(follow) waits for the submitted configuration update to commit.
 fxadmin_follow_timeout: 60s
 # Selects the Git ref used by build and install workflows.
-fxadmin_git_commit: v1.0.3
+fxadmin_git_commit: v1.0.4
 # Defines the Git host used to resolve the Chaguar source repository.
 fxadmin_git_hub_url: github.com
 # Defines the Chaguar source repository path.
@@ -30,9 +30,9 @@ fxadmin_git_repo: hyperledger/fabric-x
 # Defines the fxadmin container image.
 fxadmin_image: "{{ fxadmin_registry_endpoint }}/{{ fxadmin_image_name }}:{{ fxadmin_image_tag }}"
 # Defines the image name used by the fxadmin container image.
-fxadmin_image_name: fabric-x-tools
+fxadmin_image_name: chaguar-tools
 # Defines the image tag used by the fxadmin container image, which must be at least 1.0.2 because earlier tags do not bundle the fxadmin binary.
-fxadmin_image_tag: 1.0.3
+fxadmin_image_tag: 1.0.4
 # Defines the values passed to C(fxadmin_jq_filter), which reads them as C($args).
 fxadmin_jq_args: {}
 # Defines the certificate path on the host, reused from the node's own TLS identity, that fxadmin presents for mTLS.
@@ -42,7 +42,7 @@ fxadmin_mtls_client_key_path: '{{ remote_config_dir }}/tls/server.key'
 # Defines the MSP identifier written into the rendered admin configuration.
 fxadmin_msp_id: '{{ organization.name }}MSP'
 # Defines the registry endpoint used by the fxadmin container image.
-fxadmin_registry_endpoint: "{{ lookup('env', 'FXADMIN_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+fxadmin_registry_endpoint: "{{ lookup('env', 'FXADMIN_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
 # Defines the fxadmin remote configuration directory.
 fxadmin_remote_config_dir: '{{ remote_config_dir }}/fxadmin'
 # Defines the Go package path containing the fxadmin source code.
