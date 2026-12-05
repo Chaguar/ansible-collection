@@ -30,5 +30,6 @@
   kubernetes.core.k8s:
     state: present
     namespace: "{{ k8s_namespace | default('default') }}"
-    template:
-      path: k8s/configmap-sidecar.yaml.j2
+    # Rendered through the template lookup so that its includes resolve from
+    # the role's templates dir.
+    definition: "{{ lookup('ansible.builtin.template', 'k8s/configmap-sidecar.yaml.j2') }}"

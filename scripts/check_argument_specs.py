@@ -31,7 +31,7 @@ import sys
 from pathlib import Path
 
 import yaml
-from jinja2 import Environment, TemplateAssertionError, TemplateSyntaxError, meta
+from jinja2 import Environment, TemplateAssertionError, TemplateSyntaxError, meta, nodes
 from jinja2.visitor import NodeVisitor
 from yaml.events import AliasEvent
 from yaml.nodes import MappingNode, ScalarNode, SequenceNode
@@ -407,12 +407,17 @@ def resolve_template_candidates(templates_dir, current_dir, template_ref):
 
     path = Path(template_ref)
     if path.is_absolute():
-        candidate = path
+        candidates = [path]
     else:
-        candidate = templates_dir / path
+        # Like Ansible's search path: the including template's dir, then the
+        # role's templates dir.
+        candidates = [templates_dir / path]
+        if current_dir is not None:
+            candidates.insert(0, current_dir / path)
 
-    if candidate.is_file():
-        return [candidate]
+    for candidate in candidates:
+        if candidate.is_file():
+            return [candidate]
     return []
 
 
@@ -446,6 +451,47 @@ def extract_template_file_vars(template_file, templates_dir, seen=None):
     return variables
 
 
+TEMPLATE_LOOKUP_NAMES = {"template", "ansible.builtin.template"}
+
+
+def template_lookup_path_ref(node):
+    """Return a template reference for a lookup path expression, or None.
+
+    Constant parts are kept and every other part becomes a Jinja segment, so
+    ``'k8s/deployment-' + component + '.yaml.j2'`` resolves like the
+    ``k8s/deployment-{{ component }}.yaml.j2`` form of ``template.path``.
+    """
+    if isinstance(node, nodes.Const) and isinstance(node.value, str):
+        return node.value
+    if isinstance(node, (nodes.Add, nodes.Concat)):
+        operands = node.nodes if isinstance(node, nodes.Concat) else [node.left, node.right]
+        parts = []
+        for operand in operands:
+            part = template_lookup_path_ref(operand)
+            parts.append("{{ x }}" if part is None else part)
+        return "".join(parts)
+    return None
+
+
+def collect_template_lookup_refs(value, source):
+    """Return template references from ``lookup('template', ...)`` calls in a string."""
+    if not isinstance(value, str) or not is_jinja_template(value):
+        return []
+    refs = []
+    for call in parse_jinja_ast(value, source).find_all(nodes.Call):
+        if not (isinstance(call.node, nodes.Name) and call.node.name == "lookup"):
+            continue
+        if len(call.args) < 2:
+            continue
+        plugin = call.args[0]
+        if not (isinstance(plugin, nodes.Const) and plugin.value in TEMPLATE_LOOKUP_NAMES):
+            continue
+        ref = template_lookup_path_ref(call.args[1])
+        if ref is not None:
+            refs.append(ref)
+    return refs
+
+
 def collect_template_refs_from_task(value):
     """Return template source/path references used directly by a task list."""
     refs = []
@@ -471,6 +517,11 @@ def collect_template_refs_from_task(value):
                 refs.append(path)
         elif isinstance(template, str):
             refs.append(template)
+        # A template lookup as the definition renders like ``template``, and also
+        # resolves includes from the role's templates dir.
+        refs.extend(
+            collect_template_lookup_refs(k8s_task.get("definition"), "kubernetes.core.k8s definition")
+        )
 
     for nested_key in ("block", "rescue", "always"):
         nested_tasks = value.get(nested_key)

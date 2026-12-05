@@ -46,8 +46,9 @@
   kubernetes.core.k8s:
     state: present
     namespace: "{{ k8s_namespace | default('default') }}"
-    template:
-      path: "k8s/deployment-{{ committer_component_type }}.yaml.j2"
+    # Rendered through the template lookup so that its includes resolve from
+    # the role's templates dir.
+    definition: "{{ lookup('ansible.builtin.template', 'k8s/deployment-' + committer_component_type + '.yaml.j2') }}"
     wait: true
     wait_timeout: "{{ committer_k8s_wait_timeout }}"
   when:
@@ -60,8 +61,9 @@
   kubernetes.core.k8s:
     state: present
     namespace: "{{ k8s_namespace | default('default') }}"
-    template:
-      path: "k8s/statefulset-{{ committer_component_type }}.yaml.j2"
+    # Rendered through the template lookup so that its includes resolve from
+    # the role's templates dir.
+    definition: "{{ lookup('ansible.builtin.template', 'k8s/statefulset-' + committer_component_type + '.yaml.j2') }}"
     wait: true
     wait_timeout: "{{ committer_k8s_wait_timeout }}"
   when:

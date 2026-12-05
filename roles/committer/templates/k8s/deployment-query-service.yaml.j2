@@ -45,83 +45,11 @@ spec:
               containerPort: {{ committer_metrics_port }}
               protocol: TCP
           volumeMounts:
-            # Main query-service configuration file.
+            # Config file, crypto material and CA certs, projected from the
+            # ConfigMap and Secret into one read-only directory (see volumes below).
             - name: config
-              mountPath: {{ committer_container_config_dir }}/{{ committer_config_file }}
-              subPath: config-query-service.yml
-{% if committer_use_tls %}
-            # TLS private key.
-            - name: secret
-              mountPath: {{ committer_container_config_dir }}/tls/server.key
-              subPath: tls-server.key
+              mountPath: {{ committer_container_config_dir }}
               readOnly: true
-            # TLS server certificate.
-            - name: secret
-              mountPath: {{ committer_container_config_dir }}/tls/server.crt
-              subPath: tls-server.crt
-              readOnly: true
-            # TLS CA certificate (also used for mTLS client trust).
-            - name: secret
-              mountPath: {{ committer_container_config_dir }}/tls/ca.crt
-              subPath: tls-ca.crt
-              readOnly: true
-{% endif %}
-{% if postgres_db_host is defined and hostvars[postgres_db_host].postgres_use_tls is defined and hostvars[postgres_db_host].postgres_use_tls %}
-            # Postgres DB TLS CA certificate.
-            - name: config
-              mountPath: {{ committer_container_config_dir }}/tls/db/ca.crt
-              subPath: tls-db-ca.crt
-              readOnly: true
-{% elif yugabyte_cluster_ref_id is defined %}
-{% set yugabyte_cluster_ref_host = groups['all'] | map('extract', hostvars) | selectattr('yugabyte_cluster_id', 'defined') | selectattr('yugabyte_cluster_id', '==', yugabyte_cluster_ref_id) | map(attribute='inventory_hostname') | first %}
-{% if hostvars[yugabyte_cluster_ref_host].yugabyte_use_tls is defined and hostvars[yugabyte_cluster_ref_host].yugabyte_use_tls %}
-            # YugabyteDB TLS CA certificate.
-            - name: config
-              mountPath: {{ committer_container_config_dir }}/tls/db/ca.crt
-              subPath: tls-db-ca.crt
-              readOnly: true
-{% endif %}
-{% endif %}
-{% if committer_monitoring_use_mtls and committer_monitoring_mtls_clients is defined %}
-{% for committer_monitoring_mtls_client in committer_monitoring_mtls_clients %}
-{% if committer_monitoring_mtls_client not in (committer_mtls_clients | default([])) %}
-            # mTLS monitoring CA cert for client {{ committer_monitoring_mtls_client }}.
-            - name: config
-              mountPath: {{ committer_container_config_dir }}/mtls/{{ committer_monitoring_mtls_client }}/ca.crt
-              subPath: mtls-client-{{ committer_monitoring_mtls_client }}-ca.crt
-              readOnly: true
-{% endif %}
-{% endfor %}
-{% endif %}
-{% if committer_monitoring_use_mtls and committer_monitoring_mtls_orgs is defined %}
-{% for committer_monitoring_mtls_org in committer_monitoring_mtls_orgs %}
-{% if committer_monitoring_mtls_org not in (committer_mtls_orgs | default([])) %}
-            # mTLS monitoring CA cert for org {{ committer_monitoring_mtls_org.domain }}.
-            - name: config
-              mountPath: {{ committer_container_config_dir }}/mtls/{{ committer_monitoring_mtls_org.domain }}/ca.crt
-              subPath: mtls-org-{{ committer_monitoring_mtls_org.domain }}-ca.crt
-              readOnly: true
-{% endif %}
-{% endfor %}
-{% endif %}
-{% if committer_use_mtls and committer_mtls_clients is defined %}
-{% for current_mtls_client in committer_mtls_clients %}
-            # mTLS CA cert for client {{ current_mtls_client }}.
-            - name: config
-              mountPath: {{ committer_container_config_dir }}/mtls/{{ current_mtls_client }}/ca.crt
-              subPath: mtls-client-{{ current_mtls_client }}-ca.crt
-              readOnly: true
-{% endfor %}
-{% endif %}
-{% if committer_use_mtls and committer_mtls_orgs is defined %}
-{% for current_mtls_org in committer_mtls_orgs %}
-            # mTLS CA cert for org {{ current_mtls_org.domain }}.
-            - name: config
-              mountPath: {{ committer_container_config_dir }}/mtls/{{ current_mtls_org.domain }}/ca.crt
-              subPath: mtls-org-{{ current_mtls_org.domain }}-ca.crt
-              readOnly: true
-{% endfor %}
-{% endif %}
           readinessProbe:
             tcpSocket:
               port: metrics
@@ -140,14 +68,43 @@ spec:
             successThreshold: 1
       volumes:
         - name: config
-          configMap:
-            name: {{ committer_k8s_resource_name }}-config
+          # Projects the ConfigMap (config file, CA certs, DB CA) and the Secret
+          # (TLS key and certs) into one directory.
+          projected:
             defaultMode: 0640
+            sources:
+              - configMap:
+                  name: {{ committer_k8s_resource_name }}-config
+                  items:
+                    # Main query-service configuration file.
+                    - key: config-query-service.yml
+                      path: {{ committer_config_file }}
+{% if postgres_db_host is defined and hostvars[postgres_db_host].postgres_use_tls is defined and hostvars[postgres_db_host].postgres_use_tls %}
+                    # Postgres DB TLS CA certificate.
+                    - key: tls-db-ca.crt
+                      path: tls/db/ca.crt
+{% elif yugabyte_cluster_ref_id is defined %}
+{% set yugabyte_cluster_ref_host = groups['all'] | map('extract', hostvars) | selectattr('yugabyte_cluster_id', 'defined') | selectattr('yugabyte_cluster_id', '==', yugabyte_cluster_ref_id) | map(attribute='inventory_hostname') | first %}
+{% if hostvars[yugabyte_cluster_ref_host].yugabyte_use_tls is defined and hostvars[yugabyte_cluster_ref_host].yugabyte_use_tls %}
+                    # YugabyteDB TLS CA certificate.
+                    - key: tls-db-ca.crt
+                      path: tls/db/ca.crt
+{% endif %}
+{% endif %}
+{% include './sections/mtls-ca-items.yaml.j2' %}
 {% if committer_use_tls %}
-        - name: secret
-          secret:
-            secretName: {{ committer_k8s_resource_name }}-secret
-            defaultMode: 0640
+              - secret:
+                  name: {{ committer_k8s_resource_name }}-secret
+                  items:
+                    # TLS private key.
+                    - key: tls-server.key
+                      path: tls/server.key
+                    # TLS server certificate.
+                    - key: tls-server.crt
+                      path: tls/server.crt
+                    # TLS CA certificate (also used for mTLS client trust).
+                    - key: tls-ca.crt
+                      path: tls/ca.crt
 {% endif %}
 {% if k8s_image_pull_secret is defined and k8s_image_pull_secret %}
       imagePullSecrets:

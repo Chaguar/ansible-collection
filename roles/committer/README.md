@@ -1735,8 +1735,6 @@ Creates the committer Service, and optional NodePort and LoadBalancer Services, 
     committer_container_data_dir: /data
     # Inventory host name of the coordinator component.
     committer_coordinator: "committer-coordinator-1"
-    # Crypto material base name for the committer.
-    committer_crypto_name: "{{ organization.peer.name | default(inventory_hostname) }}"
     # Fully qualified committer image.
     committer_image: "{{ committer_registry_endpoint }}/{{ committer_image_name }}:{{ committer_image_tag }}"
     # Image name for the committer container.
