@@ -1510,7 +1510,6 @@ argument_specs:
       committer_container_config_dir: *committer_container_config_dir
       committer_container_data_dir: *committer_container_data_dir
       committer_coordinator: *committer_coordinator
-      committer_crypto_name: *committer_crypto_name
       committer_image: *committer_image
       committer_image_name: *committer_image_name
       committer_image_tag: *committer_image_tag

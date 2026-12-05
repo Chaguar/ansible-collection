@@ -32,46 +32,50 @@ spec:
             - "--config={{ committer_container_config_dir }}/{{ committer_config_file }}"
             - "--timeout={{ committer_init_db_timeout }}"
           volumeMounts:
+            # Config file, crypto material and CA certs, projected from the
+            # ConfigMap and Secret into one read-only directory (see volumes below).
             - name: config
-              mountPath: {{ committer_container_config_dir }}/{{ committer_config_file }}
-              subPath: config-validator.yml
-{% if committer_use_tls %}
-            - name: secret
-              mountPath: {{ committer_container_config_dir }}/tls/server.key
-              subPath: tls-server.key
+              mountPath: {{ committer_container_config_dir }}
               readOnly: true
-            - name: secret
-              mountPath: {{ committer_container_config_dir }}/tls/server.crt
-              subPath: tls-server.crt
-              readOnly: true
-            - name: secret
-              mountPath: {{ committer_container_config_dir }}/tls/ca.crt
-              subPath: tls-ca.crt
-              readOnly: true
-{% endif %}
+      volumes:
+        - name: config
+          # Projects the ConfigMap (config file, CA certs, DB CA) and the Secret
+          # (TLS key and certs) into one directory.
+          projected:
+            defaultMode: 0640
+            sources:
+              - configMap:
+                  name: {{ committer_k8s_resource_name }}-config
+                  items:
+                    # Main validator configuration file.
+                    - key: config-validator.yml
+                      path: {{ committer_config_file }}
 {% if postgres_db_host is defined and hostvars[postgres_db_host].postgres_use_tls is defined and hostvars[postgres_db_host].postgres_use_tls %}
-            - name: config
-              mountPath: {{ committer_container_config_dir }}/tls/db/ca.crt
-              subPath: tls-db-ca.crt
-              readOnly: true
+                    # Postgres DB TLS CA certificate.
+                    - key: tls-db-ca.crt
+                      path: tls/db/ca.crt
 {% elif yugabyte_cluster_ref_id is defined %}
 {% set yugabyte_cluster_ref_host = groups['all'] | map('extract', hostvars) | selectattr('yugabyte_cluster_id', 'defined') | selectattr('yugabyte_cluster_id', '==', yugabyte_cluster_ref_id) | map(attribute='inventory_hostname') | first %}
 {% if hostvars[yugabyte_cluster_ref_host].yugabyte_use_tls is defined and hostvars[yugabyte_cluster_ref_host].yugabyte_use_tls %}
-            - name: config
-              mountPath: {{ committer_container_config_dir }}/tls/db/ca.crt
-              subPath: tls-db-ca.crt
-              readOnly: true
+                    # YugabyteDB TLS CA certificate.
+                    - key: tls-db-ca.crt
+                      path: tls/db/ca.crt
 {% endif %}
 {% endif %}
-      volumes:
-        - name: config
-          configMap:
-            name: {{ committer_k8s_resource_name }}-config
-            defaultMode: 0640
-        - name: secret
-          secret:
-            secretName: {{ committer_k8s_resource_name }}-secret
-            defaultMode: 0640
+{% if committer_use_tls %}
+              - secret:
+                  name: {{ committer_k8s_resource_name }}-secret
+                  items:
+                    # TLS private key.
+                    - key: tls-server.key
+                      path: tls/server.key
+                    # TLS server certificate.
+                    - key: tls-server.crt
+                      path: tls/server.crt
+                    # TLS CA certificate (also used for mTLS client trust).
+                    - key: tls-ca.crt
+                      path: tls/ca.crt
+{% endif %}
 {% if k8s_image_pull_secret is defined and k8s_image_pull_secret %}
       imagePullSecrets:
         - name: {{ k8s_image_pull_secret }}
