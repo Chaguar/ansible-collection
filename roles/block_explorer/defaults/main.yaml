@@ -14,11 +14,11 @@ block_explorer_use_openshift: false
 # Run the container runtime.
 block_explorer_use_container: '{{ (not block_explorer_use_k8s) and (not block_explorer_use_openshift) }}'
 # Image registry endpoint.
-block_explorer_registry_endpoint: "{{ lookup('env', 'BLOCK_EXPLORER_REGISTRY_ENDPOINT') or 'ghcr.io/lf-decentralized-trust-labs' }}"
+block_explorer_registry_endpoint: "{{ lookup('env', 'BLOCK_EXPLORER_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
 # Image name used by the Block Explorer container.
-block_explorer_image_name: fabric-x-block-explorer
+block_explorer_image_name: block-explorer
 # Image tag used by the Block Explorer container.
-block_explorer_image_tag: 0.1.2
+block_explorer_image_tag: 0.1.3
 # Block Explorer container image.
 block_explorer_image: "{{ block_explorer_registry_endpoint }}/{{ block_explorer_image_name }}:{{ block_explorer_image_tag }}"
 # Container name used by the runtime.

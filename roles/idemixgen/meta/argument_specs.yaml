@@ -79,13 +79,13 @@ argument_specs:
           - "Defines the container image used to run idemixgen."
       idemixgen_image_name: &idemixgen_image_name
         type: str
-        default: "fabric-x-tools"
+        default: "chaguar-tools"
         description:
           - "Defines the image name used for the idemixgen container."
       idemixgen_image_tag: &idemixgen_image_tag
         type: str
         required: false
-        default: "1.0.3"
+        default: "1.0.4"
         description:
           - "Defines the image tag used for the idemixgen container."
       idemixgen_output_dir: &idemixgen_output_dir
@@ -101,7 +101,7 @@ argument_specs:
           - "Example: C(org1.example.com)."
       idemixgen_registry_endpoint: &idemixgen_registry_endpoint
         type: str
-        default: "{{ lookup('env', 'IDEMIXGEN_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+        default: "{{ lookup('env', 'IDEMIXGEN_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
         description:
           - "Defines the container registry used for the idemixgen image."
       idemixgen_rev_handle: &idemixgen_rev_handle

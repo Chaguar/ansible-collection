@@ -47,7 +47,7 @@ Build the `configtxlator` binary from the Chaguar source tree on the control nod
     # Executable name used by the binary and container entry points.
     configtxlator_bin_name: configtxlator
     # Git reference used by the binary build and install entry points.
-    configtxlator_git_commit: v1.0.3
+    configtxlator_git_commit: v1.0.4
     # Git host for `configtxlator_bin_package`.
     configtxlator_git_hub_url: github.com
     # Repository path for `configtxlator_bin_package`.
@@ -75,7 +75,7 @@ Install the `configtxlator` Go package through the shared `bin` role. The instal
     # Go package reference used by `bin/install`.
     configtxlator_bin_package: "{{ configtxlator_git_hub_url }}/{{ configtxlator_git_repo }}/{{ configtxlator_source_code_package }}"
     # Git reference used by the binary build and install entry points.
-    configtxlator_git_commit: v1.0.3
+    configtxlator_git_commit: v1.0.4
     # Git host for `configtxlator_bin_package`.
     configtxlator_git_hub_url: github.com
     # Repository path for `configtxlator_bin_package`.
@@ -195,9 +195,9 @@ Run `configtxlator proto_encode` as a one-shot auto-removing container. Mounts `
     # Full container image reference for `configtxlator`.
     configtxlator_image: "{{ configtxlator_registry_endpoint }}/{{ configtxlator_image_name }}:{{ configtxlator_image_tag }}"
     # Image repository name for `configtxlator_image`.
-    configtxlator_image_name: fabric-x-tools
+    configtxlator_image_name: chaguar-tools
     # Image tag for `configtxlator_image`.
-    configtxlator_image_tag: 1.0.3
+    configtxlator_image_tag: 1.0.4
     # Filename of the input file within `configtxlator_artifacts_dir` for `proto_encode` and `proto_decode`.
     configtxlator_input_file: "config.json"
     # Filename of the output file within `configtxlator_artifacts_dir` written by `proto_encode`, `proto_decode`, and `compute_update`.
@@ -205,7 +205,7 @@ Run `configtxlator proto_encode` as a one-shot auto-removing container. Mounts `
     # Fully qualified protobuf message type passed to `proto_encode` and `proto_decode`.
     configtxlator_proto_type: "common.Block"
     # Image registry endpoint for `configtxlator_image`.
-    configtxlator_registry_endpoint: "{{ lookup('env', 'CONFIGTXLATOR_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    configtxlator_registry_endpoint: "{{ lookup('env', 'CONFIGTXLATOR_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
   ansible.builtin.include_role:
     name: lfdt.chaguar.configtxlator
     tasks_from: container/proto_encode
@@ -233,9 +233,9 @@ Run `configtxlator proto_decode` as a one-shot auto-removing container. Mounts `
     # Full container image reference for `configtxlator`.
     configtxlator_image: "{{ configtxlator_registry_endpoint }}/{{ configtxlator_image_name }}:{{ configtxlator_image_tag }}"
     # Image repository name for `configtxlator_image`.
-    configtxlator_image_name: fabric-x-tools
+    configtxlator_image_name: chaguar-tools
     # Image tag for `configtxlator_image`.
-    configtxlator_image_tag: 1.0.3
+    configtxlator_image_tag: 1.0.4
     # Filename of the input file within `configtxlator_artifacts_dir` for `proto_encode` and `proto_decode`.
     configtxlator_input_file: "config.json"
     # Filename of the output file within `configtxlator_artifacts_dir` written by `proto_encode`, `proto_decode`, and `compute_update`.
@@ -243,7 +243,7 @@ Run `configtxlator proto_decode` as a one-shot auto-removing container. Mounts `
     # Fully qualified protobuf message type passed to `proto_encode` and `proto_decode`.
     configtxlator_proto_type: "common.Block"
     # Image registry endpoint for `configtxlator_image`.
-    configtxlator_registry_endpoint: "{{ lookup('env', 'CONFIGTXLATOR_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    configtxlator_registry_endpoint: "{{ lookup('env', 'CONFIGTXLATOR_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
   ansible.builtin.include_role:
     name: lfdt.chaguar.configtxlator
     tasks_from: container/proto_decode
@@ -273,15 +273,15 @@ Run `configtxlator compute_update` as a one-shot auto-removing container. Mounts
     # Full container image reference for `configtxlator`.
     configtxlator_image: "{{ configtxlator_registry_endpoint }}/{{ configtxlator_image_name }}:{{ configtxlator_image_tag }}"
     # Image repository name for `configtxlator_image`.
-    configtxlator_image_name: fabric-x-tools
+    configtxlator_image_name: chaguar-tools
     # Image tag for `configtxlator_image`.
-    configtxlator_image_tag: 1.0.3
+    configtxlator_image_tag: 1.0.4
     # Filename of the original config proto within `configtxlator_artifacts_dir` passed to `compute_update`.
     configtxlator_original_file: "original_config.pb"
     # Filename of the output file within `configtxlator_artifacts_dir` written by `proto_encode`, `proto_decode`, and `compute_update`.
     configtxlator_output_file: "config.pb"
     # Image registry endpoint for `configtxlator_image`.
-    configtxlator_registry_endpoint: "{{ lookup('env', 'CONFIGTXLATOR_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    configtxlator_registry_endpoint: "{{ lookup('env', 'CONFIGTXLATOR_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Filename of the updated config proto within `configtxlator_artifacts_dir` passed to `compute_update`.
     configtxlator_updated_file: "modified_config.pb"
   ansible.builtin.include_role:
