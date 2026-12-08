@@ -36,7 +36,7 @@ Installs the Go runtime when it is not already present on the target host. Maps 
 - name: Install the Go toolchain on the target host
   vars:
     # Specifies the Go release version to install.
-    go_version: 1.25.8
+    go_version: 1.27.4
     # Sets the base directory where the Go distribution is extracted.
     go_install_dir: /usr/local
   ansible.builtin.include_role:
