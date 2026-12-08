@@ -1475,7 +1475,7 @@ argument_specs:
   k8s/init_db:
     short_description: Initialize the committer database with a Kubernetes Job
     description:
-      - "Run C(committer init-db) as a Job against the validator ConfigMap and Secret. Job specs are immutable, but committer init-db is itself idempotent, so an already-applied Job is left as-is."
+      - "Run C(committer init-db) as a Job against the validator ConfigMap and Secret. Job specs are immutable, so the previous Job is deleted and recreated on every run; committer init-db is itself idempotent."
       - Waits for the Job to reach the Complete condition before returning.
     options:
       committer_component_type: *committer_component_type

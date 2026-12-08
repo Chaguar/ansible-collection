@@ -5,15 +5,18 @@
 #
 
 # A Job's pod template is immutable, so re-applying a changed template to an
-# existing Job fails. committer init-db is idempotent: an existing Job is left
-# as-is and only waited for.
-- name: Look up the committer database-init Job
-  kubernetes.core.k8s_info:
+# existing Job fails. committer init-db is idempotent: remove the previous Job
+# and recreate it, so the current image's init-db always runs.
+- name: Remove the previous committer database-init Job
+  kubernetes.core.k8s:
+    state: absent
     api_version: batch/v1
     kind: Job
     name: "{{ committer_k8s_resource_name }}-init-db"
     namespace: "{{ k8s_namespace | default('default') }}"
-  register: committer_k8s_init_db_job
+    delete_options:
+      propagationPolicy: Background
+    wait: true
 
 - name: Initialize the committer database with a Kubernetes Job
   vars:
@@ -28,19 +31,3 @@
       type: Complete
       status: "True"
     wait_timeout: "{{ committer_k8s_init_db_wait_timeout }}"
-  when:
-    - committer_k8s_init_db_job.resources | length == 0
-
-- name: Wait for the existing committer database-init Job to complete
-  kubernetes.core.k8s_info:
-    api_version: batch/v1
-    kind: Job
-    name: "{{ committer_k8s_resource_name }}-init-db"
-    namespace: "{{ k8s_namespace | default('default') }}"
-    wait: true
-    wait_condition:
-      type: Complete
-      status: "True"
-    wait_timeout: "{{ committer_k8s_init_db_wait_timeout }}"
-  when:
-    - committer_k8s_init_db_job.resources | length > 0
