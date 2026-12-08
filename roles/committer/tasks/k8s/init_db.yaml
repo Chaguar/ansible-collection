@@ -4,6 +4,20 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# A Job's pod template is immutable, so re-applying a changed template to an
+# existing Job fails. committer init-db is idempotent: remove the previous Job
+# and recreate it, so the current image's init-db always runs.
+- name: Remove the previous committer database-init Job
+  kubernetes.core.k8s:
+    state: absent
+    api_version: batch/v1
+    kind: Job
+    name: "{{ committer_k8s_resource_name }}-init-db"
+    namespace: "{{ k8s_namespace | default('default') }}"
+    delete_options:
+      propagationPolicy: Background
+    wait: true
+
 - name: Initialize the committer database with a Kubernetes Job
   vars:
     committer_k8s_db_ca_path: "{{ committer_remote_config_dir }}/tls/db/ca.crt"

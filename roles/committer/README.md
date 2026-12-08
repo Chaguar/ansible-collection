@@ -1656,7 +1656,7 @@ Render query-service configuration, DB settings, mTLS assets, and optional Kuber
 
 > Initialize the committer database with a Kubernetes Job
 
-Run `committer init-db` as a Job against the validator ConfigMap and Secret. Job specs are immutable, but committer init-db is itself idempotent, so an already-applied Job is left as-is. Waits for the Job to reach the Complete condition before returning.
+Run `committer init-db` as a Job against the validator ConfigMap and Secret. Job specs are immutable, so the previous Job is deleted and recreated on every run; committer init-db is itself idempotent. Waits for the Job to reach the Complete condition before returning.
 
 ```yaml
 - name: Initialize the committer database with a Kubernetes Job
