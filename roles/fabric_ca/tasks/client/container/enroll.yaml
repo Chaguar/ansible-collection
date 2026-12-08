@@ -45,6 +45,8 @@
       --enrollment.type idemix
       --enrollment.profile idemix
       {% elif fabric_ca_enrollment_type == 'bccsp' %}
+      --csr.keyrequest.algo {{ fabric_ca_client_key.split('-')[0] }}
+      --csr.keyrequest.size {{ fabric_ca_client_key.split('-')[1] }}
       {% if fabric_ca_enrollment_profile is defined and fabric_ca_enrollment_profile == 'tls' %}
       --myskfile {{ fabric_ca_cryptogenize_tls_key_file }}
       --mycertfile {{ fabric_ca_cryptogenize_tls_cert_file }}

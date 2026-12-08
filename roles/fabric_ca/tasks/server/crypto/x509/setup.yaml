@@ -13,8 +13,8 @@
     openssl_cert_path: "{{ fabric_ca_server_remote_config_dir }}/{{ fabric_ca_server_ca_cert_file }}"
     openssl_config_file: ca.conf
     openssl_dir_mode: "0750"
-    openssl_key_type: ec
-    openssl_key_opt: "ec_paramgen_curve:{{ fabric_ca_server_openssl_curve }}"
+    openssl_key_type: "{{ 'ec' if (fabric_ca_server_key.split('-')[0] == 'ecdsa') else ('ML-DSA-' ~ fabric_ca_server_key.split('-')[1]) }}"
+    openssl_key_opt: "{{ ('ec_paramgen_curve:P-' ~ fabric_ca_server_key.split('-')[1]) if (fabric_ca_server_key.split('-')[0] == 'ecdsa') else '' }}"
     openssl_common_name: "{{ fabric_ca_csr_cn }}"
     openssl_organization: "{{ organization.domain }}"
     openssl_san_entries: []
@@ -82,8 +82,8 @@
     openssl_ext_file_path: "{{ fabric_ca_server_remote_config_dir }}/tls.ext"
     openssl_config_file: tls.conf
     openssl_dir_mode: "0750"
-    openssl_key_type: ec
-    openssl_key_opt: "ec_paramgen_curve:{{ fabric_ca_server_openssl_curve }}"
+    openssl_key_type: "{{ 'ec' if (fabric_ca_server_key.split('-')[0] == 'ecdsa') else ('ML-DSA-' ~ fabric_ca_server_key.split('-')[1]) }}"
+    openssl_key_opt: "{{ ('ec_paramgen_curve:P-' ~ fabric_ca_server_key.split('-')[1]) if (fabric_ca_server_key.split('-')[0] == 'ecdsa') else '' }}"
     openssl_common_name: "{{ fabric_ca_csr_cn }}"
     openssl_organization: "{{ organization.domain }}"
     fabric_ca_csr_hosts: "{{ fabric_ca_server_tls_san_hosts | unique }}"

@@ -89,7 +89,7 @@ ansible-doc -t role lfdt.chaguar.fabric_ca
 
 > Detect whether a BCCSP or Idemix identity needs to be enrolled or reenrolled
 
-For a BCCSP identity: fingerprint the enrollment inputs (identity name, CA name, and CSR hosts) and compare it against the fingerprint recorded for the same output path by the previous run. Without a recorded state file, an existing certificate is reenrolled unconditionally, since there is no fingerprint to trust yet. The enrollment secret and the CA's connection address are deliberately excluded from the fingerprint: rotating a password does not invalidate an issued certificate, and the address is not encoded in it. For an Idemix identity: only check whether the signer config already exists. Idemix has no SANs and nothing else that can meaningfully drift, so it is never reenrolled. Publishes `fabric_ca_client_must_enroll` and `fabric_ca_client_must_reenroll` as facts for `client/enroll` to consume; `fabric_ca_client_current_fingerprint` is additionally published for the BCCSP path.
+For a BCCSP identity: fingerprint the enrollment inputs (identity name, CA name, client key, and CSR hosts) and compare it against the fingerprint recorded for the same output path by the previous run. Without a recorded state file, an existing certificate is reenrolled unconditionally, since there is no fingerprint to trust yet. The enrollment secret and the CA's connection address are deliberately excluded from the fingerprint: rotating a password does not invalidate an issued certificate, and the address is not encoded in it. For an Idemix identity: only check whether the signer config already exists. Idemix has no SANs and nothing else that can meaningfully drift, so it is never reenrolled. Publishes `fabric_ca_client_must_enroll` and `fabric_ca_client_must_reenroll` as facts for `client/enroll` to consume; `fabric_ca_client_current_fingerprint` is additionally published for the BCCSP path.
 
 ```yaml
 - name: Detect whether a BCCSP or Idemix identity needs to be enrolled or reenrolled
@@ -115,6 +115,8 @@ For a BCCSP identity: fingerprint the enrollment inputs (identity name, CA name,
       - "{{ ansible_host }}"
       - "{{ actual_host }}"
       - "{{ inventory_hostname }}"
+    # Sets the algorithm and size of the key generated for an enrolled identity.
+    fabric_ca_client_key: "{{ hostvars[fabric_ca_host].fabric_ca_server_key | default('ecdsa-256') }}"
     # Sets the Fabric CA client MSP sign certificate output path relative to `fabric_ca_msp_dir`.
     fabric_ca_cryptogenize_msp_signcert_file: signcerts/cert.pem
     # Sets the Fabric CA client TLS certificate output path relative to `fabric_ca_msp_dir`.
@@ -345,7 +347,7 @@ Builds the Fabric CA client binary from the configured Fabric CA Git source revi
     # Sets the Fabric CA source repository.
     fabric_ca_git_repo: hyperledger/fabric-ca
     # Pins the Fabric CA source revision.
-    fabric_ca_git_commit: v1.5.22
+    fabric_ca_git_commit: v1.5.23
     # Sets the client binary name.
     fabric_ca_client_bin_name: fabric-ca-client
     # Sets the Go package path used to build the client binary.
@@ -375,7 +377,7 @@ Installs the Fabric CA client binary directly on the managed host with Go toolin
     # Sets the Go package path used to build the client binary.
     fabric_ca_client_source_code_package: cmd/fabric-ca-client
     # Pins the Fabric CA source revision.
-    fabric_ca_git_commit: v1.5.22
+    fabric_ca_git_commit: v1.5.23
   ansible.builtin.include_role:
     name: lfdt.chaguar.fabric_ca
     tasks_from: client/bin/install
@@ -456,6 +458,8 @@ Enrolls an identity with the locally installed Fabric CA client binary. Writes X
       - "{{ ansible_host }}"
       - "{{ actual_host }}"
       - "{{ inventory_hostname }}"
+    # Sets the algorithm and size of the key generated for an enrolled identity.
+    fabric_ca_client_key: "{{ hostvars[fabric_ca_host].fabric_ca_server_key | default('ecdsa-256') }}"
     # Sets the Fabric CA client MSP private key output path relative to `fabric_ca_msp_dir`.
     fabric_ca_cryptogenize_msp_private_key_file: keystore/priv_sk
     # Sets the Fabric CA client MSP CA certificate output path relative to `fabric_ca_msp_dir`.
@@ -554,6 +558,10 @@ Reenrolls an existing identity with the locally installed Fabric CA client binar
       - "{{ ansible_host }}"
       - "{{ actual_host }}"
       - "{{ inventory_hostname }}"
+    # Selects the enrollment type.
+    fabric_ca_enrollment_type: bccsp
+    # Sets the algorithm and size of the key generated for an enrolled identity.
+    fabric_ca_client_key: "{{ hostvars[fabric_ca_host].fabric_ca_server_key | default('ecdsa-256') }}"
     # Sets the Fabric CA client MSP private key output path relative to `fabric_ca_msp_dir`.
     fabric_ca_cryptogenize_msp_private_key_file: keystore/priv_sk
     # Sets the Fabric CA client MSP CA certificate output path relative to `fabric_ca_msp_dir`.
@@ -698,7 +706,7 @@ Enrolls an identity with a transient Fabric CA client container. Mounts the loca
     # Sets the Fabric CA image name.
     fabric_ca_image_name: fabric-ca
     # Sets the Fabric CA image tag.
-    fabric_ca_image_tag: 1.5.22
+    fabric_ca_image_tag: 1.5.23
     # Sets the client binary name.
     fabric_ca_client_bin_name: fabric-ca-client
     # Sets the in-container client config root.
@@ -714,6 +722,8 @@ Enrolls an identity with a transient Fabric CA client container. Mounts the loca
       - "{{ ansible_host }}"
       - "{{ actual_host }}"
       - "{{ inventory_hostname }}"
+    # Sets the algorithm and size of the key generated for an enrolled identity.
+    fabric_ca_client_key: "{{ hostvars[fabric_ca_host].fabric_ca_server_key | default('ecdsa-256') }}"
     # Sets the Fabric CA client MSP private key output path relative to `fabric_ca_msp_dir`.
     fabric_ca_cryptogenize_msp_private_key_file: keystore/priv_sk
     # Sets the Fabric CA client MSP CA certificate output path relative to `fabric_ca_msp_dir`.
@@ -763,7 +773,7 @@ Registers a new identity with a transient Fabric CA client container. Uses the m
     # Sets the Fabric CA image name.
     fabric_ca_image_name: fabric-ca
     # Sets the Fabric CA image tag.
-    fabric_ca_image_tag: 1.5.22
+    fabric_ca_image_tag: 1.5.23
     # Sets the client binary name.
     fabric_ca_client_bin_name: fabric-ca-client
     # Sets the in-container client config root.
@@ -816,7 +826,7 @@ Reenrolls an existing identity with a transient Fabric CA client container. Refr
     # Sets the Fabric CA image name.
     fabric_ca_image_name: fabric-ca
     # Sets the Fabric CA image tag.
-    fabric_ca_image_tag: 1.5.22
+    fabric_ca_image_tag: 1.5.23
     # Sets the client binary name.
     fabric_ca_client_bin_name: fabric-ca-client
     # Sets the in-container client config root.
@@ -832,6 +842,10 @@ Reenrolls an existing identity with a transient Fabric CA client container. Refr
       - "{{ ansible_host }}"
       - "{{ actual_host }}"
       - "{{ inventory_hostname }}"
+    # Selects the enrollment type.
+    fabric_ca_enrollment_type: bccsp
+    # Sets the algorithm and size of the key generated for an enrolled identity.
+    fabric_ca_client_key: "{{ hostvars[fabric_ca_host].fabric_ca_server_key | default('ecdsa-256') }}"
     # Sets the Fabric CA client MSP private key output path relative to `fabric_ca_msp_dir`.
     fabric_ca_cryptogenize_msp_private_key_file: keystore/priv_sk
     # Sets the Fabric CA client MSP CA certificate output path relative to `fabric_ca_msp_dir`.
@@ -871,7 +885,7 @@ Lists identities registered in the target Fabric CA server with a transient clie
     # Sets the Fabric CA image name.
     fabric_ca_image_name: fabric-ca
     # Sets the Fabric CA image tag.
-    fabric_ca_image_tag: 1.5.22
+    fabric_ca_image_tag: 1.5.23
     # Sets the client binary name.
     fabric_ca_client_bin_name: fabric-ca-client
     # Sets the in-container client config root.
@@ -915,7 +929,7 @@ Revokes an enrolled identity with a transient Fabric CA client container. Uses t
     # Sets the Fabric CA image name.
     fabric_ca_image_name: fabric-ca
     # Sets the Fabric CA image tag.
-    fabric_ca_image_tag: 1.5.22
+    fabric_ca_image_tag: 1.5.23
     # Sets the in-container client config root.
     fabric_ca_client_container_config_dir: /config
     # Sets the client URL scheme.
@@ -949,7 +963,7 @@ Generates a certificate revocation list from the target Fabric CA server with a 
     # Sets the Fabric CA image name.
     fabric_ca_image_name: fabric-ca
     # Sets the Fabric CA image tag.
-    fabric_ca_image_tag: 1.5.22
+    fabric_ca_image_tag: 1.5.23
     # Sets the in-container client config root.
     fabric_ca_client_container_config_dir: /config
     # Sets the client URL scheme.
@@ -1105,7 +1119,7 @@ Builds the Fabric CA server binary from the configured Fabric CA Git source revi
     # Sets the Fabric CA source repository.
     fabric_ca_git_repo: hyperledger/fabric-ca
     # Pins the Fabric CA source revision.
-    fabric_ca_git_commit: v1.5.22
+    fabric_ca_git_commit: v1.5.23
     # Sets the server binary name.
     fabric_ca_server_bin_name: fabric-ca-server
     # Sets the Go package path used to build the server binary.
@@ -1135,7 +1149,7 @@ Installs the Fabric CA server binary directly on the managed host with Go toolin
     # Sets the Go package path used to build the server binary.
     fabric_ca_server_source_code_package: cmd/fabric-ca-server
     # Pins the Fabric CA source revision.
-    fabric_ca_git_commit: v1.5.22
+    fabric_ca_git_commit: v1.5.23
   ansible.builtin.include_role:
     name: lfdt.chaguar.fabric_ca
     tasks_from: server/bin/install
@@ -1243,7 +1257,7 @@ Starts the Fabric CA server as a managed container. Mounts rendered configuratio
     # Sets the Fabric CA image name.
     fabric_ca_image_name: fabric-ca
     # Sets the Fabric CA image tag.
-    fabric_ca_image_tag: 1.5.22
+    fabric_ca_image_tag: 1.5.23
     # Sets the Fabric CA API port.
     fabric_ca_port: 7054
     # Sets the Fabric CA operations port.
@@ -1323,7 +1337,7 @@ Creates Fabric CA Kubernetes runtime resources for the server. Uses the ConfigMa
     # Sets the Fabric CA image name.
     fabric_ca_image_name: fabric-ca
     # Sets the Fabric CA image tag.
-    fabric_ca_image_tag: 1.5.22
+    fabric_ca_image_tag: 1.5.23
     # Sets the in-container Fabric CA config root.
     fabric_ca_server_container_config_dir: /config
     # Sets the Fabric CA API port.
@@ -1582,7 +1596,7 @@ Generates X.509 and Idemix crypto material for the Fabric CA server. Coordinates
 
 > Generate server x509 crypto
 
-Generates the Fabric CA root CA and TLS keypairs. Writes private keys and certificates into `fabric_ca_server_remote_config_dir` using the configured common name, SAN hosts, organization domain, and curve.
+Generates the Fabric CA root CA and TLS keypairs. Writes private keys and certificates into `fabric_ca_server_remote_config_dir` using the configured common name, SAN hosts, organization domain, and key algorithm.
 
 ```yaml
 - name: Generate server x509 crypto
@@ -1609,8 +1623,8 @@ Generates the Fabric CA root CA and TLS keypairs. Writes private keys and certif
     fabric_ca_server_tls_private_key_file: tls-key.pem
     # Sets the server TLS certificate filename.
     fabric_ca_server_tls_cert_file: tls-cert.pem
-    # Sets the curve used for Fabric CA server key generation.
-    fabric_ca_server_openssl_curve: P-256
+    # Sets the algorithm and size of the CA signing key and CA server TLS key.
+    fabric_ca_server_key: ecdsa-256
     # Sets the CSR common name.
     fabric_ca_csr_cn: "{{ fabric_ca_name }}"
     # Sets the CA name.
