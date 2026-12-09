@@ -24,10 +24,12 @@
           - "{{ fabric_ca_name }}"
       ansible.builtin.set_fact:
         fabric_ca_client_artifact_path: "{{ fabric_ca_msp_dir }}/{{ fabric_ca_bccsp_enrollment_cert_file }}"
+        # ecdsa-256 is what every enrollment used before the key became configurable, so it stays out of the fingerprint to avoid reenrolling existing identities.
         fabric_ca_client_current_fingerprint: >-
           {{
             (
               fabric_ca_fingerprint_inputs
+              + ([fabric_ca_client_key] if fabric_ca_client_key != 'ecdsa-256' else [])
               + (fabric_ca_csr_hosts | default([]) | sort | list)
             ) | to_json | hash('sha1')
           }}

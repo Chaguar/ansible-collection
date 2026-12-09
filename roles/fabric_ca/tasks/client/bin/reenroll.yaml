@@ -28,6 +28,10 @@
       --mycertfile {{ fabric_ca_cryptogenize_msp_signcert_file }}
       --mycacertfile {{ fabric_ca_cryptogenize_msp_ca_cert_file }}
       {% endif %}
+      {% if fabric_ca_enrollment_type == 'bccsp' %}
+      --csr.keyrequest.algo {{ fabric_ca_client_key.split('-')[0] }}
+      --csr.keyrequest.size {{ fabric_ca_client_key.split('-')[1] }}
+      {% endif %}
       {% if fabric_ca_csr_hosts is defined and (fabric_ca_csr_hosts | length) > 0 %}
       {% for csr_host in fabric_ca_csr_hosts %}
       --csr.hosts {{ csr_host }}

@@ -72,8 +72,11 @@
         -config {{ openssl_remote_config_dir }}/{{ openssl_config_file }}
         -nodes
         -reqexts v3_req
-        {% if openssl_key_opt is defined %}
+        {% if openssl_key_opt | default('') | length > 0 %}
         -pkeyopt {{ openssl_key_opt }}
+        {% endif %}
+        {% if openssl_key_type | lower is match('^ml-dsa') %}
+        -provparam ml-dsa.output_formats=seed-only
         {% endif %}
       changed_when: true
     # =========================
