@@ -12,7 +12,7 @@ armageddon_registry_endpoint: "{{ lookup('env', 'ARMAGEDDON_REGISTRY_ENDPOINT') 
 # Armageddon image name.
 armageddon_image_name: orderer
 # Armageddon image tag.
-armageddon_image_tag: 1.0.12
+armageddon_image_tag: 1.0.13
 # Fully qualified Armageddon image reference.
 armageddon_image: "{{ armageddon_registry_endpoint }}/{{ armageddon_image_name }}:{{ armageddon_image_tag }}"
 # Armageddon container name.
@@ -22,7 +22,7 @@ armageddon_git_hub_url: github.com
 # Armageddon source repository path.
 armageddon_git_repo: Chaguar/orderer
 # Git ref used for Armageddon builds and installs.
-armageddon_git_commit: v1.0.12
+armageddon_git_commit: v1.0.13
 # Go package that builds the Armageddon binary.
 armageddon_source_code_package: cmd/armageddon
 # Go module path used to install Armageddon.
@@ -45,3 +45,5 @@ armageddon_shared_config_file: shared_config.yaml
 armageddon_shared_config_binpb_file: shared_config.binpb
 # Filename that tracks a fingerprint of the rendered shared config and the orderer crypto inputs, used to detect changes since the last run.
 armageddon_state_file: armageddon-state.yaml
+# Maximum size in bytes of a request, config transactions included, accepted by the routers and the consenters.
+armageddon_request_max_bytes: 1048576

@@ -28,7 +28,8 @@ spec:
         - name: init-db
           image: {{ committer_image }}
           args:
-            - "init-db"
+            - "db"
+            - "init"
             - "--config={{ committer_container_config_dir }}/{{ committer_config_file }}"
             - "--timeout={{ committer_init_db_timeout }}"
           volumeMounts:

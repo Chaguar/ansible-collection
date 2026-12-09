@@ -5,8 +5,8 @@
 #
 
 # A Job's pod template is immutable, so re-applying a changed template to an
-# existing Job fails. committer init-db is idempotent: remove the previous Job
-# and recreate it, so the current image's init-db always runs.
+# existing Job fails. committer db init is idempotent: remove the previous Job
+# and recreate it, so the current image's db init always runs.
 - name: Remove the previous committer database-init Job
   kubernetes.core.k8s:
     state: absent

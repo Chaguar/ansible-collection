@@ -675,9 +675,9 @@ Build the `loadgen` binary from the configured Chaguar source repository. Uses t
     # Git host used for binary builds.
     loadgen_git_hub_url: github.com
     # Git repository that provides the Loadgen source.
-    loadgen_git_repo: hyperledger/fabric-x-committer
+    loadgen_git_repo: Chaguar/committer
     # Git revision used for binary builds and installs.
-    loadgen_git_commit: v1.0.7
+    loadgen_git_commit: v1.0.9
     # Go package path for the Loadgen binary.
     loadgen_source_code_package: cmd/loadgen
   ansible.builtin.include_role:
@@ -701,9 +701,9 @@ Install the `loadgen` binary through the shared binary helper role. Consumes the
     # Git host used for binary builds.
     loadgen_git_hub_url: github.com
     # Git repository that provides the Loadgen source.
-    loadgen_git_repo: hyperledger/fabric-x-committer
+    loadgen_git_repo: Chaguar/committer
     # Git revision used for binary builds and installs.
-    loadgen_git_commit: v1.0.7
+    loadgen_git_commit: v1.0.9
     # Go package path for the Loadgen binary.
     loadgen_source_code_package: cmd/loadgen
   ansible.builtin.include_role:
@@ -807,11 +807,11 @@ Start Loadgen as a local container with the rendered config directory mounted re
     # Loadgen container image.
     loadgen_image: "{{ loadgen_registry_endpoint }}/{{ loadgen_image_name }}:{{ loadgen_image_tag }}"
     # Image registry endpoint.
-    loadgen_registry_endpoint: "{{ lookup('env', 'LOADGEN_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    loadgen_registry_endpoint: "{{ lookup('env', 'LOADGEN_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Image name used by the Loadgen container.
-    loadgen_image_name: fabric-x-loadgen
+    loadgen_image_name: loadgen
     # Image tag used by the Loadgen container.
-    loadgen_image_tag: 1.0.7
+    loadgen_image_tag: 1.0.9
     # Base remote config directory that feeds `loadgen_remote_config_dir`.
     remote_config_dir: "/var/lfdt/chaguar/loadgen/lg-1/config"
     # Remote config directory used by Loadgen.
@@ -843,11 +843,11 @@ Stop the local Loadgen container. Preserves the container definition, image refe
     # Loadgen container image.
     loadgen_image: "{{ loadgen_registry_endpoint }}/{{ loadgen_image_name }}:{{ loadgen_image_tag }}"
     # Image name used by the Loadgen container.
-    loadgen_image_name: fabric-x-loadgen
+    loadgen_image_name: loadgen
     # Image tag used by the Loadgen container.
-    loadgen_image_tag: 1.0.7
+    loadgen_image_tag: 1.0.9
     # Image registry endpoint.
-    loadgen_registry_endpoint: "{{ lookup('env', 'LOADGEN_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    loadgen_registry_endpoint: "{{ lookup('env', 'LOADGEN_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
   ansible.builtin.include_role:
     name: lfdt.chaguar.loadgen
     tasks_from: container/stop
@@ -867,11 +867,11 @@ Remove the local Loadgen container runtime resources. Leaves host-side generated
     # Loadgen container image.
     loadgen_image: "{{ loadgen_registry_endpoint }}/{{ loadgen_image_name }}:{{ loadgen_image_tag }}"
     # Image name used by the Loadgen container.
-    loadgen_image_name: fabric-x-loadgen
+    loadgen_image_name: loadgen
     # Image tag used by the Loadgen container.
-    loadgen_image_tag: 1.0.7
+    loadgen_image_tag: 1.0.9
     # Image registry endpoint.
-    loadgen_registry_endpoint: "{{ lookup('env', 'LOADGEN_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    loadgen_registry_endpoint: "{{ lookup('env', 'LOADGEN_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
   ansible.builtin.include_role:
     name: lfdt.chaguar.loadgen
     tasks_from: container/rm
@@ -930,11 +930,11 @@ Create or update Kubernetes resources for Loadgen. Ensures the namespace exists,
     # Loadgen container image.
     loadgen_image: "{{ loadgen_registry_endpoint }}/{{ loadgen_image_name }}:{{ loadgen_image_tag }}"
     # Image registry endpoint.
-    loadgen_registry_endpoint: "{{ lookup('env', 'LOADGEN_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    loadgen_registry_endpoint: "{{ lookup('env', 'LOADGEN_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Image name used by the Loadgen container.
-    loadgen_image_name: fabric-x-loadgen
+    loadgen_image_name: loadgen
     # Image tag used by the Loadgen container.
-    loadgen_image_tag: 1.0.7
+    loadgen_image_tag: 1.0.9
     # Config mount path inside a container or pod.
     loadgen_container_config_dir: /config
     # Rendered Loadgen config filename.

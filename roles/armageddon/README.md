@@ -55,6 +55,8 @@ Render `shared_config.yaml` for the Chaguar orderer topology. This entry point p
     armageddon_container_crypto_artifacts_dir: /tmp/crypto
     # Shared-config filename.
     armageddon_shared_config_file: shared_config.yaml
+    # Maximum size in bytes of a request, config transactions included, accepted by the routers and the consenters.
+    armageddon_request_max_bytes: 1048576
   ansible.builtin.include_role:
     name: lfdt.chaguar.armageddon
     tasks_from: config/build
@@ -128,7 +130,7 @@ Install the Armageddon CLI through the shared binary helper for binary-mode depl
     # Go package that builds the Armageddon binary.
     armageddon_source_code_package: cmd/armageddon
     # Git ref used for Armageddon builds and installs.
-    armageddon_git_commit: v1.0.12
+    armageddon_git_commit: v1.0.13
     # Directory where the Armageddon binary is installed or executed. The binary helper roles use this as the local or remote binary directory.
     cli_bin_dir: "/usr/local/bin"
   ansible.builtin.include_role:
@@ -152,7 +154,7 @@ Build the Armageddon CLI from source through the shared Go helper for binary-mod
     # Armageddon source repository path.
     armageddon_git_repo: Chaguar/orderer
     # Git ref used for Armageddon builds and installs.
-    armageddon_git_commit: v1.0.12
+    armageddon_git_commit: v1.0.13
     # Go package that builds the Armageddon binary.
     armageddon_source_code_package: cmd/armageddon
     # Directory where the Armageddon binary is installed or executed. The binary helper roles use this as the local or remote binary directory.
@@ -202,7 +204,7 @@ Run the Armageddon container to generate `shared_config.binpb` for container-mod
     # Armageddon image name.
     armageddon_image_name: orderer
     # Armageddon image tag.
-    armageddon_image_tag: 1.0.12
+    armageddon_image_tag: 1.0.13
     # Fully qualified Armageddon image reference.
     armageddon_image: "{{ armageddon_registry_endpoint }}/{{ armageddon_image_name }}:{{ armageddon_image_tag }}"
     # Container directory for the rendered shared config file.

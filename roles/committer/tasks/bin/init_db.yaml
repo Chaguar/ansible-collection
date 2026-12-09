@@ -7,7 +7,7 @@
 - name: Initialize the committer database
   vars:
     bin_command: >-
-      {{ committer_bin_name }} init-db
+      {{ committer_bin_name }} db init
       --config={{ committer_remote_config_dir }}/{{ committer_config_file }}
       --timeout={{ committer_init_db_timeout }}
     bin_run_with_tmux: false
