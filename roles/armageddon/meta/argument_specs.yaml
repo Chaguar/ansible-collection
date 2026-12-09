@@ -24,7 +24,7 @@ argument_specs:
       armageddon_image_tag: &armageddon_image_tag
         type: str
         required: false
-        default: "1.0.12"
+        default: "1.0.13"
         description:
           - Armageddon image tag.
       armageddon_image: &armageddon_image
@@ -50,7 +50,7 @@ argument_specs:
       armageddon_git_commit: &armageddon_git_commit
         type: str
         required: false
-        default: "v1.0.12"
+        default: "v1.0.13"
         description:
           - Git ref used for Armageddon builds and installs.
       armageddon_source_code_package: &armageddon_source_code_package
@@ -136,6 +136,11 @@ argument_specs:
           - Inventory hosts that form the Chaguar orderer topology.
           - Each host must expose `orderer_group`, `orderer_component_type`, `organization`, `ansible_host`, and `orderer_rpc_port`.
           - "Example: C(['orderer1', 'orderer2', 'orderer3'])"
+      armageddon_request_max_bytes: &armageddon_request_max_bytes
+        type: int
+        default: 1048576
+        description:
+          - Maximum size in bytes of a request, config transactions included, accepted by the routers and the consenters.
 
   config/build:
     short_description: Render the shared Armageddon config
@@ -151,6 +156,7 @@ argument_specs:
       fetched_artifacts_dir: *fetched_artifacts_dir
       armageddon_container_crypto_artifacts_dir: *armageddon_container_crypto_artifacts_dir
       armageddon_shared_config_file: *armageddon_shared_config_file
+      armageddon_request_max_bytes: *armageddon_request_max_bytes
 
   inspect:
     short_description: Detect whether Armageddon needs to run

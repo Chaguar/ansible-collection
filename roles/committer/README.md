@@ -389,9 +389,9 @@ Install the committer binary through the shared `bin` role Go installer entry po
     # Git host used for the committer source repository.
     committer_git_hub_url: github.com
     # Git repository that contains the committer sources.
-    committer_git_repo: hyperledger/fabric-x-committer
+    committer_git_repo: Chaguar/committer
     # Git ref used for building or installing the binary.
-    committer_git_commit: v1.0.7
+    committer_git_commit: v1.0.9
     # Go package path used as the build or install target.
     committer_source_code_package: cmd/committer
   ansible.builtin.include_role:
@@ -413,9 +413,9 @@ Build the committer binary through the shared `bin` role Go build entry point. P
     # Git host used for the committer source repository.
     committer_git_hub_url: github.com
     # Git repository that contains the committer sources.
-    committer_git_repo: hyperledger/fabric-x-committer
+    committer_git_repo: Chaguar/committer
     # Git ref used for building or installing the binary.
-    committer_git_commit: v1.0.7
+    committer_git_commit: v1.0.9
     # Go package path used as the build or install target.
     committer_source_code_package: cmd/committer
   ansible.builtin.include_role:
@@ -485,7 +485,7 @@ Copy the built committer binary to the target host. Uses `committer_bin_name` fo
 
 > Initialize the committer database with the container
 
-Run `committer init-db` as a one-shot, auto-removing container against the current host's own rendered config (normally the validator's).
+Run `committer db init` as a one-shot, auto-removing container against the current host's own rendered config (normally the validator's).
 
 ```yaml
 - name: Initialize the committer database with the container
@@ -501,13 +501,13 @@ Run `committer init-db` as a one-shot, auto-removing container against the curre
     # Fully qualified committer image.
     committer_image: "{{ committer_registry_endpoint }}/{{ committer_image_name }}:{{ committer_image_tag }}"
     # Image name for the committer container.
-    committer_image_name: fabric-x-committer
+    committer_image_name: committer
     # Image tag for the committer container.
-    committer_image_tag: 1.0.7
-    # Timeout passed to `committer init-db` while it waits for the database to become reachable.
+    committer_image_tag: 1.0.9
+    # Timeout passed to `committer db init` while it waits for the database to become reachable.
     committer_init_db_timeout: 5m
     # Container registry endpoint for the committer image.
-    committer_registry_endpoint: "{{ lookup('env', 'COMMITTER_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    committer_registry_endpoint: "{{ lookup('env', 'COMMITTER_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Remote config directory managed by the role.
     committer_remote_config_dir: "{{ remote_config_dir }}"
     # Remote config directory used by delegated crypto tasks.
@@ -539,13 +539,13 @@ Run the container for the selected committer component, with its generated confi
     # Fully qualified committer image.
     committer_image: "{{ committer_registry_endpoint }}/{{ committer_image_name }}:{{ committer_image_tag }}"
     # Image name for the committer container.
-    committer_image_name: fabric-x-committer
+    committer_image_name: committer
     # Image tag for the committer container.
-    committer_image_tag: 1.0.7
+    committer_image_tag: 1.0.9
     # Metrics port exposed by the selected committer component.
     committer_metrics_port: 9443
     # Container registry endpoint for the committer image.
-    committer_registry_endpoint: "{{ lookup('env', 'COMMITTER_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    committer_registry_endpoint: "{{ lookup('env', 'COMMITTER_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Remote config directory managed by the role.
     committer_remote_config_dir: "{{ remote_config_dir }}"
     # Remote data directory managed by the role.
@@ -1043,7 +1043,7 @@ Construct the Prometheus scrape service definitions for all deployed committer c
 
 > Initialize the committer database with the binary
 
-Run `committer init-db` against the current host's own rendered config (normally the validator's).
+Run `committer db init` against the current host's own rendered config (normally the validator's).
 
 ```yaml
 - name: Initialize the committer database with the binary
@@ -1054,7 +1054,7 @@ Run `committer init-db` against the current host's own rendered config (normally
     committer_component_type: "coordinator"
     # Generated config file name used by the selected component.
     committer_config_file: "config-{{ committer_component_type }}.yml"
-    # Timeout passed to `committer init-db` while it waits for the database to become reachable.
+    # Timeout passed to `committer db init` while it waits for the database to become reachable.
     committer_init_db_timeout: 5m
     # Remote config directory managed by the role.
     committer_remote_config_dir: "{{ remote_config_dir }}"
@@ -1656,7 +1656,7 @@ Render query-service configuration, DB settings, mTLS assets, and optional Kuber
 
 > Initialize the committer database with a Kubernetes Job
 
-Run `committer init-db` as a Job against the validator ConfigMap and Secret. Job specs are immutable, so the previous Job is deleted and recreated on every run; committer init-db is itself idempotent. Waits for the Job to reach the Complete condition before returning.
+Run `committer db init` as a Job against the validator ConfigMap and Secret. Job specs are immutable, so the previous Job is deleted and recreated on every run; committer db init is itself idempotent. Waits for the Job to reach the Complete condition before returning.
 
 ```yaml
 - name: Initialize the committer database with a Kubernetes Job
@@ -1670,10 +1670,10 @@ Run `committer init-db` as a Job against the validator ConfigMap and Secret. Job
     # Fully qualified committer image.
     committer_image: "{{ committer_registry_endpoint }}/{{ committer_image_name }}:{{ committer_image_tag }}"
     # Image name for the committer container.
-    committer_image_name: fabric-x-committer
+    committer_image_name: committer
     # Image tag for the committer container.
-    committer_image_tag: 1.0.7
-    # Timeout passed to `committer init-db` while it waits for the database to become reachable.
+    committer_image_tag: 1.0.9
+    # Timeout passed to `committer db init` while it waits for the database to become reachable.
     committer_init_db_timeout: 5m
     # Filesystem group assigned to committer pods.
     committer_k8s_fs_group: 10001
@@ -1684,7 +1684,7 @@ Run `committer init-db` as a Job against the validator ConfigMap and Secret. Job
     # Base Kubernetes resource name for committer objects. Used by the service, workload, secret, and optional NodePort resources.
     committer_k8s_resource_name: "{{ inventory_hostname }}"
     # Container registry endpoint for the committer image.
-    committer_registry_endpoint: "{{ lookup('env', 'COMMITTER_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    committer_registry_endpoint: "{{ lookup('env', 'COMMITTER_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Remote config directory managed by the role.
     committer_remote_config_dir: "{{ remote_config_dir }}"
     # Enable TLS material for the selected component.
@@ -1738,9 +1738,9 @@ Creates the committer Service, and optional NodePort and LoadBalancer Services, 
     # Fully qualified committer image.
     committer_image: "{{ committer_registry_endpoint }}/{{ committer_image_name }}:{{ committer_image_tag }}"
     # Image name for the committer container.
-    committer_image_name: fabric-x-committer
+    committer_image_name: committer
     # Image tag for the committer container.
-    committer_image_tag: 1.0.7
+    committer_image_tag: 1.0.9
     # Filesystem group assigned to committer pods.
     committer_k8s_fs_group: 10001
     # Set to `true` to create a LoadBalancer Service entry that exposes the metrics port externally. When undefined or `false`, the metrics port is not included in the LoadBalancer Service.
@@ -1779,7 +1779,7 @@ Creates the committer Service, and optional NodePort and LoadBalancer Services, 
       - name: "OrdererOrg1"
         domain: "ordererorg1.example.com"
     # Container registry endpoint for the committer image.
-    committer_registry_endpoint: "{{ lookup('env', 'COMMITTER_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+    committer_registry_endpoint: "{{ lookup('env', 'COMMITTER_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # RPC port exposed by the selected committer component.
     committer_rpc_port: 7051
     # Filename of the genesis config block placed in the sidecar config directory.

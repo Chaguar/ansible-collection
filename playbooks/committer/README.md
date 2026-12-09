@@ -77,7 +77,7 @@ Properties:
 
 ## start.yaml
 
-[`start.yaml`](./start.yaml) starts validators, verifiers, the coordinator, sidecar, and query service according to each host's `committer_component_type`. Before any component starts, it runs `committer init-db` once on a single validator reference host to initialize the state database schema.
+[`start.yaml`](./start.yaml) starts validators, verifiers, the coordinator, sidecar, and query service according to each host's `committer_component_type`. Before any component starts, it runs `committer db init` once on a single validator reference host to initialize the state database schema.
 
 ```shell
 ansible-playbook lfdt.chaguar.committer.start --extra-vars '{"target_hosts": "chaguar_committers"}'

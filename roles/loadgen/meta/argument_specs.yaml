@@ -57,18 +57,18 @@ argument_specs:
           - Run the container runtime.
       loadgen_registry_endpoint: &loadgen_registry_endpoint
         type: str
-        default: "{{ lookup('env', 'LOADGEN_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+        default: "{{ lookup('env', 'LOADGEN_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
         description:
           - Image registry endpoint.
       loadgen_image_name: &loadgen_image_name
         type: str
-        default: "fabric-x-loadgen"
+        default: "loadgen"
         description:
           - Image name used by the Loadgen container.
       loadgen_image_tag: &loadgen_image_tag
         type: str
         required: false
-        default: "1.0.7"
+        default: "1.0.9"
         description:
           - Image tag used by the Loadgen container.
       loadgen_image: &loadgen_image
@@ -88,13 +88,13 @@ argument_specs:
           - Git host used for binary builds.
       loadgen_git_repo: &loadgen_git_repo
         type: str
-        default: "hyperledger/fabric-x-committer"
+        default: "Chaguar/committer"
         description:
           - Git repository that provides the Loadgen source.
       loadgen_git_commit: &loadgen_git_commit
         type: str
         required: false
-        default: "v1.0.7"
+        default: "v1.0.9"
         description:
           - Git revision used for binary builds and installs.
       loadgen_source_code_package: &loadgen_source_code_package

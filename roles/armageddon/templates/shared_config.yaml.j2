@@ -23,25 +23,29 @@ Parties:
 {% endfor %}
     RouterConfig:
       SignCert: {{ cryptogen_artifacts_dir }}/crypto/organizations/{{ orderer_group.router.organization.domain }}/orderers/{{ orderer_group.router.organization.orderer.name | default(orderer_group.router.inventory_hostname) }}.{{ orderer_group.router.organization.domain }}/msp/signcerts/{{ orderer_group.router.organization.orderer.name | default(orderer_group.router.inventory_hostname) }}.{{ orderer_group.router.organization.domain }}-cert.pem
-      TLSCert: {{ cryptogen_artifacts_dir }}/crypto/organizations/{{ orderer_group.router.organization.domain }}/orderers/{{ orderer_group.router.organization.orderer.name | default(orderer_group.router.inventory_hostname) }}.{{ orderer_group.router.organization.domain }}/tls/server.crt
+      ServerTLSCert: {{ cryptogen_artifacts_dir }}/crypto/organizations/{{ orderer_group.router.organization.domain }}/orderers/{{ orderer_group.router.organization.orderer.name | default(orderer_group.router.inventory_hostname) }}.{{ orderer_group.router.organization.domain }}/tls/server.crt
+      ClientTLSCert: {{ cryptogen_artifacts_dir }}/crypto/organizations/{{ orderer_group.router.organization.domain }}/orderers/{{ orderer_group.router.organization.orderer.name | default(orderer_group.router.inventory_hostname) }}.{{ orderer_group.router.organization.domain }}/tls/server.crt
       Host: {{ orderer_group.router.ansible_host }}
       Port: {{ orderer_group.router.orderer_rpc_port}}
     BatchersConfig:
 {% for orderer_batcher in orderer_group.batchers %}
       - ShardID: {{ orderer_batcher.orderer_shard_id}}
         SignCert: {{ cryptogen_artifacts_dir }}/crypto/organizations/{{ orderer_batcher.organization.domain }}/orderers/{{ orderer_batcher.organization.orderer.name | default(orderer_batcher.inventory_hostname) }}.{{ orderer_batcher.organization.domain }}/msp/signcerts/{{ orderer_batcher.organization.orderer.name | default(orderer_batcher.inventory_hostname) }}.{{ orderer_batcher.organization.domain }}-cert.pem
-        TLSCert: {{ cryptogen_artifacts_dir }}/crypto/organizations/{{ orderer_batcher.organization.domain }}/orderers/{{ orderer_batcher.organization.orderer.name | default(orderer_batcher.inventory_hostname) }}.{{ orderer_batcher.organization.domain }}/tls/server.crt
+        ServerTLSCert: {{ cryptogen_artifacts_dir }}/crypto/organizations/{{ orderer_batcher.organization.domain }}/orderers/{{ orderer_batcher.organization.orderer.name | default(orderer_batcher.inventory_hostname) }}.{{ orderer_batcher.organization.domain }}/tls/server.crt
+        ClientTLSCert: {{ cryptogen_artifacts_dir }}/crypto/organizations/{{ orderer_batcher.organization.domain }}/orderers/{{ orderer_batcher.organization.orderer.name | default(orderer_batcher.inventory_hostname) }}.{{ orderer_batcher.organization.domain }}/tls/server.crt
         Host: {{ orderer_batcher.ansible_host }}
         Port: {{ orderer_batcher.orderer_rpc_port }}
 {% endfor %}
     ConsenterConfig:
       SignCert: {{ cryptogen_artifacts_dir }}/crypto/organizations/{{ orderer_group.consensus.organization.domain }}/orderers/{{ orderer_group.consensus.organization.orderer.name | default(orderer_group.consensus.inventory_hostname) }}.{{ orderer_group.consensus.organization.domain }}/msp/signcerts/{{ orderer_group.consensus.organization.orderer.name | default(orderer_group.consensus.inventory_hostname) }}.{{ orderer_group.consensus.organization.domain }}-cert.pem
-      TLSCert: {{ cryptogen_artifacts_dir }}/crypto/organizations/{{ orderer_group.consensus.organization.domain }}/orderers/{{ orderer_group.consensus.organization.orderer.name | default(orderer_group.consensus.inventory_hostname) }}.{{ orderer_group.consensus.organization.domain }}/tls/server.crt
+      ServerTLSCert: {{ cryptogen_artifacts_dir }}/crypto/organizations/{{ orderer_group.consensus.organization.domain }}/orderers/{{ orderer_group.consensus.organization.orderer.name | default(orderer_group.consensus.inventory_hostname) }}.{{ orderer_group.consensus.organization.domain }}/tls/server.crt
+      ClientTLSCert: {{ cryptogen_artifacts_dir }}/crypto/organizations/{{ orderer_group.consensus.organization.domain }}/orderers/{{ orderer_group.consensus.organization.orderer.name | default(orderer_group.consensus.inventory_hostname) }}.{{ orderer_group.consensus.organization.domain }}/tls/server.crt
       Host: {{ orderer_group.consensus.ansible_host }}
       Port: {{ orderer_group.consensus.orderer_rpc_port}}
     AssemblerConfig:
       SignCert: {{ cryptogen_artifacts_dir }}/crypto/organizations/{{ orderer_group.assembler.organization.domain }}/orderers/{{ orderer_group.assembler.organization.orderer.name | default(orderer_group.assembler.inventory_hostname) }}.{{ orderer_group.assembler.organization.domain }}/msp/signcerts/{{ orderer_group.assembler.organization.orderer.name | default(orderer_group.assembler.inventory_hostname) }}.{{ orderer_group.assembler.organization.domain }}-cert.pem
-      TLSCert: {{ cryptogen_artifacts_dir }}/crypto/organizations/{{ orderer_group.assembler.organization.domain}}/orderers/{{ orderer_group.assembler.organization.orderer.name | default(orderer_group.assembler.inventory_hostname) }}.{{ orderer_group.assembler.organization.domain}}/tls/server.crt
+      ServerTLSCert: {{ cryptogen_artifacts_dir }}/crypto/organizations/{{ orderer_group.assembler.organization.domain}}/orderers/{{ orderer_group.assembler.organization.orderer.name | default(orderer_group.assembler.inventory_hostname) }}.{{ orderer_group.assembler.organization.domain}}/tls/server.crt
+      ClientTLSCert: {{ cryptogen_artifacts_dir }}/crypto/organizations/{{ orderer_group.assembler.organization.domain}}/orderers/{{ orderer_group.assembler.organization.orderer.name | default(orderer_group.assembler.inventory_hostname) }}.{{ orderer_group.assembler.organization.domain}}/tls/server.crt
       Host: {{ orderer_group.assembler.ansible_host }}
       Port: {{ orderer_group.assembler.orderer_rpc_port}}
 {% endfor %}
@@ -67,7 +71,7 @@ Consensus:
         speedupviewchange: false
         leaderrotation: false
         decisionsperleader: 0
-        requestmaxbytes: 1048576
+        requestmaxbytes: {{ armageddon_request_max_bytes }}
         requestpoolsubmittimeout: 5s
 Batching:
     BatchTimeouts:
@@ -78,4 +82,4 @@ Batching:
     BatchSize:
         MaxMessageCount: 10000
         AbsoluteMaxBytes: 10485760
-    RequestMaxBytes: 1048576
+    RequestMaxBytes: {{ armageddon_request_max_bytes }}

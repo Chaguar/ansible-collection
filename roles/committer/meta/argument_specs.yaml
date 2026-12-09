@@ -13,18 +13,18 @@ argument_specs:
     options:
       committer_registry_endpoint: &committer_registry_endpoint
         type: str
-        default: "{{ lookup('env', 'COMMITTER_REGISTRY_ENDPOINT') or 'docker.io/hyperledger' }}"
+        default: "{{ lookup('env', 'COMMITTER_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
         description:
           - Container registry endpoint for the committer image.
       committer_image_name: &committer_image_name
         type: str
-        default: fabric-x-committer
+        default: committer
         description:
           - Image name for the committer container.
       committer_image_tag: &committer_image_tag
         type: str
         required: false
-        default: "1.0.7"
+        default: "1.0.9"
         description:
           - Image tag for the committer container.
       committer_image: &committer_image
@@ -44,13 +44,13 @@ argument_specs:
           - Git host used for the committer source repository.
       committer_git_repo: &committer_git_repo
         type: str
-        default: hyperledger/fabric-x-committer
+        default: Chaguar/committer
         description:
           - Git repository that contains the committer sources.
       committer_git_commit: &committer_git_commit
         type: str
         required: false
-        default: v1.0.7
+        default: v1.0.9
         description:
           - Git ref used for building or installing the binary.
       committer_source_code_package: &committer_source_code_package
@@ -180,7 +180,7 @@ argument_specs:
         type: str
         default: "5m"
         description:
-          - "Timeout passed to C(committer init-db) while it waits for the database to become reachable."
+          - "Timeout passed to C(committer db init) while it waits for the database to become reachable."
       committer_sidecar_config_block_file: &committer_sidecar_config_block_file
         type: str
         required: false
@@ -925,7 +925,7 @@ argument_specs:
   container/init_db:
     short_description: Initialize the committer database with the container
     description:
-      - Run C(committer init-db) as a one-shot, auto-removing container against the current host's own rendered config (normally the validator's).
+      - Run C(committer db init) as a one-shot, auto-removing container against the current host's own rendered config (normally the validator's).
     options:
       committer_component_type: *committer_component_type
       committer_config_file: *committer_config_file
@@ -1195,7 +1195,7 @@ argument_specs:
   bin/init_db:
     short_description: Initialize the committer database with the binary
     description:
-      - Run C(committer init-db) against the current host's own rendered config (normally the validator's).
+      - Run C(committer db init) against the current host's own rendered config (normally the validator's).
     options:
       committer_bin_name: *committer_bin_name
       committer_component_type: *committer_component_type
@@ -1475,7 +1475,7 @@ argument_specs:
   k8s/init_db:
     short_description: Initialize the committer database with a Kubernetes Job
     description:
-      - "Run C(committer init-db) as a Job against the validator ConfigMap and Secret. Job specs are immutable, so the previous Job is deleted and recreated on every run; committer init-db is itself idempotent."
+      - "Run C(committer db init) as a Job against the validator ConfigMap and Secret. Job specs are immutable, so the previous Job is deleted and recreated on every run; committer db init is itself idempotent."
       - Waits for the Job to reach the Complete condition before returning.
     options:
       committer_component_type: *committer_component_type
