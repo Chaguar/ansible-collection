@@ -53,6 +53,15 @@
       when:
         - loki_port is defined
     # =========================
+    # Pyroscope
+    # =========================
+    - name: Start the Pyroscope service
+      ansible.builtin.include_role:
+        name: lfdt.chaguar.pyroscope
+        tasks_from: start
+      when:
+        - pyroscope_port is defined
+    # =========================
     # Alloy
     # =========================
     - name: Start the Alloy service

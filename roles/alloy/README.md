@@ -286,6 +286,10 @@ Creates RBAC, ConfigMap, headless Service, and StatefulSet (with a PVC via volum
     alloy_container_data_dir: /var/lib/alloy
     # Inventory host name of the Loki instance Alloy forwards logs to.
     loki_host: "string"
+    # Optional inventory host name of the Pyroscope instance Alloy forwards profiles to.
+    pyroscope_host: "pyroscope"
+    # Chaguar orderer hosts whose pprof profiles Alloy scrapes and forwards to `pyroscope_host`; by default every orderer with `orderer_operations_profile_enabled` set in the inventory.
+    alloy_profiled_orderer_hosts: "{{ groups['chaguar_orderers'] | default([]) | map('extract', hostvars) | selectattr('orderer_component_type', 'defined') | selectattr('orderer_operations_profile_enabled', 'defined') | selectattr('orderer_operations_profile_enabled') | map(attribute='inventory_hostname') | list }}"
     # Target Kubernetes/OpenShift namespace for this host's resources.
     k8s_namespace: "string"
     # Persistent volume size requested for Alloy's data volume (WAL, positions file).
@@ -360,6 +364,10 @@ Applies Alloy's cluster-scoped RBAC and ConfigMap on Kubernetes/OpenShift.
     remote_config_dir: "string"
     # Inventory host name of the Loki instance Alloy forwards logs to.
     loki_host: "string"
+    # Optional inventory host name of the Pyroscope instance Alloy forwards profiles to.
+    pyroscope_host: "pyroscope"
+    # Chaguar orderer hosts whose pprof profiles Alloy scrapes and forwards to `pyroscope_host`; by default every orderer with `orderer_operations_profile_enabled` set in the inventory.
+    alloy_profiled_orderer_hosts: "{{ groups['chaguar_orderers'] | default([]) | map('extract', hostvars) | selectattr('orderer_component_type', 'defined') | selectattr('orderer_operations_profile_enabled', 'defined') | selectattr('orderer_operations_profile_enabled') | map(attribute='inventory_hostname') | list }}"
     # Target Kubernetes/OpenShift namespace for this host's resources.
     k8s_namespace: "string"
   ansible.builtin.include_role:
@@ -459,6 +467,10 @@ Renders and uploads the Alloy River configuration file to the remote host. Appli
     alloy_docker_exclude_container_regex: ""
     # Inventory host name of the Loki instance Alloy forwards logs to.
     loki_host: "string"
+    # Optional inventory host name of the Pyroscope instance Alloy forwards profiles to.
+    pyroscope_host: "pyroscope"
+    # Chaguar orderer hosts whose pprof profiles Alloy scrapes and forwards to `pyroscope_host`; by default every orderer with `orderer_operations_profile_enabled` set in the inventory.
+    alloy_profiled_orderer_hosts: "{{ groups['chaguar_orderers'] | default([]) | map('extract', hostvars) | selectattr('orderer_component_type', 'defined') | selectattr('orderer_operations_profile_enabled', 'defined') | selectattr('orderer_operations_profile_enabled') | map(attribute='inventory_hostname') | list }}"
     # Control-node directory where fetched TLS artifacts are written and read.
     fetched_artifacts_dir: "string"
     # Remote configuration directory consumed by `alloy_remote_config_dir`.

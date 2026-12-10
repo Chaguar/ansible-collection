@@ -53,6 +53,15 @@
       when:
         - loki_port is defined
     # =========================
+    # Pyroscope
+    # =========================
+    - name: Teardown Pyroscope
+      ansible.builtin.include_role:
+        name: lfdt.chaguar.pyroscope
+        tasks_from: teardown
+      when:
+        - pyroscope_port is defined
+    # =========================
     # Prometheus
     # =========================
     - name: Teardown Prometheus

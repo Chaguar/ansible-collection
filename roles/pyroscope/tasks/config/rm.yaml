@@ -1,0 +1,16 @@
+#
+# Copyright IBM Corp. All Rights Reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+- name: Remove Pyroscope config directory
+  ansible.builtin.file:
+    path: "{{ pyroscope_remote_config_dir }}"
+    state: absent
+
+- name: Delete Pyroscope k8s ConfigMap
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.pyroscope
+    tasks_from: k8s/config/rm
+  when: pyroscope_use_k8s or pyroscope_use_openshift

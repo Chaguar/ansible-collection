@@ -143,6 +143,17 @@ argument_specs:
         required: true
         description:
           - "Inventory host name of the Loki instance Alloy forwards logs to."
+      pyroscope_host: &pyroscope_host
+        type: str
+        description:
+          - "Optional inventory host name of the Pyroscope instance Alloy forwards profiles to."
+          - "Example: C(pyroscope)."
+      alloy_profiled_orderer_hosts: &alloy_profiled_orderer_hosts
+        type: list
+        elements: str
+        default: "{{ groups['chaguar_orderers'] | default([]) | map('extract', hostvars) | selectattr('orderer_component_type', 'defined') | selectattr('orderer_operations_profile_enabled', 'defined') | selectattr('orderer_operations_profile_enabled') | map(attribute='inventory_hostname') | list }}"
+        description:
+          - "Chaguar orderer hosts whose pprof profiles Alloy scrapes and forwards to C(pyroscope_host); by default every orderer with C(orderer_operations_profile_enabled) set in the inventory."
       k8s_namespace: &k8s_namespace
         type: str
         # required: true
@@ -299,6 +310,8 @@ argument_specs:
       alloy_container_config_dir: *alloy_container_config_dir
       alloy_container_data_dir: *alloy_container_data_dir
       loki_host: *loki_host
+      pyroscope_host: *pyroscope_host
+      alloy_profiled_orderer_hosts: *alloy_profiled_orderer_hosts
       k8s_namespace: *k8s_namespace
       k8s_storage_size: *k8s_storage_size
       k8s_storage_class: *k8s_storage_class
@@ -335,6 +348,8 @@ argument_specs:
       alloy_remote_config_dir: *alloy_remote_config_dir
       remote_config_dir: *remote_config_dir
       loki_host: *loki_host
+      pyroscope_host: *pyroscope_host
+      alloy_profiled_orderer_hosts: *alloy_profiled_orderer_hosts
       k8s_namespace: *k8s_namespace
 
   k8s/config/rm:
@@ -384,6 +399,8 @@ argument_specs:
       container_socket: *container_socket
       alloy_docker_exclude_container_regex: *alloy_docker_exclude_container_regex
       loki_host: *loki_host
+      pyroscope_host: *pyroscope_host
+      alloy_profiled_orderer_hosts: *alloy_profiled_orderer_hosts
       fetched_artifacts_dir: *fetched_artifacts_dir
       remote_config_dir: *remote_config_dir
 

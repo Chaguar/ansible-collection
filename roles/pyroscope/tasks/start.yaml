@@ -1,0 +1,23 @@
+#
+# Copyright IBM Corp. All Rights Reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+- name: Start Pyroscope as container
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.pyroscope
+    tasks_from: container/start
+  when: pyroscope_use_container
+
+- name: Start Pyroscope on Kubernetes
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.pyroscope
+    tasks_from: k8s/start
+  when: pyroscope_use_k8s
+
+- name: Start Pyroscope on OpenShift
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.pyroscope
+    tasks_from: openshift/start
+  when: pyroscope_use_openshift

@@ -1,0 +1,47 @@
+#
+# Copyright IBM Corp. All Rights Reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+- name: Ensure Kubernetes namespace exists for Pyroscope
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.k8s
+    tasks_from: namespace/create
+
+- name: Apply Pyroscope Service
+  kubernetes.core.k8s:
+    state: present
+    namespace: "{{ k8s_namespace | default('default') }}"
+    template:
+      path: k8s/service.yaml.j2
+
+- name: Apply Pyroscope NodePort Service
+  kubernetes.core.k8s:
+    state: present
+    namespace: "{{ k8s_namespace | default('default') }}"
+    template:
+      path: k8s/service-nodeport.yaml.j2
+  when: pyroscope_k8s_node_port is defined
+
+- name: Apply Pyroscope LoadBalancer Service
+  kubernetes.core.k8s:
+    state: present
+    namespace: "{{ k8s_namespace | default('default') }}"
+    template:
+      path: k8s/service-loadbalancer.yaml.j2
+  when: pyroscope_k8s_loadbalancer_expose_port
+
+- name: Transfer Pyroscope configuration
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.pyroscope
+    tasks_from: k8s/config/transfer
+
+- name: Deploy Pyroscope StatefulSet
+  kubernetes.core.k8s:
+    state: present
+    namespace: "{{ k8s_namespace | default('default') }}"
+    template:
+      path: k8s/statefulset.yaml.j2
+    wait: true
+    wait_timeout: "{{ pyroscope_k8s_wait_timeout }}"

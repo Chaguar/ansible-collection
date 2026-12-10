@@ -19,3 +19,11 @@ data:
   loki-ca.crt: |
 {{ lookup('file', alloy_remote_config_dir + '/tls/' + loki_host + '/ca.crt') | indent(4, true) }}
 {% endif %}
+{% if pyroscope_host is defined and alloy_profiled_orderer_hosts | length > 0 %}
+{% for current_orderer_host in alloy_profiled_orderer_hosts %}
+{% if hostvars[current_orderer_host].orderer_operations_use_tls | default(hostvars[current_orderer_host].orderer_use_tls) | default(false) %}
+  {{ current_orderer_host }}-ca.crt: |
+{{ lookup('file', alloy_remote_config_dir + '/tls/' + current_orderer_host + '/ca.crt') | indent(4, true) }}
+{% endif %}
+{% endfor %}
+{% endif %}

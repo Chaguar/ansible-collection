@@ -1,0 +1,13 @@
+#
+# Copyright IBM Corp. All Rights Reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+- name: Stop Pyroscope container
+  vars:
+    container_name: "{{ pyroscope_container_name }}"
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.container
+    tasks_from: stop
+  when: pyroscope_use_container

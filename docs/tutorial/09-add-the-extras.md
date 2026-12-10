@@ -198,9 +198,12 @@ The monitoring components are independent of each other, so you can deploy any s
 | Is the committer database the bottleneck? | PostgreSQL exporter            | `committer-db-exporter` |
 | Is YugabyteDB healthy?                    | Prometheus scrapes it directly | —                       |
 | Where did this request spend its time?    | Jaeger                         | —                       |
+| Which orderer code is using the CPU?      | Pyroscope plus Alloy           | —                       |
 | I need full-text search over logs         | Elasticsearch                  | —                       |
 
-The last two are supported by the collection — [`jaeger`](../../roles/jaeger/README.md) for tracing and [`elasticsearch`](../../roles/elasticsearch/README.md) for log storage — but no sample inventory deploys them. They are there for when you need them.
+The last three are supported by the collection — [`jaeger`](../../roles/jaeger/README.md) for tracing, [`pyroscope`](../../roles/pyroscope/README.md) for orderer profiling, and [`elasticsearch`](../../roles/elasticsearch/README.md) for log storage — but no sample inventory deploys them, because tracing and profiling slow the components down. They are there for when you need them.
+
+To profile the orderers, add a `pyroscope` host with `pyroscope_port` to `monitoring`, set `pyroscope_host: pyroscope` on the `grafana` and `alloy` hosts, add `alloy` to `orderer_operations_mtls_clients`, and set `orderer_operations_profile_enabled: true` on the orderers. The Profiling row of the orderer dashboard then fills in.
 
 Note the dependency direction: Grafana is a _consumer_. It references its data sources by inventory hostname, exactly like everything else:
 

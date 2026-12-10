@@ -189,6 +189,7 @@ nav:
       - postgres: roles/postgres/index.md
       - postgres_exporter: roles/postgres_exporter/index.md
       - prometheus: roles/prometheus/index.md
+      - pyroscope: roles/pyroscope/index.md
       - semaphore_ui: roles/semaphore_ui/index.md
       - tmux: roles/tmux/index.md
       - utils: roles/utils/index.md

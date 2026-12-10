@@ -1,0 +1,39 @@
+#
+# Copyright IBM Corp. All Rights Reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+- name: Remove Pyroscope StatefulSet
+  kubernetes.core.k8s:
+    state: absent
+    api_version: apps/v1
+    kind: StatefulSet
+    name: "{{ pyroscope_k8s_resource_name }}"
+    namespace: "{{ k8s_namespace | default('default') }}"
+
+- name: Remove Pyroscope Service
+  kubernetes.core.k8s:
+    state: absent
+    api_version: v1
+    kind: Service
+    name: "{{ pyroscope_k8s_resource_name }}"
+    namespace: "{{ k8s_namespace | default('default') }}"
+
+- name: Remove Pyroscope NodePort Service
+  kubernetes.core.k8s:
+    state: absent
+    api_version: v1
+    kind: Service
+    name: "{{ pyroscope_k8s_resource_name }}-nodeport"
+    namespace: "{{ k8s_namespace | default('default') }}"
+  when: pyroscope_k8s_node_port is defined
+
+- name: Remove Pyroscope LoadBalancer Service
+  kubernetes.core.k8s:
+    state: absent
+    api_version: v1
+    kind: Service
+    name: "{{ pyroscope_k8s_resource_name }}-loadbalancer"
+    namespace: "{{ k8s_namespace | default('default') }}"
+  when: pyroscope_k8s_loadbalancer_expose_port

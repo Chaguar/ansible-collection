@@ -1,0 +1,23 @@
+#
+# Copyright IBM Corp. All Rights Reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+- name: Create Pyroscope config directory
+  ansible.builtin.file:
+    path: "{{ pyroscope_remote_config_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Transfer Pyroscope configuration file
+  ansible.builtin.template:
+    src: pyroscope-config.yaml.j2
+    dest: "{{ pyroscope_remote_config_dir }}/config.yaml"
+    mode: "0644"
+
+- name: Transfer Pyroscope k8s ConfigMap
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.pyroscope
+    tasks_from: k8s/config/transfer
+  when: pyroscope_use_k8s or pyroscope_use_openshift

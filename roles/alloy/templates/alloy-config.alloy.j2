@@ -18,3 +18,7 @@
 {% include './sections/bin-logs.alloy.j2' %}
 {% endif %}
 {% endif %}
+{% if pyroscope_host is defined and alloy_profiled_orderer_hosts | length > 0 +%}
+
+{% include './sections/pyroscope.alloy.j2' %}
+{% endif %}
