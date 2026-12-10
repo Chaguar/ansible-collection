@@ -33,6 +33,7 @@ Namespace/name: `lfdt.chaguar`. Authoritative version and deps: [`galaxy.yml`](g
 5. **Code order** — first `name:` field, then `vars:` (if needed), FQDN name of task and finally `when:` (if needed). For blocks: `name:`, then `when:`, then `block:`.
 6. **Templates** — Jinja2 templates go in `roles/<role>/templates/` with `.j2` extension.
 7. Commit with signoff since the DCO is enabled: `git commit -s -m "..."`.
+8. **Changelog** — every user-facing change adds one line under `## [Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md), following [`CONTRIBUTING.md`](CONTRIBUTING.md#changelog).
 
 ---
 

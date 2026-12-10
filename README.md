@@ -37,7 +37,6 @@ This repository contains the `lfdt.chaguar` Ansible collection, which can be use
 - [Supported commands](#supported-commands)
   - [Restrict commands to a group of hosts](#restrict-commands-to-a-group-of-hosts)
 - [Contributing](#contributing)
-  - [Updating role documentation](#updating-role-documentation)
 - [License](#license)
 
 ## Installation
@@ -316,25 +315,7 @@ All these groups are reflected in the [sample inventories](./examples/README.md)
 
 ## Contributing
 
-Contributions to this project are welcomed and encouraged.
-
-If you'd like to help improve this project, please follow these steps:
-
-1. **Fork** the repository;
-
-2. **Create a new branch** for your feature or bugfix:
-
-```bash
-git checkout -b your-feature-name
-```
-
-### Updating role documentation
-
-Role READMEs and role defaults are automatically generated from `meta/argument_specs.yaml`. When you add a new role task entry point or introduce variables for an existing entry point, update that role's `argument_specs.yaml` and then run:
-
-```shell
-make generate-roles-docs
-```
+Contributions are welcome. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the workflow, the checks to run, and how to update the [changelog](./CHANGELOG.md).
 
 ## License
 
