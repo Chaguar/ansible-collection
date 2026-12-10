@@ -21,10 +21,12 @@ Contributions to this project are welcomed and encouraged.
 
 ## Updating role documentation
 
-Role READMEs and role defaults are automatically generated from `meta/argument_specs.yaml`. When you add a new role task entry point or introduce variables for an existing entry point, update that role's `argument_specs.yaml` and then run:
+Role READMEs and role defaults are automatically generated from `meta/argument_specs.yaml`. When you add a new role task entry point or introduce variables for an existing entry point, update that role's `argument_specs.yaml` and then run these checks in order. Regenerate the docs only when all of them pass:
 
 ```shell
 make check-argument-specs
+make check-trailing-spaces
+make check-license-header
 make generate-roles-docs
 ```
 
