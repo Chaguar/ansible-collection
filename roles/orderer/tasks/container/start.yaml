@@ -17,8 +17,10 @@
     container_command: >-
       {{ orderer_component_type }}
       --config={{ orderer_container_config_dir }}/{{ orderer_config_file }}
+    # OPENSSL_CONF=/dev/null makes curl skip the image's RHEL crypto policy, whose
+    # signature algorithms exclude ML-DSA, so the check also works with ML-DSA certificates.
     container_healthcheck_test: >-
-      curl -f
+      OPENSSL_CONF=/dev/null curl -f
       --silent
       --show-error
       {% if orderer_operations_use_tls %}

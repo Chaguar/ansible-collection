@@ -189,6 +189,7 @@ Local inventories run a complete network on the control machine with `ansible_co
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | [`local/chaguar.yaml`](./docs/local/chaguar.md)                     | Default local container deployment with Fabric CA, PostgreSQL, TLS, and mTLS.        |
 | [`local/chaguar-vault.yaml`](./docs/local/chaguar-vault.md)         | Same topology as `chaguar.yaml` with every credential encrypted using Ansible Vault. |
+| [`local/chaguar-mldsa.yaml`](./docs/local/chaguar-mldsa.md)         | Same topology as `chaguar.yaml` with ML-DSA-65 keys for every Fabric CA identity.    |
 | [`local/chaguar-yugabyte.yaml`](./docs/local/chaguar-yugabyte.md)   | Local container deployment using YugabyteDB as the committer database.               |
 | [`local/chaguar-evm.yaml`](./docs/local/chaguar-evm.md)             | Local container deployment with the Chaguar EVM gateway attached.                    |
 | [`local/chaguar-bin.yaml`](./docs/local/chaguar-bin.md)             | Local deployment that runs Chaguar services as binaries.                             |

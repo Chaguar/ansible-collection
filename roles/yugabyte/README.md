@@ -660,7 +660,7 @@ Creates the host data directory, assembles the `yb-master` command line, and sta
     # Sets the YugabyteDB image name.
     yugabyte_image_name: yugabyte
     # Sets the YugabyteDB image tag.
-    yugabyte_image_tag: 2025.2.1.0-b141
+    yugabyte_image_tag: 2025.2.9.0-b87
     # Sets the YugabyteDB container image.
     yugabyte_image: "{{ yugabyte_registry_endpoint }}/{{ yugabyte_image_name }}:{{ yugabyte_image_tag }}"
     # Lists the master RPC endpoints used to bootstrap YugabyteDB tablets and health checks.
@@ -717,7 +717,7 @@ Creates the host data directory, assembles the `yb-tserver` command line, starts
     # Sets the YugabyteDB image name.
     yugabyte_image_name: yugabyte
     # Sets the YugabyteDB image tag.
-    yugabyte_image_tag: 2025.2.1.0-b141
+    yugabyte_image_tag: 2025.2.9.0-b87
     # Sets the YugabyteDB container image.
     yugabyte_image: "{{ yugabyte_registry_endpoint }}/{{ yugabyte_image_name }}:{{ yugabyte_image_tag }}"
     # Lists the master RPC endpoints used to bootstrap YugabyteDB tablets and health checks.
@@ -852,7 +852,7 @@ Applies the master ClusterIP Service, optional NodePort and LoadBalancer Service
     # Sets the YugabyteDB image name.
     yugabyte_image_name: yugabyte
     # Sets the YugabyteDB image tag.
-    yugabyte_image_tag: 2025.2.1.0-b141
+    yugabyte_image_tag: 2025.2.9.0-b87
     # Lists the master RPC endpoints used to bootstrap YugabyteDB tablets and health checks.
     yugabyte_master_endpoints: "yb-master-1.example.com:7100,yb-master-2.example.com:7100,yb-master-3.example.com:7100"
     # Sets the master RPC bind port.
@@ -971,7 +971,7 @@ Applies the tablet ClusterIP Service, optional NodePort and LoadBalancer Service
     # Sets the YugabyteDB image name.
     yugabyte_image_name: yugabyte
     # Sets the YugabyteDB image tag.
-    yugabyte_image_tag: 2025.2.1.0-b141
+    yugabyte_image_tag: 2025.2.9.0-b87
     # Lists the master RPC endpoints used to bootstrap YugabyteDB tablets and health checks.
     yugabyte_master_endpoints: "yb-master-1.example.com:7100,yb-master-2.example.com:7100,yb-master-3.example.com:7100"
     # Sets the tablet YSQL bind port.

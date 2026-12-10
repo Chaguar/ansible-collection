@@ -124,6 +124,7 @@ nav:
       - Local:
           - chaguar: examples/inventory/docs/local/chaguar.md
           - chaguar-vault: examples/inventory/docs/local/chaguar-vault.md
+          - chaguar-mldsa: examples/inventory/docs/local/chaguar-mldsa.md
           - chaguar-yugabyte: examples/inventory/docs/local/chaguar-yugabyte.md
           - chaguar-evm: examples/inventory/docs/local/chaguar-evm.md
           - chaguar-bin: examples/inventory/docs/local/chaguar-bin.md
