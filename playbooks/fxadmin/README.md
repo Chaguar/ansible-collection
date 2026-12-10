@@ -6,9 +6,9 @@ The `fxadmin` playbooks drive live Chaguar channel reconfigurations: fetch the c
 
 Add a row here whenever a new flow lands.
 
-| Flow                               | Playbook                                                             | Changes                                                                                          |
-| ---------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Change an orderer Assembler's port | [`reconfigure_assembler_port.yaml`](#reconfigure_assembler_portyaml) | The Assembler's org-level `Endpoints` entry and its `ConsensusType.metadata.PartiesConfig` entry |
+| Flow                               | Playbook                                                             | Changes                                                                                                                                                             |
+| ---------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Change an orderer Assembler's port | [`reconfigure_assembler_port.yaml`](#reconfigure_assembler_portyaml) | The Assembler's org-level `Endpoints` deliver entry and its `AssemblerConfig.node_config.port` in `ConsensusType.metadata.PartiesConfig`, in one config transaction |
 
 ## Table of Contents <!-- omit in toc -->
 
