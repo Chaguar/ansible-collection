@@ -30,7 +30,7 @@
 #      router and assembler.
 #   2. channel_group.groups.Orderer.values.ConsensusType.value.metadata
 #      .PartiesConfig, a second, channel-wide copy of every party's
-#      AssemblerConfig.host/port that ARMA reads directly.
+#      AssemblerConfig.node_config.host/port that ARMA reads directly.
 
 - name: Resolve inputs for reconfiguring a Chaguar orderer Assembler's port
   hosts: localhost
@@ -155,7 +155,7 @@
               if startswith($args.deliver_prefix) then sub(":[0-9]+$"; ":\($args.port)") else . end
             )
           | .channel_group.groups.Orderer.values.ConsensusType.value.metadata.PartiesConfig |= map(
-              if .PartyID == $args.party_id then .AssemblerConfig.port = $args.port else . end
+              if .PartyID == $args.party_id then .AssemblerConfig.node_config.port = $args.port else . end
             )
       ansible.builtin.include_role:
         name: lfdt.chaguar.fxadmin
