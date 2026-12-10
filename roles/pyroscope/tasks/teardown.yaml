@@ -1,0 +1,28 @@
+#
+# Copyright IBM Corp. All Rights Reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+- name: Remove Pyroscope container
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.pyroscope
+    tasks_from: container/rm
+  when: pyroscope_use_container
+
+- name: Remove Pyroscope Kubernetes workload
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.pyroscope
+    tasks_from: k8s/rm
+  when: pyroscope_use_k8s
+
+- name: Remove Pyroscope OpenShift workload
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.pyroscope
+    tasks_from: openshift/rm
+  when: pyroscope_use_openshift
+
+- name: Remove Pyroscope data
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.pyroscope
+    tasks_from: data/rm

@@ -1,0 +1,371 @@
+#
+# Copyright IBM Corp. All Rights Reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+---
+argument_specs:
+  role-options:
+    short_description: Shared option catalog for pyroscope role entry points
+
+    options:
+      pyroscope_registry_endpoint: &pyroscope_registry_endpoint
+        type: str
+        default: "{{ lookup('env', 'PYROSCOPE_REGISTRY_ENDPOINT') or 'docker.io/grafana' }}"
+        description:
+          - "Sets the Grafana Pyroscope image registry endpoint."
+      pyroscope_image_name: &pyroscope_image_name
+        type: str
+        default: pyroscope
+        description:
+          - "Sets the Grafana Pyroscope image name."
+      pyroscope_image_tag: &pyroscope_image_tag
+        type: str
+        default: "2.4.0"
+        description:
+          - "Sets the Grafana Pyroscope image tag."
+          - "Example: C(2.4.0)"
+      pyroscope_image: &pyroscope_image
+        type: str
+        default: "{{ pyroscope_registry_endpoint }}/{{ pyroscope_image_name }}:{{ pyroscope_image_tag }}"
+        description:
+          - "Sets the Grafana Pyroscope image reference."
+      pyroscope_port: &pyroscope_port
+        type: int
+        required: true
+        description:
+          - "Port Pyroscope listens on."
+          - "Example: C(4040)."
+      pyroscope_container_name: &pyroscope_container_name
+        type: str
+        default: "pyroscope"
+        description:
+          - "Name of the Pyroscope container."
+      pyroscope_remote_config_dir: &pyroscope_remote_config_dir
+        type: path
+        default: "{{ remote_deploy_dir }}/pyroscope/config"
+        description:
+          - "Directory for Pyroscope configuration files on the remote host."
+      pyroscope_container_config_dir: &pyroscope_container_config_dir
+        type: path
+        default: "/etc/pyroscope"
+        description:
+          - "Directory for Pyroscope configuration files within the container."
+      pyroscope_remote_data_dir: &pyroscope_remote_data_dir
+        type: path
+        default: "{{ remote_deploy_dir }}/pyroscope/data"
+        description:
+          - "Directory for Pyroscope data on the remote host."
+      pyroscope_container_data_dir: &pyroscope_container_data_dir
+        type: path
+        default: "/data"
+        description:
+          - "Directory for Pyroscope data and state files within the container."
+      pyroscope_use_container: &pyroscope_use_container
+        type: bool
+        default: "{{ (not pyroscope_use_k8s) and (not pyroscope_use_openshift) }}"
+        description:
+          - "Deploy Pyroscope as a local container. Automatically true when neither pyroscope_use_k8s nor pyroscope_use_openshift is set."
+      pyroscope_use_k8s: &pyroscope_use_k8s
+        type: bool
+        default: false
+        description:
+          - "Deploy Pyroscope on Kubernetes."
+      pyroscope_use_openshift: &pyroscope_use_openshift
+        type: bool
+        default: false
+        description:
+          - "Deploy Pyroscope on OpenShift."
+      pyroscope_pvc_size: &pyroscope_pvc_size
+        type: str
+        default: "50Gi"
+        description:
+          - "Requested storage size for the Pyroscope StatefulSet's volumeClaimTemplate on Kubernetes/OpenShift."
+      pyroscope_storage_class: &pyroscope_storage_class
+        type: str
+        default: ""
+        description:
+          - "StorageClass name for the Pyroscope volumeClaimTemplate. Leave empty to use the cluster default."
+          - "Example: C(ibmc-file)"
+      pyroscope_k8s_resource_name: &pyroscope_k8s_resource_name
+        type: str
+        default: "{{ pyroscope_container_name }}"
+        description:
+          - "Base Kubernetes resource name used for the Pyroscope StatefulSet and Services."
+      pyroscope_k8s_part_of: &pyroscope_k8s_part_of
+        type: str
+        default: monitoring
+        description:
+          - "Value for the Kubernetes C(app.kubernetes.io/part-of) label applied to Pyroscope resources."
+      pyroscope_k8s_wait_timeout: &pyroscope_k8s_wait_timeout
+        type: int
+        default: 120
+        description:
+          - "Seconds to wait for the Pyroscope StatefulSet to become ready on Kubernetes/OpenShift."
+      pyroscope_k8s_fs_group: &pyroscope_k8s_fs_group
+        type: int
+        default: 10001
+        description:
+          - "Filesystem group used by the Pyroscope pod security context for writable mounted volumes."
+      pyroscope_k8s_run_as_user: &pyroscope_k8s_run_as_user
+        type: int
+        default: 0
+        description:
+          - "UID the Pyroscope container runs as."
+          - "Defaults to C(0) (root). On OpenShift, set to a UID within the namespace's allowed range so the pod satisfies the default C(restricted-v2) SCC."
+      pyroscope_k8s_node_port: &pyroscope_k8s_node_port
+        type: int
+        description:
+          - "Kubernetes NodePort value used by the external Pyroscope HTTP Service port."
+          - "Defining this variable enables the NodePort Service."
+          - "Example: C(32040)."
+      pyroscope_k8s_loadbalancer_expose_port:
+        &pyroscope_k8s_loadbalancer_expose_port
+        type: bool
+        default: false
+        description:
+          - "Set to C(true) to create a LoadBalancer Service entry that exposes the Pyroscope HTTP port externally."
+      pyroscope_openshift_route: &pyroscope_openshift_route
+        type: str
+        required: false
+        description:
+          - "Hostname for the OpenShift Route exposing Pyroscope's HTTP endpoint."
+          - "When omitted, no Route is created."
+          - "Example: C(pyroscope.apps.example.com)."
+      remote_deploy_dir: &remote_deploy_dir
+        type: path
+        required: true
+        description:
+          - "Base deployment root directory on the remote host under which per-component config/data directories are created."
+          - "Example: C(/var/lfdt/chaguar)."
+      k8s_namespace: &k8s_namespace
+        type: str
+        description:
+          - "Target Kubernetes/OpenShift namespace for this host's resources."
+          - "Example: C(chaguar-observability)."
+      k8s_image_pull_secret: &k8s_image_pull_secret
+        type: str
+        required: false
+        description:
+          - "Name of the image pull secret to attach to the Pyroscope Kubernetes StatefulSet."
+          - "Example: C(pyroscope-registry-secret)."
+      k8s_readiness_probe_initial_delay_seconds:
+        &k8s_readiness_probe_initial_delay_seconds
+        type: int
+        description:
+          - "Readiness probe initial delay for the Pyroscope StatefulSet. Defaults to 30 when omitted."
+          - "Example: C(30)."
+      k8s_readiness_probe_period_seconds: &k8s_readiness_probe_period_seconds
+        type: int
+        description:
+          - "Readiness probe period for the Pyroscope StatefulSet. Defaults to 10 when omitted."
+          - "Example: C(10)."
+      k8s_liveness_probe_initial_delay_seconds:
+        &k8s_liveness_probe_initial_delay_seconds
+        type: int
+        description:
+          - "Liveness probe initial delay for the Pyroscope StatefulSet. Defaults to 60 when omitted."
+          - "Example: C(60)."
+      k8s_liveness_probe_period_seconds: &k8s_liveness_probe_period_seconds
+        type: int
+        description:
+          - "Liveness probe period for the Pyroscope StatefulSet. Defaults to 30 when omitted."
+          - "Example: C(30)."
+
+  start:
+    short_description: Start Pyroscope
+    description:
+      - "Dispatches to container/start, k8s/start, or openshift/start based on deployment mode flags."
+    options:
+      pyroscope_use_container: *pyroscope_use_container
+      pyroscope_use_k8s: *pyroscope_use_k8s
+      pyroscope_use_openshift: *pyroscope_use_openshift
+
+  stop:
+    short_description: Stop Pyroscope
+    description:
+      - "Stops the Pyroscope container. No-op for Kubernetes/OpenShift deployments."
+    options:
+      pyroscope_use_container: *pyroscope_use_container
+      pyroscope_use_k8s: *pyroscope_use_k8s
+      pyroscope_use_openshift: *pyroscope_use_openshift
+
+  teardown:
+    short_description: Teardown Pyroscope
+    description:
+      - "Removes the Pyroscope container, Kubernetes/OpenShift workload, and data directory."
+    options:
+      pyroscope_use_container: *pyroscope_use_container
+      pyroscope_use_k8s: *pyroscope_use_k8s
+      pyroscope_use_openshift: *pyroscope_use_openshift
+
+  wipe:
+    short_description: Wipe Pyroscope configuration
+    description:
+      - "Removes the Pyroscope configuration directory. Intended to be called explicitly, not as part of routine teardown."
+    options: {}
+
+  container/start:
+    short_description: Start Pyroscope container
+    description:
+      - "Creates the Pyroscope data directory and starts the Pyroscope container via lfdt.chaguar.container."
+    options:
+      pyroscope_container_name: *pyroscope_container_name
+      pyroscope_registry_endpoint: *pyroscope_registry_endpoint
+      pyroscope_image_name: *pyroscope_image_name
+      pyroscope_image_tag: *pyroscope_image_tag
+      pyroscope_image: *pyroscope_image
+      pyroscope_port: *pyroscope_port
+      pyroscope_remote_config_dir: *pyroscope_remote_config_dir
+      pyroscope_container_config_dir: *pyroscope_container_config_dir
+      pyroscope_remote_data_dir: *pyroscope_remote_data_dir
+      pyroscope_container_data_dir: *pyroscope_container_data_dir
+      remote_deploy_dir: *remote_deploy_dir
+
+  container/stop:
+    short_description: Stop Pyroscope container
+    description:
+      - "Stops the Pyroscope container via lfdt.chaguar.container."
+    options:
+      pyroscope_container_name: *pyroscope_container_name
+      pyroscope_use_container: *pyroscope_use_container
+      pyroscope_use_k8s: *pyroscope_use_k8s
+      pyroscope_use_openshift: *pyroscope_use_openshift
+
+  container/rm:
+    short_description: Remove Pyroscope container
+    description:
+      - "Removes the Pyroscope container via lfdt.chaguar.container."
+    options:
+      pyroscope_container_name: *pyroscope_container_name
+      pyroscope_use_container: *pyroscope_use_container
+      pyroscope_use_k8s: *pyroscope_use_k8s
+      pyroscope_use_openshift: *pyroscope_use_openshift
+
+  data/rm:
+    short_description: Remove Pyroscope data
+    description:
+      - "Deletes the Pyroscope data directory from the remote host and, in Kubernetes/OpenShift mode, the Pyroscope PersistentVolumeClaim."
+    options:
+      pyroscope_remote_data_dir: *pyroscope_remote_data_dir
+      pyroscope_use_k8s: *pyroscope_use_k8s
+      pyroscope_use_openshift: *pyroscope_use_openshift
+      remote_deploy_dir: *remote_deploy_dir
+
+  config/transfer:
+    short_description: Transfer Pyroscope configuration
+    description:
+      - "Renders and uploads the Pyroscope config file to the remote host."
+      - "Applies the Kubernetes ConfigMap when Kubernetes/OpenShift mode is enabled."
+    options:
+      remote_deploy_dir: *remote_deploy_dir
+      pyroscope_remote_config_dir: *pyroscope_remote_config_dir
+      pyroscope_container_data_dir: *pyroscope_container_data_dir
+      pyroscope_port: *pyroscope_port
+      pyroscope_use_k8s: *pyroscope_use_k8s
+      pyroscope_use_openshift: *pyroscope_use_openshift
+
+  config/rm:
+    short_description: Remove Pyroscope configuration
+    description:
+      - "Deletes the Pyroscope configuration directory from the remote host and, in Kubernetes/OpenShift mode, the Pyroscope ConfigMap."
+    options:
+      pyroscope_remote_config_dir: *pyroscope_remote_config_dir
+      pyroscope_use_k8s: *pyroscope_use_k8s
+      pyroscope_use_openshift: *pyroscope_use_openshift
+      remote_deploy_dir: *remote_deploy_dir
+
+  k8s/start:
+    short_description: Deploy Pyroscope on Kubernetes
+    description:
+      - "Applies the ConfigMap, a headless Service, and a StatefulSet (with a PVC via volumeClaimTemplates) for Pyroscope on Kubernetes."
+      - "Uses the shared C(k8s_namespace) inventory variable for the target namespace."
+    options:
+      pyroscope_container_name: *pyroscope_container_name
+      pyroscope_registry_endpoint: *pyroscope_registry_endpoint
+      pyroscope_image_name: *pyroscope_image_name
+      pyroscope_image_tag: *pyroscope_image_tag
+      pyroscope_image: *pyroscope_image
+      pyroscope_port: *pyroscope_port
+      pyroscope_k8s_resource_name: *pyroscope_k8s_resource_name
+      pyroscope_k8s_part_of: *pyroscope_k8s_part_of
+      pyroscope_k8s_node_port: *pyroscope_k8s_node_port
+      pyroscope_k8s_loadbalancer_expose_port: *pyroscope_k8s_loadbalancer_expose_port
+      pyroscope_container_config_dir: *pyroscope_container_config_dir
+      pyroscope_container_data_dir: *pyroscope_container_data_dir
+      pyroscope_k8s_wait_timeout: *pyroscope_k8s_wait_timeout
+      pyroscope_k8s_fs_group: *pyroscope_k8s_fs_group
+      pyroscope_k8s_run_as_user: *pyroscope_k8s_run_as_user
+      pyroscope_pvc_size: *pyroscope_pvc_size
+      pyroscope_storage_class: *pyroscope_storage_class
+      k8s_namespace: *k8s_namespace
+      k8s_image_pull_secret: *k8s_image_pull_secret
+      k8s_readiness_probe_initial_delay_seconds: *k8s_readiness_probe_initial_delay_seconds
+      k8s_readiness_probe_period_seconds: *k8s_readiness_probe_period_seconds
+      k8s_liveness_probe_initial_delay_seconds: *k8s_liveness_probe_initial_delay_seconds
+      k8s_liveness_probe_period_seconds: *k8s_liveness_probe_period_seconds
+
+  k8s/rm:
+    short_description: Remove Pyroscope Kubernetes workload
+    description:
+      - "Deletes the Pyroscope StatefulSet and Service from Kubernetes."
+      - "Does not delete the ConfigMap or PersistentVolumeClaim; see C(k8s/config/rm) and C(k8s/data/rm)."
+      - "Uses the shared C(k8s_namespace) inventory variable for the target namespace."
+    options:
+      pyroscope_container_name: *pyroscope_container_name
+      pyroscope_k8s_resource_name: *pyroscope_k8s_resource_name
+      pyroscope_k8s_node_port: *pyroscope_k8s_node_port
+      pyroscope_k8s_loadbalancer_expose_port: *pyroscope_k8s_loadbalancer_expose_port
+      k8s_namespace: *k8s_namespace
+
+  k8s/config/transfer:
+    short_description: Apply Pyroscope ConfigMap
+    description:
+      - "Applies the Pyroscope ConfigMap on Kubernetes/OpenShift."
+    options:
+      pyroscope_container_name: *pyroscope_container_name
+      pyroscope_k8s_resource_name: *pyroscope_k8s_resource_name
+      pyroscope_k8s_part_of: *pyroscope_k8s_part_of
+      pyroscope_remote_config_dir: *pyroscope_remote_config_dir
+      remote_deploy_dir: *remote_deploy_dir
+      k8s_namespace: *k8s_namespace
+
+  k8s/config/rm:
+    short_description: Remove Pyroscope ConfigMap
+    description:
+      - "Deletes the Pyroscope ConfigMap from Kubernetes/OpenShift."
+    options:
+      pyroscope_container_name: *pyroscope_container_name
+      pyroscope_k8s_resource_name: *pyroscope_k8s_resource_name
+      k8s_namespace: *k8s_namespace
+
+  k8s/data/rm:
+    short_description: Remove Pyroscope PersistentVolumeClaim
+    description:
+      - "Deletes the Pyroscope PersistentVolumeClaim from Kubernetes/OpenShift."
+    options:
+      pyroscope_container_name: *pyroscope_container_name
+      pyroscope_k8s_resource_name: *pyroscope_k8s_resource_name
+      k8s_namespace: *k8s_namespace
+
+  openshift/start:
+    short_description: Deploy Pyroscope on OpenShift
+    description:
+      - "Delegates to k8s/start against an OpenShift-authenticated client context."
+      - "Optionally exposes Pyroscope's HTTP endpoint via an OpenShift Route when C(pyroscope_openshift_route) is set."
+      - "Uses the shared C(k8s_namespace) inventory variable for the target namespace."
+    options:
+      pyroscope_openshift_route: *pyroscope_openshift_route
+      pyroscope_container_name: *pyroscope_container_name
+      pyroscope_k8s_resource_name: *pyroscope_k8s_resource_name
+      pyroscope_k8s_part_of: *pyroscope_k8s_part_of
+
+  openshift/rm:
+    short_description: Remove Pyroscope OpenShift workload
+    description:
+      - "Deletes the Pyroscope OpenShift Route (if configured), then delegates to k8s/rm."
+      - "Uses the shared C(k8s_namespace) inventory variable for the target namespace."
+    options:
+      pyroscope_openshift_route: *pyroscope_openshift_route
+      pyroscope_container_name: *pyroscope_container_name
+      pyroscope_k8s_resource_name: *pyroscope_k8s_resource_name

@@ -242,6 +242,11 @@ argument_specs:
         description:
           - Sets the inventory host name of the Loki instance used by Grafana.
           - "Example: C(loki-1.example.com)."
+      pyroscope_host: &pyroscope_host
+        type: str
+        description:
+          - Sets the inventory host name of the Pyroscope instance used by Grafana.
+          - "Example: C(pyroscope-1.example.com)."
   start:
     short_description: Start Grafana in the selected deployment mode
     description:
@@ -354,6 +359,7 @@ argument_specs:
       prometheus_host: *prometheus_host
       fetched_artifacts_dir: *fetched_artifacts_dir
       loki_host: *loki_host
+      pyroscope_host: *pyroscope_host
 
   config/rm:
     short_description: Remove Grafana configuration files

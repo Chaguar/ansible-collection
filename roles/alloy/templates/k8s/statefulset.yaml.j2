@@ -53,6 +53,16 @@ spec:
               subPath: loki-ca.crt
               readOnly: true
 {% endif %}
+{% if pyroscope_host is defined and alloy_profiled_orderer_hosts | length > 0 %}
+{% for current_orderer_host in alloy_profiled_orderer_hosts %}
+{% if hostvars[current_orderer_host].orderer_operations_use_tls | default(hostvars[current_orderer_host].orderer_use_tls) | default(false) %}
+            - name: config
+              mountPath: {{ alloy_container_config_dir }}/tls/{{ current_orderer_host }}/ca.crt
+              subPath: {{ current_orderer_host }}-ca.crt
+              readOnly: true
+{% endif %}
+{% endfor %}
+{% endif %}
 {% if alloy_use_tls %}
             - name: secret
               mountPath: {{ alloy_container_config_dir }}/tls/{{ alloy_tls_private_key_file }}

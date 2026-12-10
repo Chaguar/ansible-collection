@@ -53,6 +53,15 @@
       when:
         - loki_port is defined
     # =========================
+    # Pyroscope
+    # =========================
+    - name: Stop Pyroscope
+      ansible.builtin.include_role:
+        name: lfdt.chaguar.pyroscope
+        tasks_from: stop
+      when:
+        - pyroscope_port is defined
+    # =========================
     # Prometheus
     # =========================
     - name: Stop Prometheus

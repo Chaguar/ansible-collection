@@ -48,6 +48,8 @@ alloy_k8s_wait_timeout: 120
 alloy_k8s_fs_group: 1000
 # Set to C(true) to create a LoadBalancer Service entry that exposes the Alloy HTTP port externally.
 alloy_k8s_loadbalancer_expose_port: false
+# Chaguar orderer hosts whose pprof profiles Alloy scrapes and forwards to C(pyroscope_host); by default every orderer with C(orderer_operations_profile_enabled) set in the inventory.
+alloy_profiled_orderer_hosts: "{{ groups['chaguar_orderers'] | default([]) | map('extract', hostvars) | selectattr('orderer_component_type', 'defined') | selectattr('orderer_operations_profile_enabled', 'defined') | selectattr('orderer_operations_profile_enabled') | map(attribute='inventory_hostname') | list }}"
 # Enable HTTPS for Alloy's HTTP endpoint and TLS-aware Kubernetes/OpenShift probes.
 alloy_use_tls: false
 # Filename used for the Alloy TLS private key.

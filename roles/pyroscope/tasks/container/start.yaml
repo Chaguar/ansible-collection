@@ -1,0 +1,35 @@
+#
+# Copyright IBM Corp. All Rights Reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+- name: Ensure the data directory for Pyroscope exists
+  ansible.builtin.file:
+    path: "{{ pyroscope_remote_data_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Start Pyroscope container
+  vars:
+    container_name: "{{ pyroscope_container_name }}"
+    container_image: "{{ pyroscope_image }}"
+    container_command: "-config.file={{ pyroscope_container_config_dir }}/config.yaml"
+    container_ports:
+      - "{{ pyroscope_port }}:{{ pyroscope_port }}"
+    container_volumes:
+      - "{{ pyroscope_remote_config_dir }}:{{ pyroscope_container_config_dir }}:ro,z"
+      - "{{ pyroscope_remote_data_dir }}:{{ pyroscope_container_data_dir }}:z"
+    # grafana/pyroscope has no shell or wget/curl; profilecli ready checks the
+    # /ready endpoint as a binary arg.
+    container_healthcheck_test:
+      - CMD
+      - /usr/bin/profilecli
+      - ready
+      - "--url=http://localhost:{{ pyroscope_port }}"
+    container_run_as_host_user: true
+    container_wait_until_running: true
+    container_wait_port: "{{ pyroscope_port }}"
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.container
+    tasks_from: start

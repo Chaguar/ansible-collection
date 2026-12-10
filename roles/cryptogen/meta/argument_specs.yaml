@@ -42,7 +42,7 @@ argument_specs:
       cryptogen_image_tag: &cryptogen_image_tag
         type: str
         required: false
-        default: "1.0.4"
+        default: "1.0.5"
         description:
           - "Sets the cryptogen image tag."
       cryptogen_image: &cryptogen_image
@@ -72,13 +72,13 @@ argument_specs:
           - "Sets the Git host used for the cryptogen source repository."
       cryptogen_git_repo: &cryptogen_git_repo
         type: str
-        default: "hyperledger/fabric-x"
+        default: "Chaguar/chaguar"
         description:
           - "Sets the cryptogen source repository path."
       cryptogen_git_commit: &cryptogen_git_commit
         type: str
         required: false
-        default: "v1.0.4"
+        default: "v1.0.5"
         description:
           - "Pins the cryptogen source revision."
       cryptogen_source_code_package: &cryptogen_source_code_package

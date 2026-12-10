@@ -226,6 +226,15 @@
       when:
         - loki_port is defined
     # =========================
+    # Pyroscope
+    # =========================
+    - name: Transfer Pyroscope configuration files
+      ansible.builtin.include_role:
+        name: lfdt.chaguar.pyroscope
+        tasks_from: config/transfer
+      when:
+        - pyroscope_port is defined
+    # =========================
     # Alloy
     # =========================
     # Transfer Alloy configuration — all application hosts

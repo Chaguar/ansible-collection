@@ -283,6 +283,8 @@ Writes the datasource and dashboard provisioning files to the remote Grafana con
     fetched_artifacts_dir: "/tmp/chaguar-artifacts"
     # Sets the inventory host name of the Loki instance used by Grafana.
     loki_host: "loki-1.example.com"
+    # Sets the inventory host name of the Pyroscope instance used by Grafana.
+    pyroscope_host: "pyroscope-1.example.com"
   ansible.builtin.include_role:
     name: lfdt.chaguar.grafana
     tasks_from: config/transfer

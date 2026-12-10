@@ -78,3 +78,16 @@ datasources:
     # Allow editing of this datasource via the Grafana UI
     editable: true
 {% endif %}
+{% if pyroscope_host is defined %}
+  - name: {{ pyroscope_host }}
+    # Type of datasource plugin to use
+    type: grafana-pyroscope-datasource
+    # Access mode - “proxy” lets Grafana forward queries through its backend
+    access: proxy
+    # URL of the Pyroscope server (plain HTTP: Pyroscope has no TLS support in this collection)
+    url: http://{{ hostvars[pyroscope_host].ansible_host }}:{{ hostvars[pyroscope_host].pyroscope_port }}
+    # Version of the datasource definition (used for migrations)
+    version: 1
+    # Allow editing of this datasource via the Grafana UI
+    editable: true
+{% endif %}

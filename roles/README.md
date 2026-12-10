@@ -53,6 +53,7 @@ The roles that come within such collection are listed hereafter. Click on them t
 - [`lfdt.chaguar.postgres`](./postgres);
 - [`lfdt.chaguar.postgres_exporter`](./postgres_exporter);
 - [`lfdt.chaguar.prometheus`](./prometheus);
+- [`lfdt.chaguar.pyroscope`](./pyroscope);
 - [`lfdt.chaguar.semaphore_ui`](./semaphore_ui);
 - [`lfdt.chaguar.tmux`](./tmux);
 - [`lfdt.chaguar.utils`](./utils);

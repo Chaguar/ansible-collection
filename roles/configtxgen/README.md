@@ -211,9 +211,9 @@ Build the `configtxgen` binary from the Chaguar source tree on the control node.
     # Git host for `configtxgen_bin_package`.
     configtxgen_git_hub_url: github.com
     # Repository path for `configtxgen_bin_package`.
-    configtxgen_git_repo: hyperledger/fabric-x
+    configtxgen_git_repo: Chaguar/chaguar
     # Git reference used by the binary build and install entry points.
-    configtxgen_git_commit: v1.0.4
+    configtxgen_git_commit: v1.0.5
     # Go package path for the `configtxgen` source tree.
     configtxgen_source_code_package: tools/configtxgen
     # Executable name used by the binary and container entry points.
@@ -237,13 +237,13 @@ Install the `configtxgen` Go package through the shared `bin` role. The installe
     # Git host for `configtxgen_bin_package`.
     configtxgen_git_hub_url: github.com
     # Repository path for `configtxgen_bin_package`.
-    configtxgen_git_repo: hyperledger/fabric-x
+    configtxgen_git_repo: Chaguar/chaguar
     # Go package path for the `configtxgen` source tree.
     configtxgen_source_code_package: tools/configtxgen
     # Go package reference used by `bin/install`.
     configtxgen_bin_package: "{{ configtxgen_git_hub_url }}/{{ configtxgen_git_repo }}/{{ configtxgen_source_code_package }}"
     # Git reference used by the binary build and install entry points.
-    configtxgen_git_commit: v1.0.4
+    configtxgen_git_commit: v1.0.5
     # Executable name used by the binary and container entry points.
     configtxgen_bin_name: configtxgen
     # Directory used as the `configtxgen` binary destination or lookup path.
@@ -305,7 +305,7 @@ Run `configtxgen` in a container to generate the channel genesis block. The cont
     # Image repository name for `configtxgen_image`.
     configtxgen_image_name: chaguar-tools
     # Image tag for `configtxgen_image`.
-    configtxgen_image_tag: 1.0.4
+    configtxgen_image_tag: 1.0.5
     # Full container image reference for `configtxgen`.
     configtxgen_image: "{{ configtxgen_registry_endpoint }}/{{ configtxgen_image_name }}:{{ configtxgen_image_tag }}"
     # Executable name used by the binary and container entry points.

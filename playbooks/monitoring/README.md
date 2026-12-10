@@ -1,6 +1,6 @@
 # Monitoring Playbooks
 
-The `monitoring` playbooks operate observability components: node exporter, PostgreSQL exporter, Prometheus, Grafana, Loki, Alloy, Elasticsearch, and Jaeger when those hosts are present in the inventory.
+The `monitoring` playbooks operate observability components: node exporter, PostgreSQL exporter, Prometheus, Grafana, Loki, Pyroscope, Alloy, Elasticsearch, and Jaeger when those hosts are present in the inventory.
 
 ## Table of Contents <!-- omit in toc -->
 
@@ -35,7 +35,7 @@ flowchart LR
 
 ## generate_crypto.yaml
 
-[`generate_crypto.yaml`](./generate_crypto.yaml) prepares TLS material for observability components that require it. It runs the relevant crypto setup/fetch tasks for monitoring hosts that define component-specific variables, such as Prometheus, Grafana, Loki, Alloy, exporters, Elasticsearch, or Jaeger.
+[`generate_crypto.yaml`](./generate_crypto.yaml) prepares TLS material for observability components that require it. It runs the relevant crypto setup/fetch tasks for monitoring hosts that define component-specific variables, such as Prometheus, Grafana, Loki, Alloy, exporters, Elasticsearch, or Jaeger. Pyroscope serves plain HTTP and needs no crypto material.
 
 ```shell
 ansible-playbook lfdt.chaguar.monitoring.generate_crypto --extra-vars '{"target_hosts": "monitoring"}'
@@ -48,7 +48,7 @@ Properties:
 
 ## configs.yaml
 
-[`configs.yaml`](./configs.yaml) assembles the monitoring configuration for the selected topology. It transfers exporter configuration, discovers scrape targets from Chaguar and database hosts, renders Prometheus configuration, transfers Grafana dashboards, configures Loki and Alloy log collection when present, and configures optional Elasticsearch or Jaeger services when present.
+[`configs.yaml`](./configs.yaml) assembles the monitoring configuration for the selected topology. It transfers exporter configuration, discovers scrape targets from Chaguar and database hosts, renders Prometheus configuration, transfers Grafana dashboards, configures Loki, Pyroscope, and Alloy log/profile collection when present, and configures optional Elasticsearch or Jaeger services when present.
 
 ```shell
 ansible-playbook lfdt.chaguar.monitoring.configs --extra-vars '{"target_hosts": "monitoring"}'
@@ -61,7 +61,7 @@ Properties:
 
 ## start.yaml
 
-[`start.yaml`](./start.yaml) starts the monitoring stack described by the inventory. It conditionally starts node exporter, PostgreSQL exporter, Prometheus, Loki, Alloy, Grafana, Elasticsearch, and Jaeger only on hosts that declare the matching variables.
+[`start.yaml`](./start.yaml) starts the monitoring stack described by the inventory. It conditionally starts node exporter, PostgreSQL exporter, Prometheus, Loki, Pyroscope, Alloy, Grafana, Elasticsearch, and Jaeger only on hosts that declare the matching variables.
 
 ```shell
 ansible-playbook lfdt.chaguar.monitoring.start --extra-vars '{"target_hosts": "monitoring"}'
@@ -70,7 +70,7 @@ ansible-playbook lfdt.chaguar.monitoring.start --extra-vars '{"target_hosts": "m
 Properties:
 
 - Target hosts: `monitoring` by default.
-- Nuance: the sample inventories include Prometheus, Grafana, Loki, and Alloy. Elasticsearch and Jaeger are opt-in and start only when matching hosts and variables exist.
+- Nuance: the sample inventories include Prometheus, Grafana, Loki, and Alloy. Pyroscope, Elasticsearch, and Jaeger are opt-in and start only when matching hosts and variables exist; Pyroscope receives orderer profiles only when `orderer_operations_profile_enabled` is true.
 
 ## stop.yaml
 

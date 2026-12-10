@@ -1,0 +1,24 @@
+#
+# Copyright IBM Corp. All Rights Reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+- name: Deploy Pyroscope workload using generic k8s flow
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.pyroscope
+    tasks_from: k8s/start
+
+- name: Apply Pyroscope http OpenShift Route
+  vars:
+    openshift_route_name: "{{ pyroscope_k8s_resource_name }}-http"
+    openshift_route_host: "{{ pyroscope_openshift_route }}"
+    openshift_route_service_name: "{{ pyroscope_k8s_resource_name }}"
+    openshift_route_service_port: http
+    openshift_route_labels:
+      app.kubernetes.io/name: "{{ pyroscope_k8s_resource_name }}"
+      app.kubernetes.io/part-of: "{{ pyroscope_k8s_part_of }}"
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.openshift
+    tasks_from: route/apply
+  when: pyroscope_openshift_route is defined

@@ -1,0 +1,38 @@
+// -------------------------------------------------------------------------
+// Pyroscope profile scraping and write endpoint
+// -------------------------------------------------------------------------
+{% for current_orderer_host in alloy_profiled_orderer_hosts %}
+{% set orderer_vars = hostvars[current_orderer_host] %}
+{% set orderer_use_tls = orderer_vars.orderer_operations_use_tls | default(orderer_vars.orderer_use_tls) | default(false) %}
+{% set orderer_use_mtls = orderer_vars.orderer_operations_use_mtls | default(orderer_vars.orderer_use_mtls) | default(false) %}
+
+// Scrapes the pprof profiles of {{ current_orderer_host }} and forwards them to Pyroscope.
+// The service_name label is what the orderer dashboard lists as its node.
+pyroscope.scrape "{{ current_orderer_host | regex_replace('[^a-zA-Z0-9_]', '_') }}" {
+  targets = [
+    {
+      "__address__"  = "{{ orderer_vars.ansible_host }}:{{ orderer_vars.orderer_operations_port }}",
+      "service_name" = "{{ current_orderer_host }}",
+    },
+  ]
+  forward_to = [pyroscope.write.pyroscope_endpoint.receiver]
+{% if orderer_use_tls %}
+  scheme     = "https"
+
+  tls_config {
+    ca_file = "{{ alloy_container_config_dir }}/tls/{{ current_orderer_host }}/ca.crt"
+{% if orderer_use_mtls and alloy_use_tls %}
+    cert_file = "{{ alloy_container_config_dir }}/tls/{{ alloy_tls_cert_file }}"
+    key_file  = "{{ alloy_container_config_dir }}/tls/{{ alloy_tls_private_key_file }}"
+{% endif %}
+  }
+{% endif %}
+}
+{% endfor %}
+
+// Sends collected profiles to the configured Pyroscope server over plain HTTP.
+pyroscope.write "pyroscope_endpoint" {
+  endpoint {
+    url = "http://{{ hostvars[pyroscope_host].ansible_host }}:{{ hostvars[pyroscope_host].pyroscope_port }}"
+  }
+}
