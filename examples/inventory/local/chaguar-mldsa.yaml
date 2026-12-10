@@ -7,19 +7,15 @@
 # This inventory runs the same LFDT Chaguar network as "chaguar.yaml", but every identity that "Fabric CA"
 # issues (CAs, orderers, committer, load generator, users and admins) uses ML-DSA-65 keys, the post-quantum
 # signature scheme. TLS between Chaguar services therefore uses TLS 1.3 with ML-DSA certificates.
-# The certificates of the block explorer database and the monitoring services are created with OpenSSL and are
-# not ML-DSA. The Fabric CA databases use an ML-DSA root CA (see the TEMPORARY settings below).
-# All the services run as containers, except for the Fabric CA servers, which run as binaries. Therefore make
-# sure to have a container engine (Docker or Podman), "go" and "tmux" installed on your target machines.
+# The Fabric CA databases and the monitoring services use self-signed ML-DSA-65 certificates. The block explorer
+# database keeps an RSA certificate, since SCRAM channel binding is undefined for ML-DSA certificates.
+# All the services run as containers, therefore make sure to have a container engine installed on
+# your target machines (Docker or Podman).
 
 all:
   vars:
     # ML-DSA certificates are about ten times larger than ECDSA ones, and so are the config transactions.
     armageddon_request_max_bytes: 4194304
-    # TEMPORARY: build Fabric CA from hyperledger/fabric-ca#531 (Go 1.27.3) on the control node.
-    bin_build_on_control_node: true
-    fabric_ca_git_repo: adecaro/fabric-ca
-    fabric_ca_git_commit: a2c823d62819629ed253f67b03461cb4a334c2f4
     # =========================
     # Organizations
     # =========================
@@ -53,9 +49,9 @@ all:
             postgres_user: postgres
             postgres_password: example
             postgres_use_tls: true
-            # TEMPORARY: ML-DSA-65 keys signed by an ML-DSA root, to test hyperledger/fabric-ca#531.
-            openssl_root_ca_cert_path: "{{ lookup('env', 'HOME') }}/.chaguar-ca/rootCA-mldsa.pem"
-            openssl_root_ca_private_key_path: "{{ lookup('env', 'HOME') }}/.chaguar-ca/rootCA-mldsa.key"
+            # Self-signed ML-DSA-65 certificates, so the Fabric CA databases are ML-DSA too.
+            openssl_root_ca_cert_path: null
+            openssl_root_ca_private_key_path: null
             openssl_key_type: ML-DSA-65
             openssl_key_opt: ""
           hosts:
@@ -80,9 +76,6 @@ all:
         fabric_ca_servers:
           vars:
             fabric_ca_use_tls: true
-            # TEMPORARY: run Fabric CA as a binary built from hyperledger/fabric-ca#531.
-            fabric_ca_server_use_bin: true
-            fabric_ca_server_build_bin: true
             # Algorithm of the CA keys, inherited by every identity the CA enrolls.
             fabric_ca_server_key: mldsa-65
             # Self-sign the CA certificates, so the trust chain is ML-DSA up to the root even when
@@ -343,6 +336,10 @@ all:
                   postgres_db: explorer
                   postgres_port: 18432
                   postgres_use_tls: true
+                  # Self-signed certificate with the default RSA key. SCRAM channel binding is undefined for
+                  # ML-DSA certificates, so the block explorer cannot log in to a database with an ML-DSA certificate.
+                  openssl_root_ca_cert_path: null
+                  openssl_root_ca_private_key_path: null
                 block-explorer:
                   block_explorer_port: 18080
                   block_explorer_ui_port: 18000
@@ -379,6 +376,12 @@ all:
     # Monitoring Infra
     # =========================
     monitoring:
+      # Self-signed ML-DSA-65 certificates for every monitoring service.
+      vars:
+        openssl_root_ca_cert_path: null
+        openssl_root_ca_private_key_path: null
+        openssl_key_type: ML-DSA-65
+        openssl_key_opt: ""
       hosts:
         node-exporter:
           node_exporter_port: 9111
@@ -400,6 +403,8 @@ all:
           loki_port: 9200
           loki_grpc_port: 9201
           loki_use_tls: true
+          # Loki 3.x is built with Go 1.26, which has no ML-DSA support in TLS. Use 4.0 until it is the default.
+          loki_image_tag: 4.0.0-rc.6
         alloy:
           alloy_port: 9300
           alloy_use_tls: true

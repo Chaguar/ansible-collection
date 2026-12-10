@@ -18,7 +18,7 @@ The topology is the same as [`chaguar.yaml`](./chaguar.md).
 
 ## Inventory Details
 
-All long-running infrastructure services and the load generator run as containers, except for the Fabric CA servers, which run as binaries in `tmux` sessions, so `go` and `tmux` must be installed. Ansible connects locally through the environment in [`local/group_vars/all/env.yaml`](../../local/group_vars/all/env.yaml), and deployment state is written below the configured output directory.
+All long-running infrastructure services and the load generator run as containers. Ansible connects locally through the environment in [`local/group_vars/all/env.yaml`](../../local/group_vars/all/env.yaml), and deployment state is written below the configured output directory.
 
 This inventory deploys these logical services on the local machine:
 
@@ -33,16 +33,12 @@ This inventory deploys these logical services on the local machine:
 
 - `fabric_ca_server_key: mldsa-65` on the Fabric CA servers. The CA keys and every identity they enroll (orderers, committer, `committer-db`, load generator, users, and admins) are ML-DSA-65, so the TLS connections between these services use TLS 1.3 with ML-DSA certificates.
 - `openssl_root_ca_cert_path: null` and `openssl_root_ca_private_key_path: null` on the Fabric CA servers. Each CA certificate is self-signed with ML-DSA, so the trust chain is ML-DSA up to the root. Without them, a root CA set with `OPENSSL_ROOT_CA_CERT_PATH` would sign the CA certificates and become the root of trust.
+- `openssl_key_type: ML-DSA-65` and no root CA on the Fabric CA databases, so their certificates are self-signed ML-DSA-65. Fabric CA 1.5.24 can connect to them because it is built with Go 1.27.3.
+- `block-explorer-db` keeps a self-signed certificate with the default RSA key. Postgres binds SCRAM authentication to TLS with `tls-server-end-point`, which is undefined for ML-DSA certificates, so the Block Explorer cannot log in to a database with an ML-DSA certificate.
 - `armageddon_request_max_bytes: 4194304`. ML-DSA certificates are about ten times larger than ECDSA ones, and so are the config transactions that carry them.
 - The load generator namespace uses the MSP policy `OR('Org1MSP.member')`, because threshold policies only support ECDSA keys. The load generator signs with its ML-DSA MSP identity (`loadgen_key_scheme: MSP`).
 - No PostgreSQL exporter. The released images are built with Go 1.26, which has no ML-DSA support in TLS, or with Go 1.27.4, which no longer advertises ML-DSA for certificates ([golang/go#82536](https://github.com/golang/go/issues/82536)). Either way, the exporter cannot connect to `committer-db`, whose certificate is signed with ML-DSA.
 
-The certificates of the Block Explorer database and the monitoring services are not issued by Fabric CA, so they are not ML-DSA: they are signed by the root CA set with `OPENSSL_ROOT_CA_CERT_PATH`, or self-signed otherwise. If you set that variable, point it to a non-ML-DSA root CA, since these services are not tested with ML-DSA certificates.
+The monitoring services (Prometheus, Grafana, Loki, Alloy, and the node exporter) use self-signed ML-DSA-65 certificates too. Loki 3.x is built with Go 1.26, which has no ML-DSA support in TLS, so this inventory uses the Loki `4.0.0-rc.6` release candidate. Browsers and command-line tools need ML-DSA support to reach these services: Chrome works, while Safari and the macOS system `curl` (LibreSSL) fail the TLS handshake. The macOS Keychain cannot import ML-DSA certificates, so Chrome shows a certificate warning for Grafana: accept it to continue.
 
-The Fabric CA databases use ML-DSA-65 certificates signed by the ML-DSA root CA at `~/.chaguar-ca/rootCA-mldsa.pem`, with its key at `~/.chaguar-ca/rootCA-mldsa.key`. Both files must exist before you run the inventory. Fabric CA 1.5.23 cannot connect to these databases: it is built with Go 1.27.4, which no longer advertises ML-DSA for certificates in the TLS handshake ([golang/go#82536](https://github.com/golang/go/issues/82536)). Until a Fabric CA release fixes this, the inventory builds Fabric CA from [hyperledger/fabric-ca#531](https://github.com/hyperledger/fabric-ca/pull/531) on the control node and runs it as a binary. The build must use Go 1.27.3, because a newer local Go toolchain has the same problem. Set `GOTOOLCHAIN` before you deploy:
-
-```bash
-export GOTOOLCHAIN=go1.27.3
-```
-
-The committer can connect to `committer-db` with its ML-DSA certificate because its images are built with Go 1.27.3.
+Clients built with Go 1.27.4 or 1.27.5 cannot connect to a PostgreSQL server whose certificate is signed with ML-DSA, because these Go versions no longer advertise ML-DSA for certificates in the TLS handshake ([golang/go#82536](https://github.com/golang/go/issues/82536)). Fabric CA 1.5.24 and the committer are built with Go 1.27.3, so they can connect to their ML-DSA databases.

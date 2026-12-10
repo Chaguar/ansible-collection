@@ -12,7 +12,7 @@ alloy_registry_endpoint: "{{ lookup('env', 'ALLOY_REGISTRY_ENDPOINT') or 'docker
 # Sets the Grafana image name.
 alloy_image_name: alloy
 # Sets the Grafana image tag.
-alloy_image_tag: v1.15.0
+alloy_image_tag: v1.22.1
 # Sets the Grafana image reference.
 alloy_image: "{{ alloy_registry_endpoint }}/{{ alloy_image_name }}:{{ alloy_image_tag }}"
 # Name of the Alloy container.
