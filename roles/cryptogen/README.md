@@ -144,7 +144,7 @@ Clean the output directory and run the cryptogen CLI in a container. The contain
     # Sets the cryptogen image name.
     cryptogen_image_name: chaguar-tools
     # Sets the cryptogen image tag.
-    cryptogen_image_tag: 1.0.4
+    cryptogen_image_tag: 1.0.5
     # Sets the full cryptogen image reference.
     cryptogen_image: "{{ cryptogen_registry_endpoint }}/{{ cryptogen_image_name }}:{{ cryptogen_image_tag }}"
     # Sets the container name used for the cryptogen run.
@@ -178,9 +178,9 @@ Install the cryptogen binary through `lfdt.chaguar.bin`. This entry point is int
     # Sets the Git host used for the cryptogen source repository.
     cryptogen_git_hub_url: github.com
     # Sets the cryptogen source repository path.
-    cryptogen_git_repo: hyperledger/fabric-x
+    cryptogen_git_repo: Chaguar/chaguar
     # Pins the cryptogen source revision.
-    cryptogen_git_commit: v1.0.4
+    cryptogen_git_commit: v1.0.5
     # Sets the Go package path that contains the cryptogen source.
     cryptogen_source_code_package: tools/cryptogen
     # Sets the Go package path used to install cryptogen.
@@ -206,9 +206,9 @@ Build the cryptogen binary from the configured source repository through `lfdt.c
     # Sets the Git host used for the cryptogen source repository.
     cryptogen_git_hub_url: github.com
     # Sets the cryptogen source repository path.
-    cryptogen_git_repo: hyperledger/fabric-x
+    cryptogen_git_repo: Chaguar/chaguar
     # Pins the cryptogen source revision.
-    cryptogen_git_commit: v1.0.4
+    cryptogen_git_commit: v1.0.5
     # Sets the Go package path that contains the cryptogen source.
     cryptogen_source_code_package: tools/cryptogen
   ansible.builtin.include_role:

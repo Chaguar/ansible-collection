@@ -24,7 +24,7 @@ argument_specs:
       configtxgen_image_tag: &configtxgen_image_tag
         type: str
         required: false
-        default: "1.0.4"
+        default: "1.0.5"
         description:
           - Image tag for C(configtxgen_image).
       configtxgen_image: &configtxgen_image
@@ -44,13 +44,13 @@ argument_specs:
           - Git host for C(configtxgen_bin_package).
       configtxgen_git_repo: &configtxgen_git_repo
         type: str
-        default: hyperledger/fabric-x
+        default: Chaguar/chaguar
         description:
           - Repository path for C(configtxgen_bin_package).
       configtxgen_git_commit: &configtxgen_git_commit
         type: str
         required: false
-        default: v1.0.4
+        default: v1.0.5
         description:
           - Git reference used by the binary build and install entry points.
       configtxgen_source_code_package: &configtxgen_source_code_package

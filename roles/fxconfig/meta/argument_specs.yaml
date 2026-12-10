@@ -96,7 +96,7 @@ argument_specs:
           - "Example: C(/tmp/chaguar/config-build/fxconfig-artifacts/mychannel/endorsed)."
       fxconfig_git_commit: &fxconfig_git_commit
         type: str
-        default: "v1.0.4"
+        default: "v1.0.5"
         description:
           - "Selects the Git ref used by build and install workflows."
       fxconfig_git_hub_url: &fxconfig_git_hub_url
@@ -106,7 +106,7 @@ argument_specs:
           - "Defines the Git host used to resolve the Chaguar source repository."
       fxconfig_git_repo: &fxconfig_git_repo
         type: str
-        default: "hyperledger/fabric-x"
+        default: "Chaguar/chaguar"
         description:
           - "Defines the Chaguar source repository path."
       fxconfig_hosts: &fxconfig_hosts
@@ -128,7 +128,7 @@ argument_specs:
           - "Defines the image name used by the fxconfig container image."
       fxconfig_image_tag: &fxconfig_image_tag
         type: str
-        default: "1.0.4"
+        default: "1.0.5"
         description:
           - "Defines the image tag used by the fxconfig container image."
       fxconfig_log_format: &fxconfig_log_format

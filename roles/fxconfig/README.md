@@ -65,11 +65,11 @@ Builds the fxconfig Go binary from the configured Chaguar source package by dele
     # Defines the fxconfig binary name.
     fxconfig_bin_name: fxconfig
     # Selects the Git ref used by build and install workflows.
-    fxconfig_git_commit: v1.0.4
+    fxconfig_git_commit: v1.0.5
     # Defines the Git host used to resolve the Chaguar source repository.
     fxconfig_git_hub_url: github.com
     # Defines the Chaguar source repository path.
-    fxconfig_git_repo: hyperledger/fabric-x
+    fxconfig_git_repo: Chaguar/chaguar
     # Defines the Go package path containing the fxconfig source code.
     fxconfig_source_code_package: tools/fxconfig
   ansible.builtin.include_role:
@@ -117,11 +117,11 @@ Installs the fxconfig Go package from the configured Chaguar source package by d
     # Defines the Go package path used to install fxconfig.
     fxconfig_bin_package: "{{ fxconfig_git_hub_url }}/{{ fxconfig_git_repo }}/{{ fxconfig_source_code_package }}"
     # Selects the Git ref used by build and install workflows.
-    fxconfig_git_commit: v1.0.4
+    fxconfig_git_commit: v1.0.5
     # Defines the Git host used to resolve the Chaguar source repository.
     fxconfig_git_hub_url: github.com
     # Defines the Chaguar source repository path.
-    fxconfig_git_repo: hyperledger/fabric-x
+    fxconfig_git_repo: Chaguar/chaguar
     # Defines the Go package path containing the fxconfig source code.
     fxconfig_source_code_package: tools/fxconfig
   ansible.builtin.include_role:
@@ -432,7 +432,7 @@ Copies a namespace transaction JSON file to the managed host, mounts the rendere
     # Defines the image name used by the fxconfig container image.
     fxconfig_image_name: chaguar-tools
     # Defines the image tag used by the fxconfig container image.
-    fxconfig_image_tag: 1.0.4
+    fxconfig_image_tag: 1.0.5
     # Defines the transaction artifact path on the managed host.
     fxconfig_output: "{{ fxconfig_remote_config_dir }}/tx.json"
     # Defines the registry endpoint used by the fxconfig container image.
@@ -470,7 +470,7 @@ Collects endorsed namespace transaction JSON files from the artifact directory, 
     # Defines the image name used by the fxconfig container image.
     fxconfig_image_name: chaguar-tools
     # Defines the image tag used by the fxconfig container image.
-    fxconfig_image_tag: 1.0.4
+    fxconfig_image_tag: 1.0.5
     # Defines the fxconfig log format.
     fxconfig_log_format: "%{color}%{time:2006-01-02 15:04:05.000 MST} [%{module}] %{shortfunc} -> %{level:.4s} %{id:03x}%{color:reset} %{message}"
     # Defines the fxconfig log level.
@@ -510,7 +510,7 @@ Creates a namespace transaction JSON artifact for the configured namespace and e
     # Defines the image name used by the fxconfig container image.
     fxconfig_image_name: chaguar-tools
     # Defines the image tag used by the fxconfig container image.
-    fxconfig_image_tag: 1.0.4
+    fxconfig_image_tag: 1.0.5
     # Defines the fxconfig log format.
     fxconfig_log_format: "%{color}%{time:2006-01-02 15:04:05.000 MST} [%{module}] %{shortfunc} -> %{level:.4s} %{id:03x}%{color:reset} %{message}"
     # Defines the fxconfig log level.
@@ -554,7 +554,7 @@ Lists namespaces from the configured Chaguar network by mounting the rendered co
     # Defines the image name used by the fxconfig container image.
     fxconfig_image_name: chaguar-tools
     # Defines the image tag used by the fxconfig container image.
-    fxconfig_image_tag: 1.0.4
+    fxconfig_image_tag: 1.0.5
     # Defines the fxconfig log format.
     fxconfig_log_format: "%{color}%{time:2006-01-02 15:04:05.000 MST} [%{module}] %{shortfunc} -> %{level:.4s} %{id:03x}%{color:reset} %{message}"
     # Defines the fxconfig log level.
@@ -592,7 +592,7 @@ Creates a namespace update transaction JSON artifact for the configured namespac
     # Defines the image name used by the fxconfig container image.
     fxconfig_image_name: chaguar-tools
     # Defines the image tag used by the fxconfig container image.
-    fxconfig_image_tag: 1.0.4
+    fxconfig_image_tag: 1.0.5
     # Defines the fxconfig log format.
     fxconfig_log_format: "%{color}%{time:2006-01-02 15:04:05.000 MST} [%{module}] %{shortfunc} -> %{level:.4s} %{id:03x}%{color:reset} %{message}"
     # Defines the fxconfig log level.
@@ -638,7 +638,7 @@ Transfers a merged namespace transaction JSON artifact to the managed host, moun
     # Defines the image name used by the fxconfig container image.
     fxconfig_image_name: chaguar-tools
     # Defines the image tag used by the fxconfig container image.
-    fxconfig_image_tag: 1.0.4
+    fxconfig_image_tag: 1.0.5
     # Defines the registry endpoint used by the fxconfig container image.
     fxconfig_registry_endpoint: "{{ lookup('env', 'FXCONFIG_REGISTRY_ENDPOINT') or 'ghcr.io/chaguar' }}"
     # Defines the fxconfig remote configuration directory.

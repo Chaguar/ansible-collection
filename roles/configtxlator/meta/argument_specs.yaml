@@ -36,7 +36,7 @@ argument_specs:
       configtxlator_image_tag: &configtxlator_image_tag
         type: str
         required: false
-        default: "1.0.4"
+        default: "1.0.5"
         description:
           - Image tag for C(configtxlator_image).
       configtxlator_image: &configtxlator_image
@@ -56,13 +56,13 @@ argument_specs:
           - Git host for C(configtxlator_bin_package).
       configtxlator_git_repo: &configtxlator_git_repo
         type: str
-        default: hyperledger/fabric-x
+        default: Chaguar/chaguar
         description:
           - Repository path for C(configtxlator_bin_package).
       configtxlator_git_commit: &configtxlator_git_commit
         type: str
         required: false
-        default: v1.0.4
+        default: v1.0.5
         description:
           - Git reference used by the binary build and install entry points.
       configtxlator_source_code_package: &configtxlator_source_code_package
