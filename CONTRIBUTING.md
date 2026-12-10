@@ -41,7 +41,7 @@ make generate-roles-docs
 - `Fixed` for bug fixes.
 - `Security` for vulnerability fixes.
 
-Create the section if it is not there yet. Write the line for users, not reviewers: say what changed and what they must do, and end it with the pull request number, for example `(#123)`.
+Create the section if it is not there yet. Write the line for users, not reviewers: say what changed and what they must do, and end it with a link to the pull request, for example `([#123](https://github.com/Chaguar/ansible-collection/pull/123))`. Use a full link: GitHub does not turn a bare `#123` into a link inside Markdown files.
 
 Start the line with `**Breaking:**` when users must act to upgrade, for example when a variable is renamed or data must be migrated or wiped. Say what to do, and say clearly when a step deletes data.
 
