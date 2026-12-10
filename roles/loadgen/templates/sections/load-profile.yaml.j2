@@ -75,24 +75,31 @@ load-profile:
     # from the config block automatically.
     #
     # Supported schemes:
-    #   ECDSA, EDDSA, BLS - Use synthetic identities generated from 'seed' (or loaded from 'key-path').
+    #   ECDSA, EDDSA, BLS, ML-DSA - Use keys generated from 'seed' (or loaded from 'key-path').
     #                        No Fabric PKI required. Useful for performance testing.
-    #   MSP               - Uses Fabric's standard endorsement with signing identities loaded from
-    #                        artifacts-path. Requires all peer organizations to sign. The 'seed' and
-    #                        'key-path' fields are ignored when using MSP.
+    #   MSP               - Uses Fabric's standard endorsement with the signing identities
+    #                        listed in 'msp-identities'. The 'seed' and 'key-path' fields are
+    #                        ignored when using MSP.
     namespace-policies:
 {% if organization.namespaces is defined %}
 {% for current_namespace in organization.namespaces %}
         # Namespace identifier
         {{ current_namespace.id }}:
-          # Signature scheme ("ECDSA", "EDDSA", "BLS" or "NONE").
+          # Signature scheme ("ECDSA", "EDDSA", "BLS", "ML-DSA", "MSP" or "NONE").
           scheme: {{ loadgen_key_scheme | default('ECDSA') }}
+{% if (loadgen_key_scheme | default('ECDSA')) == 'MSP' %}
+          # Signing identities loaded from the local MSP of the load generator user.
+          msp-identities:
+            - msp-id: {{ organization.name }}MSP
+              msp-dir: {{ loadgen_config_dir }}/users/{{ organization.user.name }}@{{ organization.domain }}/msp
+{% else %}
           # How to find/generate the signature keys.
           key-path:
             # Path to the signing key.
             signing-key: {{ loadgen_config_dir }}/users/{{ organization.user.name }}@{{ organization.domain }}/msp/keystore/priv_sk
             # Path to the signing certificate.
             sign-certificate: {{ loadgen_config_dir }}/users/{{ organization.user.name }}@{{ organization.domain }}/msp/signcerts/{{ organization.user.name }}@{{ organization.domain }}-cert.pem
+{% endif %}
 {% endfor %}
 {% endif %}
 {% if loadgen_generate_config_block %}

@@ -182,7 +182,7 @@ Starts the containerized Grafana deployment with the generated datasource and da
     # Sets the Grafana image name.
     grafana_image_name: grafana
     # Sets the Grafana image tag.
-    grafana_image_tag: 13.1.0
+    grafana_image_tag: 13.4.0
     # Sets the Grafana admin username.
     grafana_username: "admin"
     # Sets the Grafana admin password. Store this value in Ansible Vault.
@@ -461,7 +461,7 @@ Applies the Grafana Service, optional NodePort and LoadBalancer Services, Secret
     # Sets the Grafana image name.
     grafana_image_name: grafana
     # Sets the Grafana image tag.
-    grafana_image_tag: 13.1.0
+    grafana_image_tag: 13.4.0
     # Sets the remote directory that stores Grafana provisioning files and TLS material.
     grafana_remote_config_dir: "{{ remote_config_dir }}"
     # Sets the shared remote config root used by Grafana. Required when using it for `grafana_remote_config_dir`.

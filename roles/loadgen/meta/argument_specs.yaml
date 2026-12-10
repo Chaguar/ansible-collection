@@ -275,7 +275,7 @@ argument_specs:
       loadgen_key_scheme: &loadgen_key_scheme
         type: str
         description:
-          - Signature scheme used for generated identities.
+          - "Signature scheme of the namespace endorsements; C(MSP) signs with the load generator user's MSP identity."
           - "Example: C(ECDSA)."
       loadgen_query_settings: &loadgen_query_settings
         type: dict

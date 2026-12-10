@@ -21,7 +21,7 @@ argument_specs:
           - Sets the Grafana image name.
       alloy_image_tag: &alloy_image_tag
         type: str
-        default: v1.15.0
+        default: v1.22.1
         description:
           - Sets the Grafana image tag.
       alloy_image: &alloy_image

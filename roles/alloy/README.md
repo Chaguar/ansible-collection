@@ -134,7 +134,7 @@ Starts the Alloy container via lfdt.chaguar.container, mounting config, data, an
     # Sets the Grafana image reference.
     alloy_image: "{{ alloy_registry_endpoint }}/{{ alloy_image_name }}:{{ alloy_image_tag }}"
     # Sets the Grafana image tag.
-    alloy_image_tag: v1.15.0
+    alloy_image_tag: v1.22.1
     # Port Alloy's HTTP server listens on.
     alloy_port: 12345
     # Sets the Grafana image registry endpoint.
@@ -269,7 +269,7 @@ Creates RBAC, ConfigMap, headless Service, and StatefulSet (with a PVC via volum
     # Sets the Grafana image reference.
     alloy_image: "{{ alloy_registry_endpoint }}/{{ alloy_image_name }}:{{ alloy_image_tag }}"
     # Sets the Grafana image tag.
-    alloy_image_tag: v1.15.0
+    alloy_image_tag: v1.22.1
     # Port Alloy's HTTP server listens on.
     alloy_port: 12345
     # Enable HTTPS for Alloy's HTTP endpoint and TLS-aware Kubernetes/OpenShift probes.

@@ -110,7 +110,7 @@ Renders the remote configuration, creates the data directory, and starts Prometh
     # Image name used when composing `prometheus_image`.
     prometheus_image_name: prometheus
     # Image tag used when composing `prometheus_image`.
-    prometheus_image_tag: v3.11.3
+    prometheus_image_tag: v3.16.0
     # Fully qualified Prometheus container image.
     prometheus_image: "{{ prometheus_registry_endpoint }}/{{ prometheus_image_name }}:{{ prometheus_image_tag }}"
     # Container name used for the Prometheus workload.
@@ -152,7 +152,7 @@ Ensures the namespace exists, renders and transfers Prometheus configuration, an
     # Image name used when composing `prometheus_image`.
     prometheus_image_name: prometheus
     # Image tag used when composing `prometheus_image`.
-    prometheus_image_tag: v3.11.3
+    prometheus_image_tag: v3.16.0
     # Fully qualified Prometheus container image.
     prometheus_image: "{{ prometheus_registry_endpoint }}/{{ prometheus_image_name }}:{{ prometheus_image_tag }}"
     # TCP port exposed by Prometheus and used by the container listener and Kubernetes Services.

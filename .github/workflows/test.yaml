@@ -28,6 +28,7 @@ jobs:
           - inventory: "chaguar-no-tls"
           - inventory: "chaguar-no-mtls"
           - inventory: "chaguar-vault"
+          - inventory: "chaguar-mldsa"
       fail-fast: false
 
     steps:

@@ -8,6 +8,8 @@
 - paths:
     - "roles/semaphore_ui/meta/argument_specs.yaml"
     - "roles/grafana/meta/argument_specs.yaml"
+    - "roles/postgres/meta/argument_specs.yaml"
+    - "roles/yugabyte/meta/argument_specs.yaml"
 
 # Generated role docs and the tutorial show the sample passwords of the example inventories
 - paths:

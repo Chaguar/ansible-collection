@@ -8,6 +8,9 @@
 
 LFDT Chaguar is an open source permissioned ledger built for performance at scale. It builds on the core principles of Hyperledger Fabric (_sovereign_, _horizontally scalable smart contract execution_ and a _modular_, _agile_ architecture) and is tailored for digital asset use cases, making it well-suited to meet the governance and compliance needs of regulated digital assets.
 
+> [!IMPORTANT]
+> **Looking for a quantum-resistant ledger? Chaguar runs on post-quantum cryptography today.** With the [`local/chaguar-mldsa.yaml`](./examples/inventory/docs/local/chaguar-mldsa.md) inventory, one command brings up a full Chaguar network secured by ML-DSA (FIPS 204), the NIST post-quantum signature standard: certificate authorities, every identity, transaction and consensus signatures, TLS between the Chaguar services, and the monitoring stack.
+
 This repository contains the `lfdt.chaguar` Ansible collection, which can be used to deploy an LFDT Chaguar network locally, on Kubernetes, or across multiple nodes.
 
 > [!TIP]

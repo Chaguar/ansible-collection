@@ -76,7 +76,7 @@ argument_specs:
           - "Sets the YugabyteDB image name."
       yugabyte_image_tag: &yugabyte_image_tag
         type: str
-        default: "2025.2.1.0-b141"
+        default: "2025.2.9.0-b87"
         description:
           - "Sets the YugabyteDB image tag."
       yugabyte_image: &yugabyte_image

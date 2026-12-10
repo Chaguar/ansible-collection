@@ -24,7 +24,7 @@ yugabyte_registry_endpoint: "{{ lookup('env', 'YUGABYTE_REGISTRY_ENDPOINT') or '
 # Sets the YugabyteDB image name.
 yugabyte_image_name: yugabyte
 # Sets the YugabyteDB image tag.
-yugabyte_image_tag: 2025.2.1.0-b141
+yugabyte_image_tag: 2025.2.9.0-b87
 # Sets the YugabyteDB container image.
 yugabyte_image: "{{ yugabyte_registry_endpoint }}/{{ yugabyte_image_name }}:{{ yugabyte_image_tag }}"
 # Names the YugabyteDB container associated with the current host.
