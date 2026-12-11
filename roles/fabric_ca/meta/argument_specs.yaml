@@ -1033,7 +1033,7 @@ argument_specs:
     short_description: Start the Fabric CA server on Kubernetes
     description:
       - "Creates Fabric CA Kubernetes runtime resources for the server."
-      - "Uses the ConfigMap and Secret produced by transfer tasks, configures API and operations Services, and optionally exposes NodePorts."
+      - "Uses the Secrets produced by transfer tasks, configures API and operations Services, and optionally exposes NodePorts."
     options:
       fabric_ca_server_k8s_wait_timeout: *fabric_ca_server_k8s_wait_timeout
       fabric_ca_server_k8s_resource_name: *fabric_ca_server_k8s_resource_name
@@ -1085,7 +1085,7 @@ argument_specs:
     short_description: Remove server Kubernetes runtime resources
     description:
       - "Deletes the Fabric CA Kubernetes runtime resources."
-      - "Removes Deployment and Service objects while leaving ConfigMap and Secret cleanup to their dedicated tasks."
+      - "Removes Deployment and Service objects while leaving Secret cleanup to their dedicated tasks."
     options:
       fabric_ca_server_k8s_resource_name: *fabric_ca_server_k8s_resource_name
       k8s_namespace: *k8s_namespace
@@ -1095,9 +1095,9 @@ argument_specs:
       fabric_ca_server_k8s_loadbalancer_expose_operations_port: *fabric_ca_server_k8s_loadbalancer_expose_operations_port
 
   server/k8s/config/transfer:
-    short_description: Transfer server config to a ConfigMap
+    short_description: Transfer server config to a Secret
     description:
-      - "Creates or updates the Fabric CA Kubernetes ConfigMap from rendered server configuration."
+      - "Creates or updates the Fabric CA Kubernetes config Secret from rendered server configuration."
       - "Publishes config files into C(k8s_namespace) for consumption by the Kubernetes server runtime."
     options:
       fabric_ca_server_remote_config_dir: *fabric_ca_server_remote_config_dir
@@ -1109,9 +1109,9 @@ argument_specs:
       organization: *organization
 
   server/k8s/config/rm:
-    short_description: Remove the server ConfigMap
+    short_description: Remove the server config Secret
     description:
-      - "Deletes the Fabric CA Kubernetes ConfigMap."
+      - "Deletes the Fabric CA Kubernetes config Secret."
       - "Removes Kubernetes config resources while leaving runtime and crypto Secret cleanup to separate tasks."
     options:
       fabric_ca_server_k8s_resource_name: *fabric_ca_server_k8s_resource_name
