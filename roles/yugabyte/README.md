@@ -804,15 +804,17 @@ Delegates pod log collection for the Kubernetes resource associated with the cur
 
 ### k8s/config/transfer
 
-> Create a YugabyteDB ConfigMap
+> Create a YugabyteDB ConfigMap and database Secret
 
-Creates the ConfigMap that exposes the initialization SQL script to tablet pods. The ConfigMap is only populated for tablet components because tablets run the YSQL initialization command.
+Creates the ConfigMap that exposes the initialization SQL script to tablet pods, and the Secret that holds the database user's password. The ConfigMap is only populated for tablet components because tablets run the YSQL initialization command.
 
 ```yaml
-- name: Create a YugabyteDB ConfigMap
+- name: Create a YugabyteDB ConfigMap and database Secret
   vars:
     # Selects whether the current host is handled as a YugabyteDB master or tablet node.
     yugabyte_component_type: "tablet"
+    # Sets the password for the YugabyteDB database user. Store this value in Ansible Vault.
+    yugabyte_password: "my_yugabyte_password"
     # Sets the Kubernetes namespace used by YugabyteDB resources.
     k8s_namespace: "chaguar-yugabyte"
     # Sets the shared remote configuration directory consumed by YugabyteDB.

@@ -5,4 +5,9 @@
 --
 
 create database {{ yugabyte_db }};
+{% if yugabyte_use_k8s or yugabyte_use_openshift %}
+-- Set by ysqlsh -v from a Kubernetes Secret.
+create user {{ yugabyte_user }} with password :'app_password';
+{% else %}
 create user {{ yugabyte_user }} with password '{{ yugabyte_password }}';
+{% endif %}

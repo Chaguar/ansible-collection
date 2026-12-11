@@ -65,6 +65,12 @@ spec:
             - --webserver_private_key_file=/var/tls/node.{{ ansible_host }}.key
             - --webserver_redirect_http_to_https=true
 {% endif %}
+          env:
+            - name: YUGABYTE_APP_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ yugabyte_k8s_resource_name }}-db
+                  key: password
           ports:
             - name: pgsql
               containerPort: {{ yugabyte_tablet_pgsql_bind_port }}

@@ -24,3 +24,11 @@
     template:
       path: k8s/configmap.yaml.j2
   when: yugabyte_component_type == 'tablet'
+
+- name: Apply Yugabyte DB database Secret
+  kubernetes.core.k8s:
+    state: present
+    namespace: "{{ k8s_namespace | default('default') }}"
+    template:
+      path: k8s/secret-db.yaml.j2
+  when: yugabyte_component_type == 'tablet'
