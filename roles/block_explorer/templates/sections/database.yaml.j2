@@ -19,8 +19,15 @@ database:
 {% endif %}
   # Database username for authentication.
   user: {{ hostvars[postgres_db_host].postgres_user }}
+{% if block_explorer_use_k8s or block_explorer_use_openshift %}
+  # Database password: set from a Kubernetes Secret through the
+  # EXPLORER_DATABASE_PASSWORD environment variable. The key must stay
+  # present for the override to apply.
+  password: ""
+{% else %}
   # Database password for authentication.
   password: {{ hostvars[postgres_db_host].postgres_password }}
+{% endif %}
   # Database name to connect to.
   dbname: {{ hostvars[postgres_db_host].postgres_db }}
   # Maximum size of the database connection pool. Should be greater than or

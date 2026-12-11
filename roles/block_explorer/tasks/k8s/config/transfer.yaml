@@ -25,3 +25,10 @@
     namespace: "{{ k8s_namespace | default('default') }}"
     template:
       path: k8s/configmap.yaml.j2
+
+- name: Apply Block Explorer database Secret
+  kubernetes.core.k8s:
+    state: present
+    namespace: "{{ k8s_namespace | default('default') }}"
+    template:
+      path: k8s/secret-db.yaml.j2
