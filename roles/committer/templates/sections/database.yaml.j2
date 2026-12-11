@@ -13,8 +13,13 @@ database:
     - {{ hostvars[postgres_db_host].ansible_host }}:{{ hostvars[postgres_db_host].postgres_port }}
   # Database username for authentication.
   username: {{ hostvars[postgres_db_host].postgres_user }}
+{% if committer_use_k8s or committer_use_openshift %}
+  # Database password: set from a Kubernetes Secret through the
+  # SC_<SERVICE>_DATABASE_PASSWORD environment variable.
+{% else %}
   # Database password for authentication.
   password: {{ hostvars[postgres_db_host].postgres_password }}
+{% endif %}
   # Database name to connect to.
   database: {{ hostvars[postgres_db_host].postgres_db }}
   # Enable load balancing across multiple database endpoints. Should be enabled for
@@ -38,8 +43,13 @@ database:
 {% endfor %}
   # Database username for authentication.
   username: {{ hostvars[yugabyte_cluster | first].yugabyte_user }}
+{% if committer_use_k8s or committer_use_openshift %}
+  # Database password: set from a Kubernetes Secret through the
+  # SC_<SERVICE>_DATABASE_PASSWORD environment variable.
+{% else %}
   # Database password for authentication.
   password: {{ hostvars[yugabyte_cluster | first].yugabyte_password }}
+{% endif %}
   # Database name to connect to.
   database: {{ hostvars[yugabyte_cluster | first].yugabyte_db }}
   # Enable load balancing across multiple database endpoints. Should be enabled for

@@ -11,3 +11,11 @@
     kind: ConfigMap
     name: "{{ committer_k8s_resource_name }}-config"
     namespace: "{{ k8s_namespace | default('default') }}"
+
+- name: Delete Chaguar Committer database Secret
+  kubernetes.core.k8s:
+    state: absent
+    api_version: v1
+    kind: Secret
+    name: "{{ committer_k8s_resource_name }}-db"
+    namespace: "{{ k8s_namespace | default('default') }}"

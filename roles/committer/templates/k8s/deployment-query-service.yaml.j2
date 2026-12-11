@@ -37,6 +37,12 @@ spec:
             - "start"
             - "query"
             - "--config={{ committer_container_config_dir }}/{{ committer_config_file }}"
+          env:
+            - name: SC_QUERY_DATABASE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ committer_k8s_resource_name }}-db
+                  key: password
           ports:
             - name: rpc
               containerPort: {{ committer_rpc_port }}

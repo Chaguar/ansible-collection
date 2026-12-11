@@ -23,3 +23,10 @@
     namespace: "{{ k8s_namespace | default('default') }}"
     template:
       path: k8s/configmap-validator.yaml.j2
+
+- name: Apply Chaguar Committer validator database Secret
+  kubernetes.core.k8s:
+    state: present
+    namespace: "{{ k8s_namespace | default('default') }}"
+    template:
+      path: k8s/secret-db.yaml.j2
