@@ -32,6 +32,12 @@ spec:
             - "init"
             - "--config={{ committer_container_config_dir }}/{{ committer_config_file }}"
             - "--timeout={{ committer_init_db_timeout }}"
+          env:
+            - name: SC_VC_DATABASE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ committer_k8s_resource_name }}-db
+                  key: password
           volumeMounts:
             # Config file, crypto material and CA certs, projected from the
             # ConfigMap and Secret into one read-only directory (see volumes below).
