@@ -44,6 +44,11 @@ spec:
               value: "{{ block_explorer_ui_port }}"
             - name: HOSTNAME
               value: "0.0.0.0"
+            - name: EXPLORER_DATABASE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ block_explorer_k8s_resource_name }}-db
+                  key: password
           ports:
             - name: rest
               containerPort: {{ block_explorer_port }}

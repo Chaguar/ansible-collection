@@ -11,3 +11,11 @@
     kind: ConfigMap
     name: "{{ block_explorer_k8s_resource_name }}"
     namespace: "{{ k8s_namespace | default('default') }}"
+
+- name: Delete Block Explorer database Secret
+  kubernetes.core.k8s:
+    state: absent
+    api_version: v1
+    kind: Secret
+    name: "{{ block_explorer_k8s_resource_name }}-db"
+    namespace: "{{ k8s_namespace | default('default') }}"
