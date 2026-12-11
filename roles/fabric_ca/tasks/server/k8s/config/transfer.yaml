@@ -12,7 +12,7 @@
     name: lfdt.chaguar.k8s
     tasks_from: namespace/create
 
-- name: Apply Fabric CA ConfigMap
+- name: Apply Fabric CA config Secret
   vars:
     fabric_ca_server_k8s_config_file_path: "{{ fabric_ca_server_remote_config_dir }}/fabric-ca-server-config.yaml"
     fabric_ca_server_k8s_db_tls_cert_local_path: "{{ fabric_ca_server_remote_config_dir }}/db/tls/cert.pem"
@@ -20,4 +20,12 @@
     state: present
     namespace: "{{ k8s_namespace | default('default') }}"
     template:
-      path: k8s/configmap.yaml.j2
+      path: k8s/secret-config.yaml.j2
+
+- name: Delete the Fabric CA ConfigMap left by earlier versions
+  kubernetes.core.k8s:
+    state: absent
+    api_version: v1
+    kind: ConfigMap
+    name: "{{ fabric_ca_server_k8s_resource_name }}"
+    namespace: "{{ k8s_namespace | default('default') }}"

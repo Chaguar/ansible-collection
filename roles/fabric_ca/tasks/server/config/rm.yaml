@@ -9,7 +9,7 @@
     path: "{{ fabric_ca_server_remote_config_dir }}"
     state: absent
 
-- name: Remove Fabric CA Kubernetes ConfigMap
+- name: Remove Fabric CA Kubernetes config Secret
   ansible.builtin.include_role:
     name: lfdt.chaguar.fabric_ca
     tasks_from: server/k8s/config/rm

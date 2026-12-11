@@ -4,72 +4,73 @@
 
 ## Table of Contents <!-- omit in toc -->
 
-- [Role Defaults](#role-defaults)
-- [ansible-doc](#ansible-doc)
-- [Tasks](#tasks)
-  - [client/inspect](#clientinspect)
-  - [client/enroll](#clientenroll)
-  - [client/intermediate\_ca/build\_ca\_chain](#clientintermediate_cabuild_ca_chain)
-  - [client/intermediate\_ca/build\_server\_chain](#clientintermediate_cabuild_server_chain)
-  - [client/register](#clientregister)
-  - [client/gather\_identities](#clientgather_identities)
-  - [client/reenroll](#clientreenroll)
-  - [client/identity\_list](#clientidentity_list)
-  - [client/revoke](#clientrevoke)
-  - [client/gencrl](#clientgencrl)
-  - [server/effective\_address](#servereffective_address)
-  - [client/idemixgenize](#clientidemixgenize)
-  - [client/bin/build](#clientbinbuild)
-  - [client/bin/install](#clientbininstall)
-  - [client/bin/transfer](#clientbintransfer)
-  - [client/bin/rm](#clientbinrm)
-  - [client/bin/enroll](#clientbinenroll)
-  - [client/bin/register](#clientbinregister)
-  - [client/bin/reenroll](#clientbinreenroll)
-  - [client/bin/identity\_list](#clientbinidentity_list)
-  - [client/bin/revoke](#clientbinrevoke)
-  - [client/bin/gencrl](#clientbingencrl)
-  - [client/container/enroll](#clientcontainerenroll)
-  - [client/container/register](#clientcontainerregister)
-  - [client/container/reenroll](#clientcontainerreenroll)
-  - [client/container/identity\_list](#clientcontaineridentity_list)
-  - [client/container/revoke](#clientcontainerrevoke)
-  - [client/container/gencrl](#clientcontainergencrl)
-  - [server/start](#serverstart)
-  - [server/stop](#serverstop)
-  - [server/teardown](#serverteardown)
-  - [server/wipe](#serverwipe)
-  - [server/ping](#serverping)
-  - [server/fetch\_logs](#serverfetch_logs)
-  - [server/bin/build](#serverbinbuild)
-  - [server/bin/install](#serverbininstall)
-  - [server/bin/start](#serverbinstart)
-  - [server/bin/stop](#serverbinstop)
-  - [server/bin/fetch\_logs](#serverbinfetch_logs)
-  - [server/bin/rm](#serverbinrm)
-  - [server/bin/transfer](#serverbintransfer)
-  - [server/container/start](#servercontainerstart)
-  - [server/container/stop](#servercontainerstop)
-  - [server/container/fetch\_logs](#servercontainerfetch_logs)
-  - [server/container/rm](#servercontainerrm)
-  - [server/k8s/start](#serverk8sstart)
-  - [server/k8s/ping](#serverk8sping)
-  - [server/k8s/fetch\_logs](#serverk8sfetch_logs)
-  - [server/k8s/rm](#serverk8srm)
-  - [server/k8s/config/transfer](#serverk8sconfigtransfer)
-  - [server/k8s/config/rm](#serverk8sconfigrm)
-  - [server/k8s/crypto/transfer](#serverk8scryptotransfer)
-  - [server/k8s/crypto/rm](#serverk8scryptorm)
-  - [server/crypto/setup](#servercryptosetup)
-  - [server/crypto/x509/setup](#servercryptox509setup)
-  - [server/crypto/idemix/setup](#servercryptoidemixsetup)
-  - [server/crypto/fetch](#servercryptofetch)
-  - [server/crypto/rm](#servercryptorm)
-  - [server/config/transfer](#serverconfigtransfer)
-  - [server/config/rm](#serverconfigrm)
-  - [server/openshift/start](#serveropenshiftstart)
-  - [server/openshift/ping](#serveropenshiftping)
-  - [server/openshift/rm](#serveropenshiftrm)
+- [lfdt.chaguar.fabric\_ca](#lfdtchaguarfabric_ca)
+  - [Role Defaults](#role-defaults)
+  - [ansible-doc](#ansible-doc)
+  - [Tasks](#tasks)
+    - [client/inspect](#clientinspect)
+    - [client/enroll](#clientenroll)
+    - [client/intermediate\_ca/build\_ca\_chain](#clientintermediate_cabuild_ca_chain)
+    - [client/intermediate\_ca/build\_server\_chain](#clientintermediate_cabuild_server_chain)
+    - [client/register](#clientregister)
+    - [client/gather\_identities](#clientgather_identities)
+    - [client/reenroll](#clientreenroll)
+    - [client/identity\_list](#clientidentity_list)
+    - [client/revoke](#clientrevoke)
+    - [client/gencrl](#clientgencrl)
+    - [server/effective\_address](#servereffective_address)
+    - [client/idemixgenize](#clientidemixgenize)
+    - [client/bin/build](#clientbinbuild)
+    - [client/bin/install](#clientbininstall)
+    - [client/bin/transfer](#clientbintransfer)
+    - [client/bin/rm](#clientbinrm)
+    - [client/bin/enroll](#clientbinenroll)
+    - [client/bin/register](#clientbinregister)
+    - [client/bin/reenroll](#clientbinreenroll)
+    - [client/bin/identity\_list](#clientbinidentity_list)
+    - [client/bin/revoke](#clientbinrevoke)
+    - [client/bin/gencrl](#clientbingencrl)
+    - [client/container/enroll](#clientcontainerenroll)
+    - [client/container/register](#clientcontainerregister)
+    - [client/container/reenroll](#clientcontainerreenroll)
+    - [client/container/identity\_list](#clientcontaineridentity_list)
+    - [client/container/revoke](#clientcontainerrevoke)
+    - [client/container/gencrl](#clientcontainergencrl)
+    - [server/start](#serverstart)
+    - [server/stop](#serverstop)
+    - [server/teardown](#serverteardown)
+    - [server/wipe](#serverwipe)
+    - [server/ping](#serverping)
+    - [server/fetch\_logs](#serverfetch_logs)
+    - [server/bin/build](#serverbinbuild)
+    - [server/bin/install](#serverbininstall)
+    - [server/bin/start](#serverbinstart)
+    - [server/bin/stop](#serverbinstop)
+    - [server/bin/fetch\_logs](#serverbinfetch_logs)
+    - [server/bin/rm](#serverbinrm)
+    - [server/bin/transfer](#serverbintransfer)
+    - [server/container/start](#servercontainerstart)
+    - [server/container/stop](#servercontainerstop)
+    - [server/container/fetch\_logs](#servercontainerfetch_logs)
+    - [server/container/rm](#servercontainerrm)
+    - [server/k8s/start](#serverk8sstart)
+    - [server/k8s/ping](#serverk8sping)
+    - [server/k8s/fetch\_logs](#serverk8sfetch_logs)
+    - [server/k8s/rm](#serverk8srm)
+    - [server/k8s/config/transfer](#serverk8sconfigtransfer)
+    - [server/k8s/config/rm](#serverk8sconfigrm)
+    - [server/k8s/crypto/transfer](#serverk8scryptotransfer)
+    - [server/k8s/crypto/rm](#serverk8scryptorm)
+    - [server/crypto/setup](#servercryptosetup)
+    - [server/crypto/x509/setup](#servercryptox509setup)
+    - [server/crypto/idemix/setup](#servercryptoidemixsetup)
+    - [server/crypto/fetch](#servercryptofetch)
+    - [server/crypto/rm](#servercryptorm)
+    - [server/config/transfer](#serverconfigtransfer)
+    - [server/config/rm](#serverconfigrm)
+    - [server/openshift/start](#serveropenshiftstart)
+    - [server/openshift/ping](#serveropenshiftping)
+    - [server/openshift/rm](#serveropenshiftrm)
 
 ## Role Defaults
 
@@ -1319,7 +1320,7 @@ Removes the managed Fabric CA server container. Leaves remote configuration dire
 
 > Start the Fabric CA server on Kubernetes
 
-Creates Fabric CA Kubernetes runtime resources for the server. Uses the ConfigMap and Secret produced by transfer tasks, configures API and operations Services, and optionally exposes NodePorts.
+Creates Fabric CA Kubernetes runtime resources for the server. Uses the Secrets produced by transfer tasks, configures API and operations Services, and optionally exposes NodePorts.
 
 ```yaml
 - name: Start the Fabric CA server on Kubernetes
@@ -1438,7 +1439,7 @@ Collects pod logs for the Fabric CA Kubernetes deployment. Fetches runtime outpu
 
 > Remove server Kubernetes runtime resources
 
-Deletes the Fabric CA Kubernetes runtime resources. Removes Deployment and Service objects while leaving ConfigMap and Secret cleanup to their dedicated tasks.
+Deletes the Fabric CA Kubernetes runtime resources. Removes Deployment and Service objects while leaving Secret cleanup to their dedicated tasks.
 
 ```yaml
 - name: Remove server Kubernetes runtime resources
@@ -1462,12 +1463,12 @@ Deletes the Fabric CA Kubernetes runtime resources. Removes Deployment and Servi
 
 ### server/k8s/config/transfer
 
-> Transfer server config to a ConfigMap
+> Transfer server config to a Secret
 
-Creates or updates the Fabric CA Kubernetes ConfigMap from rendered server configuration. Publishes config files into `k8s_namespace` for consumption by the Kubernetes server runtime.
+Creates or updates the Fabric CA Kubernetes config Secret from rendered server configuration. Publishes config files into `k8s_namespace` for consumption by the Kubernetes server runtime.
 
 ```yaml
-- name: Transfer server config to a ConfigMap
+- name: Transfer server config to a Secret
   vars:
     # Sets the remote Fabric CA config root.
     fabric_ca_server_remote_config_dir: "{{ remote_config_dir }}"
@@ -1497,12 +1498,12 @@ Creates or updates the Fabric CA Kubernetes ConfigMap from rendered server confi
 
 ### server/k8s/config/rm
 
-> Remove the server ConfigMap
+> Remove the server config Secret
 
-Deletes the Fabric CA Kubernetes ConfigMap. Removes Kubernetes config resources while leaving runtime and crypto Secret cleanup to separate tasks.
+Deletes the Fabric CA Kubernetes config Secret. Removes Kubernetes config resources while leaving runtime and crypto Secret cleanup to separate tasks.
 
 ```yaml
-- name: Remove the server ConfigMap
+- name: Remove the server config Secret
   vars:
     # Sets the Kubernetes resource name for the Fabric CA server and its Service resources.
     fabric_ca_server_k8s_resource_name: "{{ inventory_hostname }}"

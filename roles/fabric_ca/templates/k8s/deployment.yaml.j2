@@ -97,8 +97,8 @@ spec:
             secretName: {{ fabric_ca_server_k8s_resource_name }}
             defaultMode: 0640
         - name: config
-          configMap:
-            name: {{ fabric_ca_server_k8s_resource_name }}
+          secret:
+            secretName: {{ fabric_ca_server_k8s_resource_name }}-config
             defaultMode: 0640
 {% if k8s_image_pull_secret is defined and k8s_image_pull_secret %}
       imagePullSecrets:
