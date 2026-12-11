@@ -32,7 +32,7 @@
         dest: "{{ fabric_ca_server_remote_config_dir }}/db/tls/cert.pem"
         mode: "0644"
 
-- name: Transfer Fabric CA config to Kubernetes ConfigMap
+- name: Transfer Fabric CA config to a Kubernetes Secret
   ansible.builtin.include_role:
     name: lfdt.chaguar.fabric_ca
     tasks_from: server/k8s/config/transfer
