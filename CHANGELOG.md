@@ -6,6 +6,10 @@ Releases before 0.13.0 are not listed here; see the [git tags](https://github.co
 
 ## [Unreleased]
 
+### Fixed
+
+- fxconfig: `lfdt.chaguar.deploy` creates threshold-policy namespaces again when the host declares `organization.user`. It failed with `Could not find or access ' '<user>'}@<domain>-cert.pem'`, and every transaction was then rejected with `INVALID_SIGNATURE` ([#453](https://github.com/Chaguar/ansible-collection/pull/453)).
+
 ## [0.13.0] - 2026-12-10
 
 ### Added
