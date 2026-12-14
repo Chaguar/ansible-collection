@@ -1319,7 +1319,7 @@ Removes the managed Fabric CA server container. Leaves remote configuration dire
 
 > Start the Fabric CA server on Kubernetes
 
-Creates Fabric CA Kubernetes runtime resources for the server. Uses the ConfigMap and Secret produced by transfer tasks, configures API and operations Services, and optionally exposes NodePorts.
+Creates Fabric CA Kubernetes runtime resources for the server. Uses the Secrets produced by transfer tasks, configures API and operations Services, and optionally exposes NodePorts.
 
 ```yaml
 - name: Start the Fabric CA server on Kubernetes
@@ -1438,7 +1438,7 @@ Collects pod logs for the Fabric CA Kubernetes deployment. Fetches runtime outpu
 
 > Remove server Kubernetes runtime resources
 
-Deletes the Fabric CA Kubernetes runtime resources. Removes Deployment and Service objects while leaving ConfigMap and Secret cleanup to their dedicated tasks.
+Deletes the Fabric CA Kubernetes runtime resources. Removes Deployment and Service objects while leaving Secret cleanup to their dedicated tasks.
 
 ```yaml
 - name: Remove server Kubernetes runtime resources
@@ -1462,12 +1462,12 @@ Deletes the Fabric CA Kubernetes runtime resources. Removes Deployment and Servi
 
 ### server/k8s/config/transfer
 
-> Transfer server config to a ConfigMap
+> Transfer server config to a Secret
 
-Creates or updates the Fabric CA Kubernetes ConfigMap from rendered server configuration. Publishes config files into `k8s_namespace` for consumption by the Kubernetes server runtime.
+Creates or updates the Fabric CA Kubernetes config Secret from rendered server configuration. Publishes config files into `k8s_namespace` for consumption by the Kubernetes server runtime.
 
 ```yaml
-- name: Transfer server config to a ConfigMap
+- name: Transfer server config to a Secret
   vars:
     # Sets the remote Fabric CA config root.
     fabric_ca_server_remote_config_dir: "{{ remote_config_dir }}"
@@ -1497,12 +1497,12 @@ Creates or updates the Fabric CA Kubernetes ConfigMap from rendered server confi
 
 ### server/k8s/config/rm
 
-> Remove the server ConfigMap
+> Remove the server config Secret
 
-Deletes the Fabric CA Kubernetes ConfigMap. Removes Kubernetes config resources while leaving runtime and crypto Secret cleanup to separate tasks.
+Deletes the Fabric CA Kubernetes config Secret. Removes Kubernetes config resources while leaving runtime and crypto Secret cleanup to separate tasks.
 
 ```yaml
-- name: Remove the server ConfigMap
+- name: Remove the server config Secret
   vars:
     # Sets the Kubernetes resource name for the Fabric CA server and its Service resources.
     fabric_ca_server_k8s_resource_name: "{{ inventory_hostname }}"
