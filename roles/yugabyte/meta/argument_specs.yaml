@@ -813,12 +813,13 @@ argument_specs:
       yugabyte_k8s_resource_name: *yugabyte_k8s_resource_name
 
   k8s/config/transfer:
-    short_description: Create a YugabyteDB ConfigMap
+    short_description: Create a YugabyteDB ConfigMap and database Secret
     description:
-      - "Creates the ConfigMap that exposes the initialization SQL script to tablet pods."
+      - "Creates the ConfigMap that exposes the initialization SQL script to tablet pods, and the Secret that holds the database user's password."
       - "The ConfigMap is only populated for tablet components because tablets run the YSQL initialization command."
     options:
       yugabyte_component_type: *yugabyte_component_type
+      yugabyte_password: *yugabyte_password
       k8s_namespace: *k8s_namespace
       remote_config_dir: *remote_config_dir
       yugabyte_remote_config_dir: *yugabyte_remote_config_dir
