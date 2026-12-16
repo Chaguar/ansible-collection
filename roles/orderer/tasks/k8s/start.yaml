@@ -13,40 +13,56 @@
     tasks_from: namespace/create
 
 # =========================
-# Apply Resources
+# Render and apply resources
 # =========================
 - name: Apply Chaguar Orderer Service
-  kubernetes.core.k8s:
-    state: present
-    namespace: "{{ k8s_namespace | default('default') }}"
-    template:
-      path: k8s/service.yaml.j2
+  vars:
+    k8s_manifest_template: k8s/service.yaml.j2
+    k8s_manifest_file: service.yaml
+    k8s_manifest_api_version: v1
+    k8s_manifest_kind: Service
+    k8s_manifest_name: "{{ orderer_k8s_resource_name }}"
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.k8s
+    tasks_from: manifest/apply
 
 - name: Apply Chaguar Orderer NodePort Service
-  kubernetes.core.k8s:
-    state: present
-    namespace: "{{ k8s_namespace | default('default') }}"
-    template:
-      path: k8s/service-nodeport.yaml.j2
-  when:
-    - orderer_k8s_rpc_node_port is defined or
-      orderer_k8s_metrics_node_port is defined
+  vars:
+    k8s_manifest_state: >-
+      {{ 'present' if (orderer_k8s_rpc_node_port is defined or
+      orderer_k8s_metrics_node_port is defined) else 'absent' }}
+    k8s_manifest_template: k8s/service-nodeport.yaml.j2
+    k8s_manifest_file: service-nodeport.yaml
+    k8s_manifest_api_version: v1
+    k8s_manifest_kind: Service
+    k8s_manifest_name: "{{ orderer_k8s_resource_name }}-nodeport"
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.k8s
+    tasks_from: manifest/apply
 
 - name: Apply Chaguar Orderer LoadBalancer Service
-  kubernetes.core.k8s:
-    state: present
-    namespace: "{{ k8s_namespace | default('default') }}"
-    template:
-      path: k8s/service-loadbalancer.yaml.j2
-  when:
-    - orderer_k8s_loadbalancer_expose_rpc_port or
-      orderer_k8s_loadbalancer_expose_metrics_port
+  vars:
+    k8s_manifest_state: >-
+      {{ 'present' if (orderer_k8s_loadbalancer_expose_rpc_port or
+      orderer_k8s_loadbalancer_expose_metrics_port) else 'absent' }}
+    k8s_manifest_template: k8s/service-loadbalancer.yaml.j2
+    k8s_manifest_file: service-loadbalancer.yaml
+    k8s_manifest_api_version: v1
+    k8s_manifest_kind: Service
+    k8s_manifest_name: "{{ orderer_k8s_resource_name }}-loadbalancer"
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.k8s
+    tasks_from: manifest/apply
 
 - name: Apply Chaguar Orderer StatefulSet
-  kubernetes.core.k8s:
-    state: present
-    namespace: "{{ k8s_namespace | default('default') }}"
-    template:
-      path: k8s/statefulset.yaml.j2
-    wait: true
-    wait_timeout: "{{ orderer_k8s_wait_timeout }}"
+  vars:
+    k8s_manifest_template: k8s/statefulset.yaml.j2
+    k8s_manifest_file: statefulset.yaml
+    k8s_manifest_api_version: apps/v1
+    k8s_manifest_kind: StatefulSet
+    k8s_manifest_name: "{{ orderer_k8s_resource_name }}"
+    k8s_manifest_wait: true
+    k8s_manifest_wait_timeout: "{{ orderer_k8s_wait_timeout }}"
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.k8s
+    tasks_from: manifest/apply

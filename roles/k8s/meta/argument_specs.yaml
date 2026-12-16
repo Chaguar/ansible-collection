@@ -122,16 +122,107 @@ argument_specs:
           - Verbs granted by the ClusterRole for Kubernetes service discovery.
           - Must be set by the consumer role.
           - "Example: C(['get', 'list', 'watch'])."
+      k8s_apply: &k8s_apply
+        type: bool
+        default: true
+        description:
+          - Controls whether tasks read or change the cluster; when C(false), manifests are only rendered to files.
+      k8s_manifests_dir: &k8s_manifests_dir
+        type: path
+        default: "{{ remote_node_dir }}/k8s"
+        description:
+          - Specifies the directory where the host's rendered manifests are written; its layout is subject to change.
+      k8s_manifests_private_dir: &k8s_manifests_private_dir
+        type: path
+        default: "{{ remote_node_dir }}/k8s-secret"
+        description:
+          - Specifies the directory where the host's rendered manifests that hold secrets are written.
+      k8s_manifest_state: &k8s_manifest_state
+        type: str
+        default: present
+        choices:
+          - present
+          - absent
+        description:
+          - Selects whether the manifest is rendered and applied, or its object deleted and its file removed.
+      k8s_manifest_template: &k8s_manifest_template
+        type: str
+        description:
+          - Specifies the template to render, absolute or relative to the calling role's templates directory; required when C(k8s_manifest_state) is C(present).
+          - "Example: C(k8s/service.yaml.j2)."
+      k8s_manifest_file: &k8s_manifest_file
+        type: str
+        required: true
+        description:
+          - Specifies the filename of the rendered manifest.
+          - "Example: C(service.yaml)."
+      k8s_manifest_private: &k8s_manifest_private
+        type: bool
+        default: false
+        description:
+          - Controls whether the manifest holds secrets and is written to C(k8s_manifests_private_dir) with mode C(0600).
+      k8s_manifest_api_version: &k8s_manifest_api_version
+        type: str
+        required: true
+        description:
+          - Specifies the API version of the object, used to delete it.
+          - "Example: C(v1)."
+      k8s_manifest_kind: &k8s_manifest_kind
+        type: str
+        required: true
+        description:
+          - Specifies the kind of the object, used to delete it.
+          - "Example: C(Service)."
+      k8s_manifest_name: &k8s_manifest_name
+        type: str
+        required: true
+        description:
+          - Specifies the name of the object, used to delete it.
+          - "Example: C(orderer-service)."
+      k8s_manifest_wait: &k8s_manifest_wait
+        type: bool
+        default: false
+        description:
+          - Controls whether applying the manifest waits for the object to be ready.
+      k8s_manifest_wait_timeout: &k8s_manifest_wait_timeout
+        type: int
+        default: 120
+        description:
+          - Specifies how many seconds applying the manifest waits for the object to be ready.
 
   namespace/create:
     short_description: Ensure a Kubernetes namespace exists
     description:
       - Creates or updates the named Kubernetes namespace resource in the target cluster.
       - Uses the control-node kubeconfig and the kubernetes.core collection to apply a Namespace object named by C(k8s_namespace).
-      - Skips the task when C(k8s_create_namespace) is false.
+      - Skips the task when C(k8s_create_namespace) or C(k8s_apply) is false.
     options:
       k8s_namespace: *k8s_namespace
       k8s_create_namespace: *k8s_create_namespace
+      k8s_apply: *k8s_apply
+
+  manifest/apply:
+    short_description: Render a manifest to a file and apply it, or delete it
+    description:
+      - With C(k8s_manifest_state=present), renders C(k8s_manifest_template) of the calling role to C(k8s_manifests_dir) (or C(k8s_manifests_private_dir) when C(k8s_manifest_private) is true) and applies the file when C(k8s_apply) is true.
+      - With C(k8s_manifest_state=absent), deletes the object by C(k8s_manifest_api_version), C(k8s_manifest_kind) and C(k8s_manifest_name) when C(k8s_apply) is true, and removes the file; nothing is rendered, so it works when config or crypto files are gone.
+      - Callers pass the condition that enables the object as C(k8s_manifest_state), so disabling an object removes both its file and its object.
+      - Renders on the control node and reads the file from there, so it assumes C(ansible_connection=local).
+    options:
+      k8s_namespace: *k8s_namespace
+      remote_node_dir: *remote_node_dir
+      k8s_apply: *k8s_apply
+      k8s_manifests_dir: *k8s_manifests_dir
+      k8s_manifests_private_dir: *k8s_manifests_private_dir
+      k8s_manifest_state: *k8s_manifest_state
+      k8s_manifest_template: *k8s_manifest_template
+      k8s_manifest_file: *k8s_manifest_file
+      k8s_manifest_private: *k8s_manifest_private
+      k8s_manifest_api_version: *k8s_manifest_api_version
+      k8s_manifest_kind: *k8s_manifest_kind
+      k8s_manifest_name: *k8s_manifest_name
+      k8s_manifest_wait: *k8s_manifest_wait
+      k8s_manifest_wait_timeout: *k8s_manifest_wait_timeout
 
   registry/create_pull_secret:
     short_description: Create a Kubernetes image pull secret

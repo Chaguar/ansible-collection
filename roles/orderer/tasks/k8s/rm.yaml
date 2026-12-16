@@ -5,39 +5,45 @@
 #
 
 - name: Delete Chaguar Orderer StatefulSet
-  kubernetes.core.k8s:
-    state: absent
-    api_version: apps/v1
-    kind: StatefulSet
-    name: "{{ orderer_k8s_resource_name }}"
-    namespace: "{{ k8s_namespace | default('default') }}"
+  vars:
+    k8s_manifest_state: absent
+    k8s_manifest_file: statefulset.yaml
+    k8s_manifest_api_version: apps/v1
+    k8s_manifest_kind: StatefulSet
+    k8s_manifest_name: "{{ orderer_k8s_resource_name }}"
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.k8s
+    tasks_from: manifest/apply
 
 - name: Delete Chaguar Orderer Service
-  kubernetes.core.k8s:
-    state: absent
-    api_version: v1
-    kind: Service
-    name: "{{ orderer_k8s_resource_name }}"
-    namespace: "{{ k8s_namespace | default('default') }}"
+  vars:
+    k8s_manifest_state: absent
+    k8s_manifest_file: service.yaml
+    k8s_manifest_api_version: v1
+    k8s_manifest_kind: Service
+    k8s_manifest_name: "{{ orderer_k8s_resource_name }}"
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.k8s
+    tasks_from: manifest/apply
 
 - name: Delete Chaguar Orderer NodePort Service
-  kubernetes.core.k8s:
-    state: absent
-    api_version: v1
-    kind: Service
-    name: "{{ orderer_k8s_resource_name }}-nodeport"
-    namespace: "{{ k8s_namespace | default('default') }}"
-  when:
-    - orderer_k8s_rpc_node_port is defined or
-      orderer_k8s_metrics_node_port is defined
+  vars:
+    k8s_manifest_state: absent
+    k8s_manifest_file: service-nodeport.yaml
+    k8s_manifest_api_version: v1
+    k8s_manifest_kind: Service
+    k8s_manifest_name: "{{ orderer_k8s_resource_name }}-nodeport"
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.k8s
+    tasks_from: manifest/apply
 
 - name: Delete Chaguar Orderer LoadBalancer Service
-  kubernetes.core.k8s:
-    state: absent
-    api_version: v1
-    kind: Service
-    name: "{{ orderer_k8s_resource_name }}-loadbalancer"
-    namespace: "{{ k8s_namespace | default('default') }}"
-  when:
-    - orderer_k8s_loadbalancer_expose_rpc_port or
-      orderer_k8s_loadbalancer_expose_metrics_port
+  vars:
+    k8s_manifest_state: absent
+    k8s_manifest_file: service-loadbalancer.yaml
+    k8s_manifest_api_version: v1
+    k8s_manifest_kind: Service
+    k8s_manifest_name: "{{ orderer_k8s_resource_name }}-loadbalancer"
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.k8s
+    tasks_from: manifest/apply
