@@ -6,6 +6,14 @@ Releases before 0.13.0 are not listed here; see the [git tags](https://github.co
 
 ## [Unreleased]
 
+### Added
+
+- k8s: the orderer's manifests are rendered to files before they are applied, under `k8s_manifests_dir` (default `<remote_node_dir>/k8s`) and, for the Secret, `k8s_manifests_private_dir` (default `<remote_node_dir>/k8s-secret`). Set `k8s_apply: false` to only write the files. The file layout is subject to change.
+
+### Changed
+
+- k8s: disabling the orderer NodePort or LoadBalancer Service now deletes it from the cluster; before, it was left behind.
+
 ## [0.13.0] - 2026-12-10
 
 ### Added

@@ -20,3 +20,17 @@ k8s_fetched_logs_dir: '{{ fetched_artifacts_dir }}/{{ inventory_hostname }}'
 k8s_fetched_logs_file: logs.txt
 # Base name used for RBAC resources (ServiceAccount, ClusterRole, ClusterRoleBinding).
 k8s_rbac_resource_name: '{{ inventory_hostname }}'
+# Controls whether tasks read or change the cluster; when C(false), manifests are only rendered to files.
+k8s_apply: true
+# Specifies the directory where the host's rendered manifests are written; its layout is subject to change.
+k8s_manifests_dir: '{{ remote_node_dir }}/k8s'
+# Specifies the directory where the host's rendered manifests that hold secrets are written.
+k8s_manifests_private_dir: '{{ remote_node_dir }}/k8s-secret'
+# Selects whether the manifest is rendered and applied, or its object deleted and its file removed.
+k8s_manifest_state: present
+# Controls whether the manifest holds secrets and is written to C(k8s_manifests_private_dir) with mode C(0600).
+k8s_manifest_private: false
+# Controls whether applying the manifest waits for the object to be ready.
+k8s_manifest_wait: false
+# Specifies how many seconds applying the manifest waits for the object to be ready.
+k8s_manifest_wait_timeout: 120

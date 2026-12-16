@@ -472,6 +472,17 @@ def collect_template_refs_from_task(value):
         elif isinstance(template, str):
             refs.append(template)
 
+    # The k8s manifest helper renders a template of the calling role.
+    include_role = value.get("ansible.builtin.include_role")
+    if (
+        isinstance(include_role, dict)
+        and include_role.get("name") == "lfdt.chaguar.k8s"
+        and include_role.get("tasks_from") == "manifest/apply"
+    ):
+        manifest_template = (value.get("vars") or {}).get("k8s_manifest_template")
+        if isinstance(manifest_template, str):
+            refs.append(manifest_template)
+
     for nested_key in ("block", "rescue", "always"):
         nested_tasks = value.get(nested_key)
         if isinstance(nested_tasks, list):

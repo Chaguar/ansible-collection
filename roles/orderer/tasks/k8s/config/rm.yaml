@@ -5,9 +5,12 @@
 #
 
 - name: Delete Chaguar Orderer ConfigMap
-  kubernetes.core.k8s:
-    state: absent
-    api_version: v1
-    kind: ConfigMap
-    name: "{{ orderer_k8s_resource_name }}-config"
-    namespace: "{{ k8s_namespace | default('default') }}"
+  vars:
+    k8s_manifest_state: absent
+    k8s_manifest_file: configmap.yaml
+    k8s_manifest_api_version: v1
+    k8s_manifest_kind: ConfigMap
+    k8s_manifest_name: "{{ orderer_k8s_resource_name }}-config"
+  ansible.builtin.include_role:
+    name: lfdt.chaguar.k8s
+    tasks_from: manifest/apply
